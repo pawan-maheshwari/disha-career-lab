@@ -8,7 +8,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 
 | File | Size | Lines | Long lines |
 |---|---|---|---|
-| `index.html` | 2.8 MB | 12812 | 45 |
+| `index.html` | 2.8 MB | 12942 | 45 |
 | `schools-directory-india.html` | 1.9 MB | 587 | 1 |
 | `disha-bank-500.js` | 228 KB | 36 | 1 |
 | `blog/where-india-chooses-its-future.html` | 198 KB | 224 | 1 |
@@ -27,13 +27,16 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `disha-webhook.gs` | 11 KB | 265 |  |
 | `tools/cutoff_watch.py` | 10 KB | 256 |  |
 | `earlybird-module.js` | 6 KB | 165 |  |
+| `tools/claude/tests/test_webhook.js` | 6 KB | 80 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
 | `webinar-schema.sql` | 4 KB | 107 |  |
 | `content/india.js` | 3 KB | 76 |  |
+| `tools/claude/tests/test_enrolment_client.js` | 3 KB | 48 |  |
 | `.github/workflows/cutoff-watch.yaml` | 2 KB | 82 |  |
 | `tools/claude/check_html.py` | 2 KB | 65 |  |
-| `tools/claude/sync_modules.py` | 2 KB | 55 |  |
+| `tools/claude/sync_modules.py` | 2 KB | 56 |  |
 | `.github/workflows/supabase-keepalive.yaml` | 1 KB | 42 |  |
+| `tools/claude/embed_webhook.py` | 767 B | 17 |  |
 
 ## Backup / snapshot files — IGNORE (never read or edit)
 
@@ -42,7 +45,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 ## Anchors per file
 
 ### `index.html`
-_(150 structural anchors, first 120 shown — grep for the rest)_
+_(156 structural anchors, first 120 shown — grep for the rest)_
 - L5 style
 - L9 script
 - L20 data `KEY`
@@ -61,109 +64,109 @@ _(150 structural anchors, first 120 shown — grep for the rest)_
 - L360 data `ENTITY`
 - L361 data `GST_ID`
 - L362 data `TAX`
-- L592 h2 `Choose your country`
-- L612 data `CKEY`
-- L660 script
-- L663 script
-- L683 data `VER`
-- L684 data `K_CFG`
-- L685 data `K_PROMO`
-- L686 data `K_LEDGER`
-- L687 data `K_USED`
-- L708 data `DEFAULT_CFG`
-- L742 data `SCOPE_CHAR`
-- L743 data `CHAR_SCOPE`
-- L744 data `KIND_CHAR`
-- L745 data `CHAR_KIND`
-- L746 data `INR_RATE`
-- L817 data `ALPHA`
-- L833 data `EPOCH`
-- L1527 data `APPS_SCRIPT`
-- L1817 style
-- L1844 h2 `Promo &amp; payments`
-- L2254 script
-- L2331 style
-- L2419 data `INK`
-- L2513 script
-- L2926 script
-- L2941 data `CONFIG_URL`
-- L2942 data `SDK`
-- L3047 data `FIELDS`
-- L3390 script
-- L3413 data `CATS`
-- L3491 style
-- L3655 script
-- L3679 data `CAP`
-- L3680 data `STALE_DAYS`
-- L3681 data `STORE`
-- L3708 data `TRACKS`
-- L3736 data `ART`
-- L3766 data `MOTIF`
-- L3790 data `MOTIF_KEYS`
-- L3817 data `SEED`
-- L4076 style
-- L4127 h2 `" + T("Top News", "मुख्य समाचार") + "`
-- L4417 script
-- L4504 style
-- L4583 script
-- L4740 style
-- L4762 h2 `' + T("Enrolments", "नामांकन") + "`
-- L4888 data `FRANCE_STAMP`
-- L5309 script
-- L5785 script
-- L5823 script
-- L5880 data `CONTENT`
-- L5892 data `PLAN`
-- L6076 data `OTP_SETTINGS_KEY`
-- L6272 data `ROUTES`
-- L6315 data `NAV_VERBS`
-- L6322 data `ASK_WORDS`
-- L6381 data `COUNTRY_WORDS`
-- L6449 data `FACTS`
-- L6520 data `TRACK_RULES`
-- L6664 data `NOTICE_VERSION`
-- L6665 data `PURPOSES`
-- L6804 data `EXAM_CYCLES`
-- L6904 data `DECLARED_KEY`
-- L6905 data `DECLARED_SEED`
-- L6984 script
-- L7021 data `PROFILE_KEY`
-- L7023 data `BOARDS`
-- L7053 data `METROS`
-- L7058 data `TIER2`
-- L7140 data `APT`
-- L7473 data `SCI_ALL`
-- L7474 data `COM_ALL`
-- L7475 data `PCM`
-- L7476 data `PCB`
-- L7478 data `STREAM_ITEMS`
-- L7705 data `APT_WEIGHT`
-- L7760 data `CONTENT`
-- L7832 data `SEEN_KEY`
-- L7895 data `ATT_KEY`
-- L7985 data `CODE_SALT`
-- L8000 data `SPENT_KEY`
-- L8044 data `STREAM_OPTIONS`
-- L8049 data `CLASS_OPTIONS`
-- L8060 data `MATHS_OPTIONS`
-- L8342 h2 `Assessment attempts`
-- L8535 data `NEWAGE`
-- L8747 data `SETTING_LIFT`
-- L9242 script
-- L9282 data `PLANS`
-- L9368 data `APT_WEIGHT`
-- L9466 data `SECTIONS`
-- L9516 data `SEC_PER_APT_ITEM`
-- L9517 data `CLOCK_KEY`
-- L9550 data `SAVE_KEY`
-- L10006 script
-- L10125 style
-- L10240 style
-- L10335 h2 `Sample Certificates of Association`
-- L10375 script
-- L10377 data `I18N`
-- L10543 style
-- functions (563): home@37, homeHi@41, isIndia@42, region@43, regionHi@44, T2@114, P@351, taxCfg@368, gstId@369, entity@370, entityLine@371, gstLabel@374, roundStep@382, grossOf@383, taxSplit@389, gstNote@396, fmtTax@407, fmtLocal@411, usdOf@412, fullAmt@413, promoAmt@414, displayAmt@416, price@419, taxNoteHi@432, usdTaxNote@438, cmpRange@442, fmtCap@443, marketCap@444, typicalOther@445, typicalSave@446, inrEq@447, payLine@448, market@454, pick@472, fc@474, schoolsTitle@476, schoolsSource@480, chartTitle@484, btnLabel@489, aboutMission@495, aboutVision@496, tabBoth@498, tabHomeOnly@499, homeTopColleges@500, toggleCopy1@501, toggleCopy2@506, yc@512, owFn@517, jre@518, ze@519, dataSource@520, regionChips@523, setCountry@546, buildUI@550, openOverlay@583, read@695, write@703, cfg@728, saveCfg@734, G@748, country@749, fmt@752, inrRate@755, toINR@759, isIndia@763, taxOf@769, fmtTax@776, gstId@777, gstLabel@778, gstNote@779, entity@780, entityLine@781, toINRExact@785, entryTax@790, taxRows@798, randomCode@818, hash4@823, daysFromEpoch@834, dateFromDays@839, signedCode@844, parseSigned@852, localCodes@871, saveCodes@892, loadPublished@896, loadOtpConfig@913, usedMap@931, markUsed@932, useCount@945, findCode@951, discountFor@961, describe@973, validate@983, qrMatrix@1029, qrSvg@1038, upiLink@1051, razorpayLink@1060, ledger@1075, saveLedger@1076, receiptNumber@1078, notifyEnrolment@1085, notify@1115, receiptText@1141, markProof@1170, settle@1178, mailtoLink@1268, whatsappLink@1274, el@1281, payBlock@1283, receiptNote@1441, esc@1504, csv@1508, download@1516, closeAdmin@1798, onKey@1802, openAdmin@1804, render@1859, renderCodes@1871, renderPayments@1989, renderActuals@2043, renderSettings@2092, diagnosticsHtml@2160, G@2270, PAY@2271, esc@2272, t@2277, paymentFor@2280, taxRowsFor@2288, receiptDoc@2308, downloadHTML@2374, docs@2389, log@2946, loadScript@2952, ready@2966, enabled@2984, sendCode@2991, verifyCode@3014, session@3033, signOut@3040, toRow@3051, fromRow@3070, saveProfile@3082, me@3106, listProfiles@3117, saveReport@3124, listReports@3146, claimPayment@3163, listPayments@3187, setPaymentStatus@3208, saveConsent@3222, consentStatus@3252, withdrawConsent@3261, listNews@3271, fromNews@3282, saveNews@3293, deleteNews@3314, uploadProof@3325, put@3342, attachProof@3357, proofUrl@3368, T@3407, esc@3408, C@3410, live@3411, catChip@3422, urgency@3429, load@3438, mountStrip@3446, openBoard@3476, close@3488, shell@3490, wireShell@3512, render@3518, item@3557, adminBar@3577, wireAdminBar@3581, wireItems@3585, fld@3600, editForm@3605, wireEdit@3633, T@3685, esc@3686, today@3691, daysBetween@3692, isAdmin@3697, track@3724, autoMotif@3793, drawn@3799, read@3962, write@3971, order@3977, pool@3984, shelf@3997, dropped@3999, decorate@4001, push@4013, remove@4037, restoreSeeds@4047, open@4057, close@4070, shellHtml@4075, wireShell@4137, onKey@4143, render@4147, renderRail@4153, renderBody@4168, statusChip@4228, fmtDate@4236, card@4246, keyDates@4273, foot@4286, fld@4302, form@4308, wireForm@4376, T@4430, esc@4431, C@4433, close@4435, gate@4438, open@4447, field@4458, render@4465, val@4522, wire@4524, T@4599, esc@4600, norm@4605, digits@4606, daysSince@4608, fmtDate@4612, build@4622, statusChip@4670, apply@4678, csv@4698, download@4713, close@4723, onKey@4727, open@4729, load@4781, render@4808, franceCandidates@4890, franceHtml@4905, wireFrance@4924, backupHtml@4960, wireBackup@4982, money@5028, payStatusChip@5033, loadPayments@5044, renderPayments@5052, payRow@5196, proofLightbox@5236, close@5246, onKey@5250, stat@5259, opt@5262, rowHtml@5266, orphanNote@5290, forTrack@5775, byDim@5814, subjectItems@5817, classBand@5883, seedFrom@5898, rng@5904, topicOf@5908, pool@5915, select@5927, served@5957, subjectScores@5960, rankPaths@5973, reactH@5997, streamBlock@6005, otpSettings@6078, saveOtpSettings@6097, send@6104, sendNow@6114, hostOf@6193, lastDiagnostic@6196, deliveryNote@6211, fallbackCode@6243, setNav@6257, goHome@6258, normText@6326, hasAny@6334, whole@6338, routeIntent@6347, ovs@6378, cuts@6379, whichCountry@6391, answerColleges@6402, answerCutoff@6418, answerFact@6478, siteAnswer@6490, streamLocked@6548, eligibleFor@6553, oneVector@6568, relative@6576, normaliseInputs@6584, formulaMax@6595, rankTracks@6606, confidenceNote@6634, ageFrom@6667, isMinor@6677, newCode@6686, noticeText@6692, request@6701, verify@6744, selfConsent@6760, record@6767, status@6781, admissionWindow@6839, navigate@6846, destinationList@6853, chatRoute@6865, homeCountry@6909, scoped@6913, declaredAll@6914, declaredFor@6923, setDeclared@6924, backtest@6934, homeButton@6951, lower@7065, inferBoard@7067, inferSetting@7078, inferLearner@7087, overrides@7098, setOverride@7101, profile@7108, classBand@7687, planFor@7696, seedFrom@7716, rng@7722, topicOf@7726, admits@7733, priorityOf@7745, poolFor@7759, pick@7766, draw@7775, aptQuota@7813, seenAll@7833, seenBefore@7836, rememberServed@7841, select@7851, served@7879, attAll@7897, attSave@7900, attRow@7903, attSet@7909, mergeFromAccount@7928, contactKey@7987, codeFor@7991, spentAll@8001, markSpent@8004, isSpent@8010, redeem@8014, mathsAsked@8065, mathsTrack@8072, saveDetails@8081, closePreflight@8107, preflight@8112, opt@8126, field@8133, renderMaths@8177, finish@8190, blockedMessage@8214, installGate@8220, esc@8270, closeAdmin@8275, onAdminKey@8279, narrow@8281, adminStyles@8284, roster@8299, key@8312, openAdmin@8326, renderAdmin@8358, stateHtml@8381, buttons@8387, mountLauncher@8505, bandFor@8749, aptRead@8757, signatureMoves@8772, roadmap@8827, fundingLines@8862, schoolContext@8885, watchOuts@8922, mathsNote@8968, reactH@8996, head@9002, para@9007, barRow@9012, courseRows@9022, eliteStreamBlock@9044, install@9198, classNum@9271, planFor@9290, totalFor@9295, harvest@9310, poolFor@9323, topicOf@9340, seedFrom@9351, rng@9357, aptQuota@9379, admits@9394, draw@9401, selectV2@9408, served@9455, sectionOf@9475, sectionRanges@9481, coverage@9493, clockGet@9519, clockStart@9525, clockLeft@9530, clockClear@9534, mmss@9538, signature@9552, saveDraft@9557, loadDraft@9564, clearDraft@9570, onQuiz@9583, paintClock@9643, notify@9685, yearsOf@9712, appetite@9729, durationAdjust@9761, reactH@9776, coverageBlock@9785, v2StreamBlock@9829, itemIndex@9859, paperIds@9871, variance@9878, alphaOf@9889, scoreItem@9905, matrixFor@9916, reliability@9950, install@9971, T@10430, $@10431, renderChips@10433, subItems@10443, timeItems@10449, render@10455, roleLabel@10471, updateCert@10481, build@10550, open@10580, hide@10586, T@10693, esc@10694, PAY@10699, GLB@10700, user@10701, isAdmin@10702, webinar@10703, read@10709, write@10721, loadSdk@10728, cloud@10740, cloudSave@10755, cloudCounts@10773, loadRemote@10791, saveRemote@10805, remoteAt@10813, pad@10816, ymd@10817, sessions@10822, dateLabel@10836, seatsUsed@10844, cap@10850, zoomFor@10859, taxOf@10874, money@10884, inrOf@10891, receiptNumber@10896, notify@10901, bookingText@10927, mailtoLink@10949, waLink@10954, supportMailto@10959, icsFor@10969, stamp@10970, downloadIcs@10991, printReceipt@11001, open@11036, close@11056, shell@11061, wireShell@11111, onKey@11116, render@11120, browseHtml@11146, wireBrowse@11184, formHtml@11199, fld@11201, wireForm@11231, payHtml@11253, wirePay@11299, confirmBooking@11314, doneHtml@11341, wireDone@11386, adminHtml@11395, wireAdmin@11440, say@11444, report@11450, T@11553, esc@11554, petals@11683, bars@11698, sliders@11710, compass@11724, rings@11740, label@11755, svg@11758, mount@11765, css@11777, nameOf@11825, tabsHtml@11831, panelHtml@11842, dotsHtml@11856, paint@11863, go@11882, wire@11896, T@11967, esc@11968, G@11973, cfg@11975, msLeft@11991, dismissed@11995, dismiss@11998, endLabel@12002, leftLabel@12010, nextPrice@12018, nowPrice@12023, mount@12027, paint@12037, T@12126, esc@12127, L@12132, load@12134, actualsFor@12144, isVerified@12148, latest@12151, reconcile@12169, staleTracks@12182, mount@12198, skeleton@12208, css@12212, badge@12240, paint@12246, card@12282, fmt@12295, detail@12299, T@12359, L@12360, esc@12361, score@12530, readout@12587, open@12634, close@12647, onKey@12652, css@12654, render@12691, question@12705, report@12725, wire@12753, startAssessment@12771, mountInvite@12785
+- L597 h2 `Choose your country`
+- L617 data `CKEY`
+- L665 script
+- L668 script
+- L688 data `VER`
+- L689 data `K_CFG`
+- L690 data `K_PROMO`
+- L691 data `K_LEDGER`
+- L692 data `K_USED`
+- L713 data `DEFAULT_CFG`
+- L747 data `SCOPE_CHAR`
+- L748 data `CHAR_SCOPE`
+- L749 data `KIND_CHAR`
+- L750 data `CHAR_KIND`
+- L751 data `INR_RATE`
+- L822 data `ALPHA`
+- L838 data `EPOCH`
+- L1532 data `APPS_SCRIPT`
+- L1822 style
+- L1849 h2 `Promo &amp; payments`
+- L2259 script
+- L2336 style
+- L2424 data `INK`
+- L2518 script
+- L2931 script
+- L2946 data `CONFIG_URL`
+- L2947 data `SDK`
+- L3052 data `FIELDS`
+- L3395 script
+- L3418 data `CATS`
+- L3496 style
+- L3660 script
+- L3684 data `CAP`
+- L3685 data `STALE_DAYS`
+- L3686 data `STORE`
+- L3713 data `TRACKS`
+- L3741 data `ART`
+- L3771 data `MOTIF`
+- L3795 data `MOTIF_KEYS`
+- L3822 data `SEED`
+- L4081 style
+- L4132 h2 `" + T("Top News", "मुख्य समाचार") + "`
+- L4422 script
+- L4509 style
+- L4588 script
+- L4745 style
+- L4767 h2 `' + T("Enrolments", "नामांकन") + "`
+- L4893 data `FRANCE_STAMP`
+- L5314 script
+- L5790 script
+- L5828 script
+- L5885 data `CONTENT`
+- L5897 data `PLAN`
+- L6081 data `OTP_SETTINGS_KEY`
+- L6277 data `ROUTES`
+- L6320 data `NAV_VERBS`
+- L6327 data `ASK_WORDS`
+- L6386 data `COUNTRY_WORDS`
+- L6454 data `FACTS`
+- L6525 data `TRACK_RULES`
+- L6669 data `NOTICE_VERSION`
+- L6670 data `PURPOSES`
+- L6809 data `EXAM_CYCLES`
+- L6909 data `DECLARED_KEY`
+- L6910 data `DECLARED_SEED`
+- L6989 script
+- L7026 data `PROFILE_KEY`
+- L7028 data `BOARDS`
+- L7058 data `METROS`
+- L7063 data `TIER2`
+- L7145 data `APT`
+- L7478 data `SCI_ALL`
+- L7479 data `COM_ALL`
+- L7480 data `PCM`
+- L7481 data `PCB`
+- L7483 data `STREAM_ITEMS`
+- L7710 data `APT_WEIGHT`
+- L7765 data `CONTENT`
+- L7837 data `SEEN_KEY`
+- L7900 data `ATT_KEY`
+- L7990 data `CODE_SALT`
+- L8005 data `SPENT_KEY`
+- L8049 data `STREAM_OPTIONS`
+- L8054 data `CLASS_OPTIONS`
+- L8065 data `MATHS_OPTIONS`
+- L8347 h2 `Assessment attempts`
+- L8540 data `NEWAGE`
+- L8752 data `SETTING_LIFT`
+- L9247 script
+- L9287 data `PLANS`
+- L9373 data `APT_WEIGHT`
+- L9471 data `SECTIONS`
+- L9521 data `SEC_PER_APT_ITEM`
+- L9522 data `CLOCK_KEY`
+- L9555 data `SAVE_KEY`
+- L10011 script
+- L10130 style
+- L10245 style
+- L10340 h2 `Sample Certificates of Association`
+- L10380 script
+- L10382 data `I18N`
+- L10548 style
+- functions (568): home@37, homeHi@41, isIndia@42, region@43, regionHi@44, T2@114, P@351, taxCfg@368, gstId@369, entity@370, entityLine@371, gstLabel@374, roundStep@382, grossOf@383, taxSplit@389, gstNote@396, fmtTax@407, fmtLocal@411, usdOf@412, fullAmt@413, promoAmt@414, displayAmt@416, price@419, taxNoteHi@432, usdTaxNote@438, cmpRange@442, fmtCap@443, marketCap@444, typicalOther@445, typicalSave@446, inrEq@447, payLine@448, market@457, pick@477, fc@479, schoolsTitle@481, schoolsSource@485, chartTitle@489, btnLabel@494, aboutMission@500, aboutVision@501, tabBoth@503, tabHomeOnly@504, homeTopColleges@505, toggleCopy1@506, toggleCopy2@511, yc@517, owFn@522, jre@523, ze@524, dataSource@525, regionChips@528, setCountry@551, buildUI@555, openOverlay@588, read@700, write@708, cfg@733, saveCfg@739, G@753, country@754, fmt@757, inrRate@760, toINR@764, isIndia@768, taxOf@774, fmtTax@781, gstId@782, gstLabel@783, gstNote@784, entity@785, entityLine@786, toINRExact@790, entryTax@795, taxRows@803, randomCode@823, hash4@828, daysFromEpoch@839, dateFromDays@844, signedCode@849, parseSigned@857, localCodes@876, saveCodes@897, loadPublished@901, loadOtpConfig@918, usedMap@936, markUsed@937, useCount@950, findCode@956, discountFor@966, describe@978, validate@988, qrMatrix@1034, qrSvg@1043, upiLink@1056, razorpayLink@1065, ledger@1080, saveLedger@1081, receiptNumber@1083, notifyEnrolment@1090, notify@1120, receiptText@1146, markProof@1175, settle@1183, mailtoLink@1273, whatsappLink@1279, el@1286, payBlock@1288, receiptNote@1446, esc@1509, csv@1513, download@1521, closeAdmin@1803, onKey@1807, openAdmin@1809, render@1864, renderCodes@1876, renderPayments@1994, renderActuals@2048, renderSettings@2097, diagnosticsHtml@2165, G@2275, PAY@2276, esc@2277, t@2282, paymentFor@2285, taxRowsFor@2293, receiptDoc@2313, downloadHTML@2379, docs@2394, log@2951, loadScript@2957, ready@2971, enabled@2989, sendCode@2996, verifyCode@3019, session@3038, signOut@3045, toRow@3056, fromRow@3075, saveProfile@3087, me@3111, listProfiles@3122, saveReport@3129, listReports@3151, claimPayment@3168, listPayments@3192, setPaymentStatus@3213, saveConsent@3227, consentStatus@3257, withdrawConsent@3266, listNews@3276, fromNews@3287, saveNews@3298, deleteNews@3319, uploadProof@3330, put@3347, attachProof@3362, proofUrl@3373, T@3412, esc@3413, C@3415, live@3416, catChip@3427, urgency@3434, load@3443, mountStrip@3451, openBoard@3481, close@3493, shell@3495, wireShell@3517, render@3523, item@3562, adminBar@3582, wireAdminBar@3586, wireItems@3590, fld@3605, editForm@3610, wireEdit@3638, T@3690, esc@3691, today@3696, daysBetween@3697, isAdmin@3702, track@3729, autoMotif@3798, drawn@3804, read@3967, write@3976, order@3982, pool@3989, shelf@4002, dropped@4004, decorate@4006, push@4018, remove@4042, restoreSeeds@4052, open@4062, close@4075, shellHtml@4080, wireShell@4142, onKey@4148, render@4152, renderRail@4158, renderBody@4173, statusChip@4233, fmtDate@4241, card@4251, keyDates@4278, foot@4291, fld@4307, form@4313, wireForm@4381, T@4435, esc@4436, C@4438, close@4440, gate@4443, open@4452, field@4463, render@4470, val@4527, wire@4529, T@4604, esc@4605, norm@4610, digits@4611, daysSince@4613, fmtDate@4617, build@4627, statusChip@4675, apply@4683, csv@4703, download@4718, close@4728, onKey@4732, open@4734, load@4786, render@4813, franceCandidates@4895, franceHtml@4910, wireFrance@4929, backupHtml@4965, wireBackup@4987, money@5033, payStatusChip@5038, loadPayments@5049, renderPayments@5057, payRow@5201, proofLightbox@5241, close@5251, onKey@5255, stat@5264, opt@5267, rowHtml@5271, orphanNote@5295, forTrack@5780, byDim@5819, subjectItems@5822, classBand@5888, seedFrom@5903, rng@5909, topicOf@5913, pool@5920, select@5932, served@5962, subjectScores@5965, rankPaths@5978, reactH@6002, streamBlock@6010, otpSettings@6083, saveOtpSettings@6102, send@6109, sendNow@6119, hostOf@6198, lastDiagnostic@6201, deliveryNote@6216, fallbackCode@6248, setNav@6262, goHome@6263, normText@6331, hasAny@6339, whole@6343, routeIntent@6352, ovs@6383, cuts@6384, whichCountry@6396, answerColleges@6407, answerCutoff@6423, answerFact@6483, siteAnswer@6495, streamLocked@6553, eligibleFor@6558, oneVector@6573, relative@6581, normaliseInputs@6589, formulaMax@6600, rankTracks@6611, confidenceNote@6639, ageFrom@6672, isMinor@6682, newCode@6691, noticeText@6697, request@6706, verify@6749, selfConsent@6765, record@6772, status@6786, admissionWindow@6844, navigate@6851, destinationList@6858, chatRoute@6870, homeCountry@6914, scoped@6918, declaredAll@6919, declaredFor@6928, setDeclared@6929, backtest@6939, homeButton@6956, lower@7070, inferBoard@7072, inferSetting@7083, inferLearner@7092, overrides@7103, setOverride@7106, profile@7113, classBand@7692, planFor@7701, seedFrom@7721, rng@7727, topicOf@7731, admits@7738, priorityOf@7750, poolFor@7764, pick@7771, draw@7780, aptQuota@7818, seenAll@7838, seenBefore@7841, rememberServed@7846, select@7856, served@7884, attAll@7902, attSave@7905, attRow@7908, attSet@7914, mergeFromAccount@7933, contactKey@7992, codeFor@7996, spentAll@8006, markSpent@8009, isSpent@8015, redeem@8019, mathsAsked@8070, mathsTrack@8077, saveDetails@8086, closePreflight@8112, preflight@8117, opt@8131, field@8138, renderMaths@8182, finish@8195, blockedMessage@8219, installGate@8225, esc@8275, closeAdmin@8280, onAdminKey@8284, narrow@8286, adminStyles@8289, roster@8304, key@8317, openAdmin@8331, renderAdmin@8363, stateHtml@8386, buttons@8392, mountLauncher@8510, bandFor@8754, aptRead@8762, signatureMoves@8777, roadmap@8832, fundingLines@8867, schoolContext@8890, watchOuts@8927, mathsNote@8973, reactH@9001, head@9007, para@9012, barRow@9017, courseRows@9027, eliteStreamBlock@9049, install@9203, classNum@9276, planFor@9295, totalFor@9300, harvest@9315, poolFor@9328, topicOf@9345, seedFrom@9356, rng@9362, aptQuota@9384, admits@9399, draw@9406, selectV2@9413, served@9460, sectionOf@9480, sectionRanges@9486, coverage@9498, clockGet@9524, clockStart@9530, clockLeft@9535, clockClear@9539, mmss@9543, signature@9557, saveDraft@9562, loadDraft@9569, clearDraft@9575, onQuiz@9588, paintClock@9648, notify@9690, yearsOf@9717, appetite@9734, durationAdjust@9766, reactH@9781, coverageBlock@9790, v2StreamBlock@9834, itemIndex@9864, paperIds@9876, variance@9883, alphaOf@9894, scoreItem@9910, matrixFor@9921, reliability@9955, install@9976, T@10435, $@10436, renderChips@10438, subItems@10448, timeItems@10454, render@10460, roleLabel@10476, updateCert@10486, build@10555, open@10585, hide@10591, T@10698, esc@10699, PAY@10704, GLB@10705, user@10706, isAdmin@10707, webinar@10708, read@10714, write@10726, loadSdk@10733, cloud@10745, cloudSave@10760, cloudCounts@10778, loadRemote@10796, saveRemote@10810, remoteAt@10818, pad@10821, ymd@10822, sessions@10827, dateLabel@10841, seatsUsed@10849, cap@10855, zoomFor@10864, taxOf@10879, money@10889, inrOf@10896, receiptNumber@10901, notify@10906, bookingText@10932, mailtoLink@10954, waLink@10959, supportMailto@10964, icsFor@10974, stamp@10975, downloadIcs@10996, printReceipt@11006, open@11041, close@11061, shell@11066, wireShell@11116, onKey@11121, render@11125, browseHtml@11151, wireBrowse@11189, formHtml@11204, fld@11206, wireForm@11236, payHtml@11258, wirePay@11304, confirmBooking@11319, doneHtml@11346, wireDone@11391, adminHtml@11400, wireAdmin@11445, say@11449, report@11455, T@11558, esc@11559, petals@11688, bars@11703, sliders@11715, compass@11729, rings@11745, label@11760, svg@11763, mount@11770, css@11782, nameOf@11830, tabsHtml@11836, panelHtml@11847, dotsHtml@11861, paint@11868, go@11887, wire@11901, T@11972, esc@11973, G@11978, cfg@11980, msLeft@11996, dismissed@12000, dismiss@12003, endLabel@12007, leftLabel@12015, nextPrice@12023, nowPrice@12028, mount@12032, paint@12042, T@12131, esc@12132, L@12137, load@12139, actualsFor@12149, isVerified@12153, latest@12156, reconcile@12174, staleTracks@12187, mount@12203, skeleton@12213, css@12217, badge@12245, paint@12251, card@12287, fmt@12300, detail@12304, T@12364, L@12365, esc@12366, score@12535, readout@12592, open@12639, close@12652, onKey@12657, css@12659, render@12696, question@12710, report@12730, wire@12758, startAssessment@12776, mountInvite@12790, G@12842, esc@12843, safe@12848, mount@12850, T@12853
 ### `schools-directory-india.html`
 - L10 style
 - L188 h2 `Find any school, and everything about it`
@@ -256,6 +259,8 @@ _(150 structural anchors, first 120 shown — grep for the rest)_
 - L22 data `CFG`
 - L36 data `KEY`
 - functions (13): T@40, esc@41, G@46, cfg@48, msLeft@64, dismissed@68, dismiss@71, endLabel@75, leftLabel@83, nextPrice@91, nowPrice@96, mount@100, paint@110
+### `tools/claude/tests/test_webhook.js`
+- functions (3): load@4, post@21, run@45
 ### `tools/claude/codemap.py`
 - functions (4): tracked_files@47, human@59, scan@63, main@82
 ### `webinar-schema.sql`
@@ -271,4 +276,4 @@ _(150 structural anchors, first 120 shown — grep for the rest)_
 ### `tools/claude/check_html.py`
 - functions (1): check@16
 ### `tools/claude/sync_modules.py`
-- functions (1): main@29
+- functions (1): main@30

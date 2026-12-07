@@ -20,6 +20,7 @@ MODULES = {
     "disha-dimensions-module": "dimensions-module.js",
     "disha-earlybird-module": "earlybird-module.js",
     "disha-sample-module": "sample-module.js",
+    "disha-trust-module": "trust-module.js",
     "disha-v2-layer": "disha-v2-layer.js",
     "disha-elite-layer": "disha-elite-layer.js",
     "disha-bank-500": "disha-bank-500.js",

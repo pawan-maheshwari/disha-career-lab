@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLN Module 0: Why every child must read and count by Grade 3</title>
+<meta name="claude:search" content="An interactive opening module for a school course on foundational literacy and numeracy (FLN) in India, aligned with the NIPUN Bharat mission. A teacher and child explore a growing learning tree, grade-by-grade reading and number goals, national survey gaps, and a five-step joint session, then try a short quiz. It switches between English, Hindi and five other Indian languages and can read sections aloud. Bright maroon and saffron explainer with tabs and bar charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Da+2:wght@700&family=Baloo+Tamma+2:wght@700&family=Baloo+Tammudu+2:wght@700&family=Baloo+Thambi+2:wght@700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#170b0b);--ink:light-dark(#2a1414,#f6e9e4);--mut:light-dark(#6b5050,#c9b1ab);--brand:#8C1515;--br2:light-dark(#8C1515,#e36a5c);--saf:#f5a623;--leaf:#2f8f4e;--card:light-dark(#ffffff,#241313);--line:light-dark(#ecdcd2,#3d2320);--soft:light-dark(#fbeee2,#2c1716);--hd:"Baloo 2"}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:lang(bn){--hd:"Baloo Da 2"}html:lang(kn){--hd:"Baloo Tamma 2"}html:lang(te){--hd:"Baloo Tammudu 2"}html:lang(ta){--hd:"Baloo Thambi 2"}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd),"Baloo 2",Hind,system-ui,sans-serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(32px,5.2vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);color:var(--br2)}h3{font-size:21px}
+p{margin:0 0 .8em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.topbar{background:#6e1010;color:#fff}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:8px}
+.topbar label{font-weight:600;font-size:15px}
+.topbar select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:4px 10px;background:#fff;color:#2a1414}
+.topbar .listen{border-color:#fff;color:#fff}
+.banner{flex-basis:100%;background:var(--saf);color:#2a1414;border-radius:10px;padding:6px 12px;font-size:14px}
+.banner[hidden]{display:none}
+header{background:var(--brand);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:32px 28px}
+header p{color:#ffe9e0}
+.kick{display:inline-block;background:var(--saf);color:#2a1414;font-weight:600;border-radius:99px;padding:2px 14px;font-size:14px;margin-bottom:14px}
+.def{background:#fff;color:#2a1414;border-radius:16px;padding:16px 18px;margin-top:16px;border-left:6px solid var(--saf)}
+.def b{color:#8C1515}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding-block:8px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+@media(max-width:900px){nav{position:static}}
+section{padding-block:48px;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.sh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
+.sh h2{flex:1 1 320px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){header .wrap,.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--br2);background:transparent;color:var(--ink);padding:6px 16px;font-weight:600}
+button[aria-pressed=true],button.on{background:var(--br2);color:#fff}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.listen{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.listen svg{width:18px;height:18px;fill:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+#tree{width:100%;height:auto;display:block}
+#tree .part{cursor:pointer;transition:opacity .4s}
+#tree .dim{opacity:.18}
+#tree text{font:600 13px Hind,"Baloo Da 2","Baloo Tamma 2","Baloo Tammudu 2","Baloo Thambi 2",sans-serif;fill:#2a1414;pointer-events:none}
+#tree .w{fill:#fff}
+#treeinfo{min-height:120px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.track{height:22px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.fill{height:100%;transition:width .7s ease}
+.num{font-weight:600;text-align:right}
+.stackbar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0 6px}
+.stackbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:600px){.goal{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+.goal ul{margin:0;padding-left:1.2em}.goal li{margin:4px 0}
+.ladder{display:flex;gap:6px;align-items:flex-end;height:120px;margin:8px 0 4px}
+.ladder div{flex:1;background:var(--line);border-radius:8px 8px 0 0;transition:height .5s;display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:600;padding-bottom:4px}
+.ladder div.on{background:var(--saf);color:#2a1414}
+.big{font:800 clamp(44px,7vw,72px)/1 "Baloo 2",sans-serif;color:var(--br2)}
+.note{font-size:14px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);text-align:left;min-height:84px}
+.step b{display:block;font-family:var(--hd),"Baloo 2",sans-serif;font-size:18px}
+.step small{color:var(--mut)}
+.step.on{border-color:var(--saf);background:light-dark(#fff4de,#3a2412)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:15px}
+.flow div b{display:block;color:var(--br2)}
+.chip{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;font-size:13px;margin:2px}
+.langcard{margin-top:16px;border-left:6px solid var(--saf)}
+.q{margin:14px 0}.q p{font-weight:600}
+.q .row button{border-color:var(--line)}
+.q button.right{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.q button.wrong{background:#b3261e;border-color:#b3261e;color:#fff}
+.fb{min-height:1.6em;font-size:15px}
+footer{padding-block:32px;font-size:14px;color:var(--mut)}
+footer ol{padding-left:1.2em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+ <label for="lang" data-k="langLabel">Language</label>
+ <select id="lang">
+  <option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="mr">मराठी (Marathi)</option>
+  <option value="bn">বাংলা (Bengali)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option>
+ </select>
+ <button class="listen" data-sec="top" type="button"></button>
+ <p class="banner" id="banner" hidden></p>
+</div></div>
+
+<header id="top"><div class="wrap">
+ <div>
+  <span class="kick" data-k="kick"></span>
+  <h1 data-k="h1"></h1>
+  <p data-k="intro"></p>
+  <div class="def"><b data-k="defT"></b> <span data-k="def"></span></div>
+ </div>
+ <div class="card" style="background:#fff;color:#2a1414">
+  <svg id="tree" viewBox="0 0 420 360" role="img">
+   <g class="part" data-p="roots" tabindex="0" role="button">
+    <path d="M210 270 C190 300 150 310 110 330 M210 270 C215 305 205 330 210 350 M210 270 C[REDACTED-PAN]" stroke="#8a5a2b" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <rect x="34" y="318" width="108" height="26" rx="13" fill="#fde2b8"/><text x="88" y="336" text-anchor="middle" data-t="talk"></text>
+    <rect x="156" y="332" width="108" height="26" rx="13" fill="#fde2b8"/><text x="210" y="350" text-anchor="middle" data-t="sounds"></text>
+    <rect x="278" y="318" width="108" height="26" rx="13" fill="#fde2b8"/><text x="332" y="336" text-anchor="middle" data-t="numsense"></text>
+   </g>
+   <g class="part" data-p="trunk" tabindex="0" role="button">
+    <path d="M190 280 L196 150 L224 150 L230 280 Z" fill="#8a5a2b"/>
+    <rect x="140" y="205" width="140" height="26" rx="13" fill="#ffd38a"/><text x="210" y="223" text-anchor="middle" data-t="fluent"></text>
+   </g>
+   <g class="part" data-p="branches" tabindex="0" role="button">
+    <circle cx="210" cy="95" r="80" fill="#3d9b5a"/><circle cx="125" cy="125" r="55" fill="#2f8f4e"/><circle cx="295" cy="125" r="55" fill="#2f8f4e"/>
+    <text class="w" x="210" y="70" text-anchor="middle" data-t="science"></text><text class="w" x="125" y="128" text-anchor="middle" data-t="stories"></text>
+    <text class="w" x="295" y="128" text-anchor="middle" data-t="money"></text><text class="w" x="210" y="108" text-anchor="middle" data-t="history"></text>
+    <text class="w" x="210" y="140" text-anchor="middle" data-t="every"></text>
+   </g>
+  </svg>
+  <div id="treeinfo" aria-live="polite"></div>
+ </div>
+</div></header>
+
+<nav><div class="wrap scroll" id="nav"></div></nav>
+
+<section id="why"><div class="wrap">
+ <div class="sh"><h2 data-k="whyH"></h2><button class="listen" data-sec="why" type="button"></button></div>
+ <div class="grid2">
+  <div>
+   <p data-k="whyP"></p>
+   <div class="row" role="group"><button id="pA" type="button" data-k="pathA"></button><button id="pB" type="button" data-k="pathB"></button></div>
+   <div class="ladder" id="ladder" aria-hidden="true"></div>
+   <p class="note" id="ladnote"></p>
+   <p class="note" data-k="ladNote"></p>
+  </div>
+  <div class="card">
+   <div class="big">85%</div>
+   <p><b data-k="brainB"></b> <span data-k="brainP"></span></p>
+   <div class="track" style="height:30px"><div class="fill" style="width:85%;background:var(--saf)"></div></div>
+   <p class="note" style="margin-top:8px" data-k="brainNote"></p>
+  </div>
+ </div>
+</div></section>
+
+<section id="shapes" class="alt"><div class="wrap">
+ <div class="sh"><h2 data-k="shapesH"></h2><button class="listen" data-sec="shapes" type="button"></button></div>
+ <p data-k="shapesP"></p>
+ <div class="row" role="tablist" id="dgTabs"></div>
+ <div class="card" id="dgBody" role="tabpanel"></div>
+</div></section>
+
+<section id="goals"><div class="wrap">
+ <div class="sh"><h2 data-k="goalsH"></h2><button class="listen" data-sec="goals" type="button"></button></div>
+ <p data-k="goalsP"></p>
+ <div class="row" role="tablist" id="gTabs"></div>
+ <div class="goal" id="gBody"></div>
+ <p class="note" style="margin-top:12px" data-k="goalsNote"></p>
+</div></section>
+
+<section id="gaps" class="alt"><div class="wrap">
+ <div class="sh"><h2 data-k="gapsH"></h2><button class="listen" data-sec="gaps" type="button"></button></div>
+ <p data-k="gapsP"></p>
+ <div class="row" role="tablist" id="sTabs"></div>
+ <div class="card" id="sBody"></div>
+</div></section>
+
+<section id="disha"><div class="wrap">
+ <div class="sh"><h2 data-k="dishaH"></h2><button class="listen" data-sec="disha" type="button"></button></div>
+ <div class="grid2">
+  <div>
+   <p data-k="dishaP"></p>
+   <div class="steps" id="steps"></div>
+   <div class="card" id="stepInfo" aria-live="polite"></div>
+   <div class="card langcard"><h3 data-k="langH"></h3><p data-k="langP"></p></div>
+  </div>
+  <div>
+   <h3 data-k="flowH"></h3>
+   <p data-k="flowP"></p>
+   <div class="flow" id="flow"></div>
+   <p style="margin-top:14px" id="chips"></p>
+   <p class="note" data-k="dpdp"></p>
+  </div>
+ </div>
+</div></section>
+
+<section id="check" class="alt"><div class="wrap">
+ <div class="sh"><h2 data-k="checkH"></h2><button class="listen" data-sec="check" type="button"></button></div>
+ <p data-k="checkP"></p>
+ <div id="quiz"></div>
+ <p id="score" class="fb" aria-live="polite"></p>
+ <button id="again" type="button" data-k="again"></button>
+</div></section>
+
+<footer id="sources"><div class="wrap">
+ <h3 style="color:var(--ink)" data-k="srcH"></h3>
+ <ol>
+  <li>Ministry of Education, NIPUN Bharat mission and guidelines (2021).</li>
+  <li>Ministry of Education, National Education Policy 2020, chapter 2 and paragraph 4.11.</li>
+  <li>NCERT, National Curriculum Framework for the Foundational Stage (20 October 2022).</li>
+  <li>NCERT, Foundational Learning Study 2022 (Grade 3, about 86,000 children, 20 languages).</li>
+  <li>NCERT PARAKH, Rashtriya Sarvekshan 2024 (December 2024).</li>
+  <li>Pratham, ASER 2024 rural survey (January 2025).</li>
+  <li>Ministry of Education, National Achievement Survey 2017.</li>
+  <li>Government of India, Digital Personal Data Protection Act 2023 and Rules 2025.</li>
+ </ol>
+ <p data-k="disclaimer"></p>
+</div></footer>
+
+<script>
+{
+const NAV=["why","shapes","goals","gaps","disha","check","sources"];
+const D={
+en:{
+ langLabel:"Language",listen:"Listen",noVoice:"This device has no voice for this language, so it can't read aloud.",
+ kick:"Module 0 · for a teacher and child together",
+ h1:"Every child reading and counting by Grade 3",
+ intro:"This opening module explains what India's NIPUN Bharat mission means by foundational literacy and numeracy (FLN), why it matters, where children stand today, and how the DISHA course helps close the gap. Tap the tree to see how early skills grow into everything else.",
+ defT:"FLN, as the Government of India defines it:",
+ def:"a child can read with understanding and do basic maths, such as adding and taking away, by the end of Grade 3. NIPUN Bharat (launched 5 July 2021) covers children aged 3 to 9 and aims for every child to reach this by 2026–27.",
+ treeAria:"Learning tree: roots are early skills, the trunk is reading and number fluency, branches are every later subject",
+ treeH:"Tap a part of the tree",treeP:"Roots, trunk or branches: each shows one stage of how FLN shapes a child.",
+ tree:{roots:["Roots: early skills","Talking, listening, hearing sounds in words, and a feel for 'more' and 'less'. NCF-FS builds these through songs, stories and play from age 3."],
+  trunk:["Trunk: fluency","By Grade 3 the child reads a short passage smoothly with meaning and works with numbers up to 9999. This is the NIPUN goal."],
+  branches:["Branches: every subject","A fluent reader and counter can learn science, history, stories, money and time on their own. Without the trunk, the branches can't grow."]},
+ svg:{talk:"Talk & listen",sounds:"Sounds",numsense:"Number sense",fluent:"Read & count fluently",science:"Science",stories:"Stories",money:"Money & time",history:"History",every:"Every subject"},
+ nav:["Why it matters","How FLN shapes a child","NIPUN goals by grade","Where children stand","How DISHA helps","Quick check","Sources"],
+ whyH:"Up to Grade 3 a child learns to read. After that, they read to learn.",
+ whyP:"From Grade 4 onwards, textbooks assume a child can already read and count. A child who can't falls further behind every year, in every subject. That is why NEP 2020 calls FLN the most urgent priority in school education, and why the National Curriculum Framework for the Foundational Stage (NCF-FS, 2022) builds learning for ages 3 to 8 around play.",
+ pathA:"Child gets FLN by Grade 3",pathB:"Child misses FLN",
+ ladA:"With FLN, learning keeps climbing in each later grade.",ladB:"Without FLN, the child falls further behind as lessons assume reading.",
+ ladNote:"This picture shows the idea, not measured data.",grade:"G",
+ brainB:"of a child's brain development happens before age 6,",brainP:"according to NCF-FS. Talking, listening, sounds and counting grow fastest in these years, so a joint teacher and child session now does the most good.",
+ brainNote:"Bar: share of brain development before age 6 (NCF-FS).",
+ shapesH:"NIPUN Bharat sets three goals for the whole child",
+ shapesP:"FLN is not only reading and sums. NIPUN Bharat links it to three developmental goals. Tap each to see what it looks like in a classroom.",
+ dgIn:"In a DISHA session:",
+ dg:[{t:"Health and wellbeing",d:"Children are healthy, feel safe and move with confidence.",c:"Morning circle songs with actions; the teacher notices a child who is tired or upset before the lesson starts."},
+  {t:"Effective communicators",d:"Children talk, listen, read and write in their home language and then other languages.",c:"The child retells a picture story in their own words; the teacher asks 'what happened next?'"},
+  {t:"Involved learners",d:"Children explore, solve problems and connect with the world around them, including numbers and shapes.",c:"Sorting leaves by size, counting steps to the gate, spotting triangles in the classroom."}],
+ goalsH:"What a child should manage at each stage",
+ goalsP:"NIPUN Bharat's grade-wise targets, called Lakshya, tell a teacher what 'on track' looks like. Pick a stage.",
+ goalsNote:"Targets summarised from the NIPUN Bharat guidelines and PIB releases; the course team should confirm the exact figures against the guidelines' annexure before printing.",
+ litH:"Reading and language",numH:"Numbers and maths",numLbl:"Numbers the child works with",
+ gname:["Balvatika","Grade 1","Grade 2","Grade 3"],
+ G:[{t:"Balvatika (age 5–6)",lit:["Knows letters and their sounds","Reads simple words of 2–3 letters"],num:["Recognises and reads numbers up to 10","Puts objects and pictures in order"]},
+  {t:"Grade 1",lit:["Reads short sentences of 4–5 simple words","Understands what was read"],num:["Reads and writes numbers up to 99","Does simple addition and subtraction"]},
+  {t:"Grade 2",lit:["Reads 45–60 words a minute correctly","Understands age-appropriate text"],num:["Reads and writes numbers up to 999","Subtracts within 99"]},
+  {t:"Grade 3 (NIPUN goal)",lit:["Reads at least 60 words a minute correctly","Reads with understanding, the FLN target"],num:["Reads and writes numbers up to 9999","Solves simple multiplication"]}],
+ gapsH:"Many Grade 3 children are not there yet",
+ gapsP:"Four national surveys measure FLN in different ways, so their numbers can't be compared directly. Each one points the same way: a large share of children reach Grade 3 without secure reading and maths.",
+ legend:["Exceeded","Met","Partly met","Lacked basics"],
+ S:[{t:"FLS 2022",h:"Foundational Learning Study 2022",d:"NCERT tested about 86,000 Grade 3 children in 10,000 schools across 20 languages in March 2022. Share of children at each level:",stackL:"Numeracy",more:"In English, 34% exceeded the expected level and 15% lacked basic skills. In Hindi, 25% exceeded and 21% lacked basic skills."},
+  {t:"PRS 2024",h:"PARAKH Rashtriya Sarvekshan 2024",d:"About 21 lakh children across 781 districts, December 2024. Grade 3 average scores:",bars:["Language","Maths"],more:"Fewer than 60% of Grade 3 children could add and subtract two-digit numbers fluently. Scheduled Tribe children scored lowest on average."},
+  {t:"ASER 2024",h:"ASER 2024, rural India",d:"Share of Std III children who can read a Std II level text, and do a two-digit subtraction:",bars:["Read Std II text, govt schools 2022","Read Std II text, govt schools 2024","Subtraction, govt schools 2024","Subtraction, all schools 2024"],more:"Reading in government schools rose by about 7 points in two years, the fastest rise ASER has recorded, but three in four children still can't read a Grade 2 text."},
+  {t:"NAS 2017",h:"National Achievement Survey 2017",d:"Class III results that helped prompt NIPUN Bharat:",bars:["Language","Maths"],more:"NEP 2020 estimated that over 5 crore primary school children had not reached FLN. The World Bank puts India's learning poverty at about 55%."}],
+ dishaH:"How DISHA helps close the gap",
+ dishaP:"Every DISHA FLN lesson is one 15-minute session that a teacher and child do together. Tap through the five steps.",
+ steps:[["Hello","2 min","Greet by name, a quick song or rhyme. The child settles and feels safe."],
+  ["Teacher shows","3 min","The teacher models today's one skill, such as the sound 'm' or counting to 20, with a picture card."],
+  ["Together","6 min","Child and teacher play the skill on screen. If the child is stuck, the teacher uses three hints: point, say, show."],
+  ["Child shows","3 min","The child tries alone while the teacher watches, without helping."],
+  ["Teacher records","1 min","The teacher taps one mark: Not yet, Getting there, Got it or NIPUN-ready."]],
+ langH:"Every lesson in the child's own language",
+ langP:"NEP 2020 says children learn best in their home language, at least until Grade 5. The teacher picks the child's language at the start, and a Listen button reads each lesson aloud for children who can't read yet.",
+ flowH:"Each check feeds the school's FLN picture",
+ flowP:"The teacher marks each skill as Not yet, Getting there, Got it or NIPUN-ready. Four times a year the school sees which children need help, and the government receives totals only.",
+ flow:[["Child","Plays and shows the skill with the teacher."],["Teacher","Records one simple mark per skill."],["School","Sees each child's progress, by name, privately."],["Government","Gets class and school totals only, never names."]],
+ chips:["Parent consent first","Groups under 10 hidden","Checks in weeks 1, 12, 24, 36"],
+ dpdp:"India's data protection law (DPDP Act 2023) treats anyone under 18 as a child and needs a parent's verifiable consent, so DISHA asks parents before any record is kept.",
+ checkH:"Quick check for teacher and child",
+ checkP:"Read each question aloud together. The child chooses, and the teacher helps explain the answer.",
+ Q:[["By the end of which grade should every child read with meaning and do basic maths?",["Grade 1","Grade 3","Grade 5"],1,"NIPUN Bharat's goal is the end of Grade 3."],
+  ["What happens after Grade 3?",["Children read to learn","Children stop reading","Children only do maths"],0,"First we learn to read, then we read to learn every subject."],
+  ["What does the government receive from DISHA?",["Each child's name and marks","Totals for the class and school","Nothing at all"],1,"Only totals, never names, and only with parent consent."]],
+ yes:"Yes! ",notq:"Not quite. ",score:(s,n)=>`You got ${s} of ${n}. `+(s===n?"Wonderful work together!":"Talk through the ones you missed, then try again."),
+ again:"Try again",srcH:"Sources",
+ disclaimer:"DISHA Career Lab · FLN course, Module 0 draft. Not an official Government of India publication.",
+ banner:""
+},
+hi:{
+ langLabel:"भाषा",listen:"सुनें",noVoice:"इस डिवाइस पर इस भाषा की आवाज़ नहीं है, इसलिए यह पढ़कर नहीं सुना सकता।",
+ kick:"मॉड्यूल 0 · शिक्षक और बच्चा साथ मिलकर",
+ h1:"कक्षा 3 तक हर बच्चा पढ़े और गिने",
+ intro:"यह पहला मॉड्यूल बताता है कि भारत सरकार का निपुण भारत मिशन बुनियादी साक्षरता और संख्या ज्ञान (FLN) से क्या समझता है, यह क्यों ज़रूरी है, आज बच्चे कहाँ हैं, और दिशा का कोर्स यह कमी दूर करने में कैसे मदद करता है। पेड़ को छूकर देखिए कि शुरुआती कौशल आगे की हर पढ़ाई में कैसे बढ़ते हैं।",
+ defT:"भारत सरकार के अनुसार FLN:",
+ def:"कक्षा 3 के अंत तक बच्चा समझ के साथ पढ़ सके और जोड़ना-घटाना जैसा बुनियादी गणित कर सके। निपुण भारत (5 जुलाई 2021 को शुरू) 3 से 9 साल के बच्चों के लिए है, और इसका लक्ष्य है कि 2026–27 तक हर बच्चा यहाँ तक पहुँचे।",
+ treeAria:"सीखने का पेड़: जड़ें शुरुआती कौशल हैं, तना पढ़ने और गिनने की रवानी है, डालियाँ आगे के सभी विषय हैं",
+ treeH:"पेड़ के किसी हिस्से को छुएँ",treeP:"जड़, तना या डालियाँ: हर हिस्सा दिखाता है कि FLN बच्चे को कैसे गढ़ता है।",
+ tree:{roots:["जड़: शुरुआती कौशल","बोलना, सुनना, शब्दों में ध्वनियाँ पहचानना, और 'ज़्यादा' व 'कम' की समझ। NCF-FS इन्हें 3 साल की उम्र से गीत, कहानी और खेल से बढ़ाता है।"],
+  trunk:["तना: रवानी","कक्षा 3 तक बच्चा एक छोटा पाठ अर्थ समझते हुए आसानी से पढ़ता है और 9999 तक की संख्याओं के साथ काम करता है। यही निपुण लक्ष्य है।"],
+  branches:["डालियाँ: हर विषय","जो बच्चा आसानी से पढ़ता और गिनता है, वह विज्ञान, इतिहास, कहानियाँ, पैसा और समय ख़ुद सीख सकता है। तने के बिना डालियाँ नहीं बढ़ सकतीं।"]},
+ svg:{talk:"बोलना-सुनना",sounds:"ध्वनियाँ",numsense:"संख्या की समझ",fluent:"आसानी से पढ़ना-गिनना",science:"विज्ञान",stories:"कहानियाँ",money:"पैसा और समय",history:"इतिहास",every:"हर विषय"},
+ nav:["यह क्यों ज़रूरी है","FLN बच्चे को कैसे गढ़ता है","कक्षा-वार लक्ष्य","आज बच्चे कहाँ हैं","दिशा कैसे मदद करता है","छोटा अभ्यास","स्रोत"],
+ whyH:"कक्षा 3 तक बच्चा पढ़ना सीखता है। उसके बाद वह पढ़कर सीखता है।",
+ whyP:"कक्षा 4 से किताबें मान लेती हैं कि बच्चा पढ़ और गिन सकता है। जो बच्चा नहीं कर पाता, वह हर साल हर विषय में और पीछे छूटता जाता है। इसीलिए राष्ट्रीय शिक्षा नीति 2020 FLN को स्कूली शिक्षा की सबसे ज़रूरी प्राथमिकता कहती है, और बुनियादी चरण का राष्ट्रीय पाठ्यचर्या ढाँचा (NCF-FS, 2022) 3 से 8 साल की पढ़ाई को खेल पर आधारित रखता है।",
+ pathA:"बच्चे ने कक्षा 3 तक FLN पाया",pathB:"बच्चा FLN से चूक गया",
+ ladA:"FLN के साथ, हर अगली कक्षा में सीखना ऊपर चढ़ता रहता है।",ladB:"FLN के बिना, बच्चा और पीछे छूटता जाता है, क्योंकि पाठ मान लेते हैं कि वह पढ़ सकता है।",
+ ladNote:"यह चित्र विचार को दिखाता है, मापा गया आँकड़ा नहीं।",grade:"क",
+ brainB:"दिमाग़ी विकास 6 साल की उम्र से पहले हो जाता है,",brainP:"NCF-FS के अनुसार। बोलना, सुनना, ध्वनियाँ और गिनती इन्हीं सालों में सबसे तेज़ी से बढ़ते हैं, इसलिए अभी शिक्षक और बच्चे का साथ बैठना सबसे ज़्यादा फ़ायदा देता है।",
+ brainNote:"पट्टी: 6 साल से पहले होने वाले दिमाग़ी विकास का हिस्सा (NCF-FS)।",
+ shapesH:"निपुण भारत पूरे बच्चे के लिए तीन लक्ष्य तय करता है",
+ shapesP:"FLN सिर्फ़ पढ़ना और जोड़-घटाना नहीं है। निपुण भारत इसे तीन विकास लक्ष्यों से जोड़ता है। हर लक्ष्य को छूकर देखिए कि कक्षा में यह कैसा दिखता है।",
+ dgIn:"दिशा सत्र में:",
+ dg:[{t:"स्वास्थ्य और कल्याण",d:"बच्चे स्वस्थ रहें, सुरक्षित महसूस करें और आत्मविश्वास से चलें-फिरें।",c:"सुबह के घेरे में हाव-भाव वाले गीत; पाठ शुरू होने से पहले शिक्षक देख लेते हैं कि कोई बच्चा थका या उदास तो नहीं।"},
+  {t:"प्रभावी संवाद करने वाले",d:"बच्चे पहले अपनी घर की भाषा में, फिर दूसरी भाषाओं में बोलें, सुनें, पढ़ें और लिखें।",c:"बच्चा चित्र-कहानी अपने शब्दों में दोबारा सुनाता है; शिक्षक पूछते हैं, 'फिर क्या हुआ?'"},
+  {t:"सक्रिय शिक्षार्थी",d:"बच्चे खोजें, समस्याएँ सुलझाएँ और अपने आसपास की दुनिया से जुड़ें, जिसमें संख्याएँ और आकार भी शामिल हैं।",c:"पत्तियों को आकार के हिसाब से छाँटना, गेट तक कदम गिनना, कक्षा में त्रिकोण ढूँढना।"}],
+ goalsH:"हर चरण में बच्चा क्या कर पाए",
+ goalsP:"निपुण भारत के कक्षा-वार लक्ष्य शिक्षक को बताते हैं कि 'सही राह पर' होना कैसा दिखता है। एक चरण चुनें।",
+ goalsNote:"लक्ष्य निपुण भारत दिशानिर्देशों और PIB विज्ञप्तियों से संक्षेप में लिए गए हैं; छापने से पहले कोर्स टीम को दिशानिर्देशों के परिशिष्ट से सटीक आँकड़े मिला लेने चाहिए।",
+ litH:"पढ़ना और भाषा",numH:"संख्याएँ और गणित",numLbl:"बच्चा किन संख्याओं तक काम करता है",
+ gname:["बालवाटिका","कक्षा 1","कक्षा 2","कक्षा 3"],
+ G:[{t:"बालवाटिका (5–6 साल)",lit:["अक्षर और उनकी ध्वनियाँ पहचानता है","2–3 अक्षरों वाले सरल शब्द पढ़ता है"],num:["10 तक की संख्याएँ पहचानता और पढ़ता है","चीज़ों और चित्रों को क्रम में लगाता है"]},
+  {t:"कक्षा 1",lit:["4–5 सरल शब्दों वाले छोटे वाक्य पढ़ता है","जो पढ़ा उसे समझता है"],num:["99 तक की संख्याएँ पढ़ता और लिखता है","सरल जोड़ और घटाव करता है"]},
+  {t:"कक्षा 2",lit:["एक मिनट में 45–60 शब्द सही पढ़ता है","उम्र के अनुसार पाठ समझता है"],num:["999 तक की संख्याएँ पढ़ता और लिखता है","99 तक घटाव करता है"]},
+  {t:"कक्षा 3 (निपुण लक्ष्य)",lit:["एक मिनट में कम से कम 60 शब्द सही पढ़ता है","समझ के साथ पढ़ता है, यही FLN लक्ष्य है"],num:["9999 तक की संख्याएँ पढ़ता और लिखता है","सरल गुणा हल करता है"]}],
+ gapsH:"कक्षा 3 के कई बच्चे अभी वहाँ तक नहीं पहुँचे",
+ gapsP:"चार राष्ट्रीय सर्वेक्षण FLN को अलग-अलग तरीक़ों से मापते हैं, इसलिए उनके आँकड़ों की सीधी तुलना नहीं हो सकती। फिर भी सब एक ही बात दिखाते हैं: बहुत से बच्चे पक्के पढ़ने और गणित के बिना कक्षा 3 तक पहुँच जाते हैं।",
+ legend:["उम्मीद से आगे","उम्मीद पूरी","आंशिक रूप से","बुनियादी कौशल नहीं"],
+ S:[{t:"FLS 2022",h:"बुनियादी अधिगम अध्ययन 2022",d:"NCERT ने मार्च 2022 में 10,000 स्कूलों के लगभग 86,000 कक्षा 3 बच्चों को 20 भाषाओं में परखा। हर स्तर पर बच्चों का हिस्सा:",stackL:"संख्या ज्ञान",more:"अंग्रेज़ी में 34% बच्चे उम्मीद से आगे रहे और 15% में बुनियादी कौशल नहीं थे। हिंदी में 25% आगे रहे और 21% में बुनियादी कौशल नहीं थे।"},
+  {t:"PRS 2024",h:"परख राष्ट्रीय सर्वेक्षण 2024",d:"दिसंबर 2024 में 781 ज़िलों के लगभग 21 लाख बच्चे। कक्षा 3 के औसत अंक:",bars:["भाषा","गणित"],more:"कक्षा 3 के 60% से कम बच्चे दो अंकों की संख्याओं का जोड़-घटाव आसानी से कर पाए। अनुसूचित जनजाति के बच्चों के औसत अंक सबसे कम रहे।"},
+  {t:"ASER 2024",h:"असर 2024, ग्रामीण भारत",d:"कक्षा 3 के वे बच्चे जो कक्षा 2 स्तर का पाठ पढ़ पाते हैं, और दो अंकों का घटाव कर पाते हैं:",bars:["कक्षा 2 का पाठ, सरकारी स्कूल 2022","कक्षा 2 का पाठ, सरकारी स्कूल 2024","घटाव, सरकारी स्कूल 2024","घटाव, सभी स्कूल 2024"],more:"सरकारी स्कूलों में पढ़ने का स्तर दो साल में लगभग 7 अंक बढ़ा, जो असर में अब तक की सबसे तेज़ बढ़त है, फिर भी चार में से तीन बच्चे कक्षा 2 का पाठ नहीं पढ़ पाते।"},
+  {t:"NAS 2017",h:"राष्ट्रीय उपलब्धि सर्वेक्षण 2017",d:"कक्षा 3 के नतीजे, जिनसे निपुण भारत की ज़रूरत सामने आई:",bars:["भाषा","गणित"],more:"राष्ट्रीय शिक्षा नीति 2020 के अनुसार 5 करोड़ से ज़्यादा प्राथमिक स्कूल के बच्चों ने FLN हासिल नहीं किया था। विश्व बैंक के अनुसार भारत में 'लर्निंग पॉवर्टी' लगभग 55% है।"}],
+ dishaH:"दिशा यह कमी दूर करने में कैसे मदद करता है",
+ dishaP:"दिशा का हर FLN पाठ 15 मिनट का एक सत्र है, जिसे शिक्षक और बच्चा साथ करते हैं। पाँचों चरण छूकर देखिए।",
+ steps:[["नमस्ते","2 मिनट","नाम लेकर अभिवादन, एक छोटा गीत या कविता। बच्चा सहज और सुरक्षित महसूस करता है।"],
+  ["शिक्षक दिखाते हैं","3 मिनट","शिक्षक चित्र-कार्ड से आज का एक कौशल करके दिखाते हैं, जैसे 'म' की ध्वनि या 20 तक गिनती।"],
+  ["साथ मिलकर","6 मिनट","बच्चा और शिक्षक स्क्रीन पर साथ खेलते हैं। बच्चा अटके तो शिक्षक तीन संकेत देते हैं: इशारा करें, बोलें, करके दिखाएँ।"],
+  ["बच्चा दिखाता है","3 मिनट","बच्चा अकेले कोशिश करता है और शिक्षक बिना मदद किए देखते हैं।"],
+  ["शिक्षक दर्ज करते हैं","1 मिनट","शिक्षक एक निशान लगाते हैं: अभी नहीं, सीख रहा है, आ गया, या निपुण-तैयार।"]],
+ langH:"हर पाठ बच्चे की अपनी भाषा में",
+ langP:"राष्ट्रीय शिक्षा नीति 2020 कहती है कि बच्चे अपनी घर की भाषा में सबसे अच्छा सीखते हैं, कम से कम कक्षा 5 तक। शुरुआत में शिक्षक बच्चे की भाषा चुनते हैं, और 'सुनें' बटन उन बच्चों के लिए हर पाठ पढ़कर सुनाता है जो अभी पढ़ नहीं पाते।",
+ flowH:"हर जाँच स्कूल की FLN तस्वीर में जुड़ती है",
+ flowP:"शिक्षक हर कौशल को अभी नहीं, सीख रहा है, आ गया या निपुण-तैयार के रूप में दर्ज करते हैं। साल में चार बार स्कूल देखता है कि किन बच्चों को मदद चाहिए, और सरकार को सिर्फ़ कुल संख्याएँ मिलती हैं।",
+ flow:[["बच्चा","शिक्षक के साथ खेलकर कौशल दिखाता है।"],["शिक्षक","हर कौशल पर एक सरल निशान लगाते हैं।"],["स्कूल","हर बच्चे की प्रगति नाम सहित, निजी रूप से देखता है।"],["सरकार","सिर्फ़ कक्षा और स्कूल की कुल संख्याएँ पाती है, नाम कभी नहीं।"]],
+ chips:["पहले माता-पिता की सहमति","10 से छोटे समूह छिपाए जाते हैं","जाँच हफ़्ते 1, 12, 24 और 36 में"],
+ dpdp:"भारत का डेटा संरक्षण क़ानून (DPDP अधिनियम 2023) 18 साल से कम उम्र के हर व्यक्ति को बच्चा मानता है और माता-पिता की सत्यापित सहमति माँगता है, इसलिए दिशा कोई भी रिकॉर्ड रखने से पहले माता-पिता से पूछता है।",
+ checkH:"शिक्षक और बच्चे के लिए छोटा अभ्यास",
+ checkP:"हर सवाल साथ में ज़ोर से पढ़िए। बच्चा जवाब चुनता है और शिक्षक उसे समझाने में मदद करते हैं।",
+ Q:[["हर बच्चे को किस कक्षा के अंत तक समझ के साथ पढ़ना और बुनियादी गणित करना आ जाना चाहिए?",["कक्षा 1","कक्षा 3","कक्षा 5"],1,"निपुण भारत का लक्ष्य कक्षा 3 का अंत है।"],
+  ["कक्षा 3 के बाद क्या होता है?",["बच्चे पढ़कर सीखते हैं","बच्चे पढ़ना बंद कर देते हैं","बच्चे सिर्फ़ गणित करते हैं"],0,"पहले हम पढ़ना सीखते हैं, फिर पढ़कर हर विषय सीखते हैं।"],
+  ["दिशा से सरकार को क्या मिलता है?",["हर बच्चे का नाम और अंक","कक्षा और स्कूल की कुल संख्याएँ","कुछ भी नहीं"],1,"सिर्फ़ कुल संख्याएँ, नाम कभी नहीं, और वह भी माता-पिता की सहमति से।"]],
+ yes:"हाँ! ",notq:"पूरी तरह नहीं। ",score:(s,n)=>`${n} में से ${s} सही। `+(s===n?"साथ मिलकर बहुत बढ़िया!":"जो छूट गए उन पर बात कीजिए, फिर दोबारा कोशिश कीजिए।"),
+ again:"फिर से कोशिश करें",srcH:"स्रोत",
+ disclaimer:"दिशा करियर लैब · FLN कोर्स, मॉड्यूल 0 का मसौदा। यह भारत सरकार का आधिकारिक प्रकाशन नहीं है।",
+ banner:""
+},
+mr:{
+ review:true,
+ langLabel:"भाषा",listen:"ऐका",noVoice:"या उपकरणावर या भाषेचा आवाज नाही, म्हणून हे वाचून दाखवता येत नाही.",
+ kick:"मॉड्यूल 0 · शिक्षक आणि मूल एकत्र",
+ h1:"इयत्ता 3 पर्यंत प्रत्येक मूल वाचेल आणि मोजेल",
+ intro:"हे पहिले मॉड्यूल सांगते की भारत सरकारचे निपुण भारत अभियान पायाभूत साक्षरता आणि संख्याज्ञान (FLN) म्हणजे काय मानते, ते का महत्त्वाचे आहे, आज मुले कुठे आहेत आणि दिशाचा अभ्यासक्रम ही कमतरता भरून काढायला कशी मदत करतो. सुरुवातीची कौशल्ये पुढच्या प्रत्येक शिक्षणात कशी वाढतात हे पाहण्यासाठी झाडाला स्पर्श करा.",
+ defT:"भारत सरकारनुसार FLN:",
+ def:"इयत्ता 3 च्या शेवटी मूल समजून वाचू शकेल आणि बेरीज-वजाबाकीसारखे मूलभूत गणित करू शकेल. निपुण भारत (5 जुलै 2021 रोजी सुरू) 3 ते 9 वर्षांच्या मुलांसाठी आहे, आणि 2026–27 पर्यंत प्रत्येक मूल इथपर्यंत पोहोचावे हे त्याचे ध्येय आहे.",
+ treeAria:"शिक्षणाचे झाड: मुळे म्हणजे सुरुवातीची कौशल्ये, खोड म्हणजे सहज वाचन आणि मोजणी, फांद्या म्हणजे पुढचे सर्व विषय",
+ treeH:"झाडाच्या कोणत्याही भागाला स्पर्श करा",treeP:"मुळे, खोड किंवा फांद्या: प्रत्येक भाग दाखवतो की FLN मुलाला कसे घडवते.",
+ tree:{roots:["मुळे: सुरुवातीची कौशल्ये","बोलणे, ऐकणे, शब्दांतील ध्वनी ओळखणे आणि 'जास्त' व 'कमी' यांची समज. NCF-FS ही कौशल्ये वयाच्या 3 व्या वर्षापासून गाणी, गोष्टी आणि खेळांतून वाढवते."],
+  trunk:["खोड: सहजता","इयत्ता 3 पर्यंत मूल एक छोटा पाठ अर्थ समजून सहज वाचते आणि 9999 पर्यंतच्या संख्यांसोबत काम करते. हेच निपुण लक्ष्य आहे."],
+  branches:["फांद्या: प्रत्येक विषय","जे मूल सहज वाचते आणि मोजते ते विज्ञान, इतिहास, गोष्टी, पैसे आणि वेळ स्वतः शिकू शकते. खोडाशिवाय फांद्या वाढू शकत नाहीत."]},
+ svg:{talk:"बोलणे-ऐकणे",sounds:"ध्वनी",numsense:"संख्याज्ञान",fluent:"सहज वाचन-मोजणी",science:"विज्ञान",stories:"गोष्टी",money:"पैसे आणि वेळ",history:"इतिहास",every:"प्रत्येक विषय"},
+ nav:["हे का महत्त्वाचे आहे","FLN मुलाला कसे घडवते","इयत्तानिहाय लक्ष्ये","आज मुले कुठे आहेत","दिशा कशी मदत करते","छोटा सराव","स्रोत"],
+ whyH:"इयत्ता 3 पर्यंत मूल वाचायला शिकते. त्यानंतर ते वाचून शिकते.",
+ whyP:"इयत्ता 4 पासून पुस्तके गृहीत धरतात की मूल वाचू आणि मोजू शकते. जे मूल हे करू शकत नाही, ते दरवर्षी प्रत्येक विषयात आणखी मागे पडते. म्हणूनच राष्ट्रीय शैक्षणिक धोरण 2020 FLN ला शालेय शिक्षणाची सर्वात तातडीची प्राथमिकता म्हणते, आणि पायाभूत स्तरासाठीचा राष्ट्रीय अभ्यासक्रम आराखडा (NCF-FS, 2022) 3 ते 8 वर्षांचे शिक्षण खेळावर आधारित ठेवतो.",
+ pathA:"मुलाने इयत्ता 3 पर्यंत FLN मिळवले",pathB:"मूल FLN पासून वंचित राहिले",
+ ladA:"FLN सोबत, प्रत्येक पुढच्या इयत्तेत शिकणे वर चढत राहते.",ladB:"FLN शिवाय, मूल आणखी मागे पडते, कारण धडे गृहीत धरतात की ते वाचू शकते.",
+ ladNote:"हे चित्र कल्पना दाखवते, मोजलेली आकडेवारी नाही.",grade:"इ",
+ brainB:"मेंदूचा विकास वयाच्या 6 वर्षांपूर्वी होतो,",brainP:"NCF-FS नुसार. बोलणे, ऐकणे, ध्वनी आणि मोजणी याच वर्षांत सर्वात वेगाने वाढतात, म्हणून आत्ता शिक्षक आणि मुलाने एकत्र बसणे सर्वात जास्त फायद्याचे ठरते.",
+ brainNote:"पट्टी: 6 वर्षांपूर्वी होणाऱ्या मेंदू विकासाचा वाटा (NCF-FS).",
+ shapesH:"निपुण भारत संपूर्ण मुलासाठी तीन उद्दिष्टे ठरवते",
+ shapesP:"FLN म्हणजे फक्त वाचन आणि बेरीज-वजाबाकी नाही. निपुण भारत ते तीन विकास उद्दिष्टांशी जोडते. वर्गात हे कसे दिसते ते पाहण्यासाठी प्रत्येक उद्दिष्टाला स्पर्श करा.",
+ dgIn:"दिशा सत्रात:",
+ dg:[{t:"आरोग्य आणि कल्याण",d:"मुले निरोगी राहतात, सुरक्षित वाटतात आणि आत्मविश्वासाने हालचाल करतात.",c:"सकाळच्या वर्तुळात हावभावांची गाणी; धडा सुरू होण्यापूर्वी शिक्षक पाहतात की कोणते मूल थकलेले किंवा उदास तर नाही."},
+  {t:"प्रभावी संवादक",d:"मुले आधी आपल्या घरच्या भाषेत, मग इतर भाषांमध्ये बोलतात, ऐकतात, वाचतात आणि लिहितात.",c:"मूल चित्रगोष्ट आपल्या शब्दांत पुन्हा सांगते; शिक्षक विचारतात, 'मग काय झाले?'"},
+  {t:"सक्रिय शिकणारे",d:"मुले शोध घेतात, प्रश्न सोडवतात आणि संख्या व आकारांसह आपल्या भोवतालच्या जगाशी जोडली जातात.",c:"पाने आकारानुसार लावणे, गेटपर्यंत पावले मोजणे, वर्गात त्रिकोण शोधणे."}],
+ goalsH:"प्रत्येक टप्प्यावर मुलाने काय करावे",
+ goalsP:"निपुण भारतची इयत्तानिहाय लक्ष्ये शिक्षकांना सांगतात की 'योग्य मार्गावर' असणे कसे दिसते. एक टप्पा निवडा.",
+ goalsNote:"लक्ष्ये निपुण भारत मार्गदर्शक सूचना आणि PIB प्रसिद्धिपत्रकांमधून थोडक्यात घेतली आहेत; छापण्यापूर्वी अभ्यासक्रम टीमने मार्गदर्शक सूचनांच्या परिशिष्टाशी अचूक आकडे जुळवून घ्यावेत.",
+ litH:"वाचन आणि भाषा",numH:"संख्या आणि गणित",numLbl:"मूल कोणत्या संख्येपर्यंत काम करते",
+ gname:["बालवाटिका","इयत्ता 1","इयत्ता 2","इयत्ता 3"],
+ G:[{t:"बालवाटिका (5–6 वर्षे)",lit:["अक्षरे आणि त्यांचे ध्वनी ओळखते","2–3 अक्षरांचे सोपे शब्द वाचते"],num:["10 पर्यंतच्या संख्या ओळखते आणि वाचते","वस्तू आणि चित्रे क्रमाने लावते"]},
+  {t:"इयत्ता 1",lit:["4–5 सोप्या शब्दांची छोटी वाक्ये वाचते","जे वाचले ते समजते"],num:["99 पर्यंतच्या संख्या वाचते आणि लिहिते","सोपी बेरीज आणि वजाबाकी करते"]},
+  {t:"इयत्ता 2",lit:["एका मिनिटात 45–60 शब्द अचूक वाचते","वयानुसार पाठ समजते"],num:["999 पर्यंतच्या संख्या वाचते आणि लिहिते","99 पर्यंत वजाबाकी करते"]},
+  {t:"इयत्ता 3 (निपुण लक्ष्य)",lit:["एका मिनिटात किमान 60 शब्द अचूक वाचते","समजून वाचते, हेच FLN लक्ष्य आहे"],num:["9999 पर्यंतच्या संख्या वाचते आणि लिहिते","सोपा गुणाकार सोडवते"]}],
+ gapsH:"इयत्ता 3 मधील अनेक मुले अजून तिथे पोहोचलेली नाहीत",
+ gapsP:"चार राष्ट्रीय सर्वेक्षणे FLN वेगवेगळ्या पद्धतीने मोजतात, त्यामुळे त्यांच्या आकड्यांची थेट तुलना करता येत नाही. तरीही सगळी एकच गोष्ट दाखवतात: अनेक मुले पक्के वाचन आणि गणित न येता इयत्ता 3 पर्यंत पोहोचतात.",
+ legend:["अपेक्षेपेक्षा पुढे","अपेक्षा पूर्ण","अंशतः","मूलभूत कौशल्ये नाहीत"],
+ S:[{t:"FLS 2022",h:"पायाभूत अध्ययन अभ्यास 2022",d:"NCERT ने मार्च 2022 मध्ये 10,000 शाळांतील सुमारे 86,000 इयत्ता 3 च्या मुलांची 20 भाषांमध्ये चाचणी घेतली. प्रत्येक स्तरावरील मुलांचा वाटा:",stackL:"संख्याज्ञान",more:"इंग्रजीत 34% मुले अपेक्षेपेक्षा पुढे होती आणि 15% मुलांकडे मूलभूत कौशल्ये नव्हती. हिंदीत 25% पुढे होती आणि 21% मुलांकडे मूलभूत कौशल्ये नव्हती."},
+  {t:"PRS 2024",h:"परख राष्ट्रीय सर्वेक्षण 2024",d:"डिसेंबर 2024 मध्ये 781 जिल्ह्यांतील सुमारे 21 लाख मुले. इयत्ता 3 चे सरासरी गुण:",bars:["भाषा","गणित"],more:"इयत्ता 3 मधील 60% पेक्षा कमी मुले दोन अंकी संख्यांची बेरीज-वजाबाकी सहज करू शकली. अनुसूचित जमातीच्या मुलांचे सरासरी गुण सर्वात कमी होते."},
+  {t:"ASER 2024",h:"असर 2024, ग्रामीण भारत",d:"इयत्ता 3 ची जी मुले इयत्ता 2 स्तराचा पाठ वाचू शकतात, आणि दोन अंकी वजाबाकी करू शकतात:",bars:["इयत्ता 2 चा पाठ, सरकारी शाळा 2022","इयत्ता 2 चा पाठ, सरकारी शाळा 2024","वजाबाकी, सरकारी शाळा 2024","वजाबाकी, सर्व शाळा 2024"],more:"सरकारी शाळांमध्ये वाचनाचा स्तर दोन वर्षांत सुमारे 7 अंकांनी वाढला, ही असरमधील आतापर्यंतची सर्वात वेगवान वाढ आहे, तरीही चारपैकी तीन मुले इयत्ता 2 चा पाठ वाचू शकत नाहीत."},
+  {t:"NAS 2017",h:"राष्ट्रीय संपादणूक सर्वेक्षण 2017",d:"इयत्ता 3 चे निकाल, ज्यांमुळे निपुण भारतची गरज समोर आली:",bars:["भाषा","गणित"],more:"राष्ट्रीय शैक्षणिक धोरण 2020 नुसार 5 कोटींहून अधिक प्राथमिक शाळेतील मुलांनी FLN मिळवले नव्हते. जागतिक बँकेनुसार भारतात 'लर्निंग पॉव्हर्टी' सुमारे 55% आहे."}],
+ dishaH:"दिशा ही कमतरता भरून काढायला कशी मदत करते",
+ dishaP:"दिशाचा प्रत्येक FLN धडा 15 मिनिटांचे एक सत्र आहे, जे शिक्षक आणि मूल एकत्र करतात. पाचही टप्प्यांना स्पर्श करून पाहा.",
+ steps:[["नमस्कार","2 मिनिटे","नाव घेऊन स्वागत, एक छोटे गाणे किंवा कविता. मूल निवांत आणि सुरक्षित वाटते."],
+  ["शिक्षक दाखवतात","3 मिनिटे","शिक्षक चित्रकार्डाने आजचे एक कौशल्य करून दाखवतात, जसे 'म' चा ध्वनी किंवा 20 पर्यंत मोजणी."],
+  ["एकत्र मिळून","6 मिनिटे","मूल आणि शिक्षक स्क्रीनवर एकत्र खेळतात. मूल अडले तर शिक्षक तीन संकेत देतात: इशारा करा, सांगा, करून दाखवा."],
+  ["मूल दाखवते","3 मिनिटे","मूल एकटे प्रयत्न करते आणि शिक्षक मदत न करता पाहतात."],
+  ["शिक्षक नोंद करतात","1 मिनिट","शिक्षक एक खूण करतात: अजून नाही, शिकत आहे, जमले, किंवा निपुण-तयार."]],
+ langH:"प्रत्येक धडा मुलाच्या स्वतःच्या भाषेत",
+ langP:"राष्ट्रीय शैक्षणिक धोरण 2020 म्हणते की मुले आपल्या घरच्या भाषेत सर्वात चांगले शिकतात, किमान इयत्ता 5 पर्यंत. सुरुवातीला शिक्षक मुलाची भाषा निवडतात, आणि 'ऐका' बटण अजून वाचू न शकणाऱ्या मुलांसाठी प्रत्येक धडा वाचून दाखवते.",
+ flowH:"प्रत्येक तपासणी शाळेच्या FLN चित्रात भर घालते",
+ flowP:"शिक्षक प्रत्येक कौशल्य अजून नाही, शिकत आहे, जमले किंवा निपुण-तयार म्हणून नोंदवतात. वर्षातून चार वेळा शाळा पाहते की कोणत्या मुलांना मदत हवी आहे, आणि सरकारला फक्त एकूण संख्या मिळतात.",
+ flow:[["मूल","शिक्षकासोबत खेळून कौशल्य दाखवते."],["शिक्षक","प्रत्येक कौशल्यावर एक सोपी खूण करतात."],["शाळा","प्रत्येक मुलाची प्रगती नावासह, खाजगीपणे पाहते."],["सरकार","फक्त वर्ग आणि शाळेच्या एकूण संख्या मिळवते, नावे कधीच नाहीत."]],
+ chips:["आधी पालकांची संमती","10 पेक्षा लहान गट लपवले जातात","तपासणी आठवडा 1, 12, 24 आणि 36 मध्ये"],
+ dpdp:"भारताचा डेटा संरक्षण कायदा (DPDP अधिनियम 2023) 18 वर्षांखालील प्रत्येक व्यक्तीला बालक मानतो आणि पालकांची पडताळलेली संमती मागतो, म्हणून दिशा कोणतीही नोंद ठेवण्यापूर्वी पालकांना विचारते.",
+ checkH:"शिक्षक आणि मुलासाठी छोटा सराव",
+ checkP:"प्रत्येक प्रश्न एकत्र मोठ्याने वाचा. मूल उत्तर निवडते आणि शिक्षक ते समजावून सांगायला मदत करतात.",
+ Q:[["प्रत्येक मुलाला कोणत्या इयत्तेच्या शेवटी समजून वाचणे आणि मूलभूत गणित यायला हवे?",["इयत्ता 1","इयत्ता 3","इयत्ता 5"],1,"निपुण भारतचे लक्ष्य इयत्ता 3 चा शेवट आहे."],
+  ["इयत्ता 3 नंतर काय होते?",["मुले वाचून शिकतात","मुले वाचणे थांबवतात","मुले फक्त गणित करतात"],0,"आधी आपण वाचायला शिकतो, मग वाचून प्रत्येक विषय शिकतो."],
+  ["दिशाकडून सरकारला काय मिळते?",["प्रत्येक मुलाचे नाव आणि गुण","वर्ग आणि शाळेच्या एकूण संख्या","काहीच नाही"],1,"फक्त एकूण संख्या, नावे कधीच नाहीत, आणि तेही पालकांच्या संमतीने."]],
+ yes:"हो! ",notq:"पूर्णपणे नाही. ",score:(s,n)=>`${n} पैकी ${s} बरोबर. `+(s===n?"एकत्र मिळून छान काम!":"जे चुकले त्यांवर बोला, मग पुन्हा प्रयत्न करा."),
+ again:"पुन्हा प्रयत्न करा",srcH:"स्रोत",
+ disclaimer:"दिशा करिअर लॅब · FLN अभ्यासक्रम, मॉड्यूल 0 चा मसुदा. हे भारत सरकारचे अधिकृत प्रकाशन नाही.",
+ banner:""
+},
+bn:{
+ review:true,
+ langLabel:"ভাষা",listen:"শুনুন",noVoice:"এই ডিভাইসে এই ভাষার কণ্ঠস্বর নেই, তাই এটি পড়ে শোনানো যাচ্ছে না।",
+ kick:"মডিউল 0 · শিক্ষক ও শিশু একসঙ্গে",
+ h1:"তৃতীয় শ্রেণির মধ্যে প্রতিটি শিশু পড়বে ও গুনবে",
+ intro:"এই প্রথম মডিউলটি বলে ভারত সরকারের নিপুণ ভারত মিশন ভিত্তিমূলক সাক্ষরতা ও সংখ্যাজ্ঞান (FLN) বলতে কী বোঝায়, এটি কেন জরুরি, আজ শিশুরা কোথায় দাঁড়িয়ে, আর দিশার কোর্স এই ঘাটতি পূরণে কীভাবে সাহায্য করে। শুরুর দক্ষতাগুলি কীভাবে পরের সব পড়াশোনায় বেড়ে ওঠে, তা দেখতে গাছটি ছুঁয়ে দেখুন।",
+ defT:"ভারত সরকারের মতে FLN:",
+ def:"তৃতীয় শ্রেণির শেষে শিশু বুঝে পড়তে পারবে এবং যোগ-বিয়োগের মতো প্রাথমিক অঙ্ক করতে পারবে। নিপুণ ভারত (5 জুলাই 2021-এ শুরু) 3 থেকে 9 বছরের শিশুদের জন্য, এবং এর লক্ষ্য 2026–27-এর মধ্যে প্রতিটি শিশু এখানে পৌঁছাবে।",
+ treeAria:"শেখার গাছ: শিকড় হল শুরুর দক্ষতা, কাণ্ড হল সাবলীল পড়া ও গোনা, ডালপালা হল পরের সব বিষয়",
+ treeH:"গাছের যেকোনো অংশ ছুঁয়ে দেখুন",treeP:"শিকড়, কাণ্ড বা ডালপালা: প্রতিটি অংশ দেখায় FLN শিশুকে কীভাবে গড়ে তোলে।",
+ tree:{roots:["শিকড়: শুরুর দক্ষতা","বলা, শোনা, শব্দের মধ্যে ধ্বনি চেনা, আর 'বেশি' ও 'কম'-এর ধারণা। NCF-FS এগুলি 3 বছর বয়স থেকে গান, গল্প ও খেলার মাধ্যমে গড়ে তোলে।"],
+  trunk:["কাণ্ড: সাবলীলতা","তৃতীয় শ্রেণির মধ্যে শিশু একটি ছোট লেখা অর্থ বুঝে সহজে পড়ে এবং 9999 পর্যন্ত সংখ্যা নিয়ে কাজ করে। এটাই নিপুণ লক্ষ্য।"],
+  branches:["ডালপালা: প্রতিটি বিষয়","যে শিশু সহজে পড়ে ও গোনে, সে বিজ্ঞান, ইতিহাস, গল্প, টাকা ও সময় নিজেই শিখতে পারে। কাণ্ড ছাড়া ডালপালা বাড়তে পারে না।"]},
+ svg:{talk:"বলা-শোনা",sounds:"ধ্বনি",numsense:"সংখ্যার ধারণা",fluent:"সাবলীল পড়া-গোনা",science:"বিজ্ঞান",stories:"গল্প",money:"টাকা ও সময়",history:"ইতিহাস",every:"প্রতিটি বিষয়"},
+ nav:["এটি কেন জরুরি","FLN শিশুকে কীভাবে গড়ে","শ্রেণিভিত্তিক লক্ষ্য","আজ শিশুরা কোথায়","দিশা কীভাবে সাহায্য করে","ছোট অনুশীলন","সূত্র"],
+ whyH:"তৃতীয় শ্রেণি পর্যন্ত শিশু পড়তে শেখে। তারপর সে পড়ে শেখে।",
+ whyP:"চতুর্থ শ্রেণি থেকে বইগুলি ধরে নেয় যে শিশু পড়তে ও গুনতে পারে। যে শিশু পারে না, সে প্রতি বছর প্রতিটি বিষয়ে আরও পিছিয়ে পড়ে। তাই জাতীয় শিক্ষানীতি 2020 FLN-কে বিদ্যালয় শিক্ষার সবচেয়ে জরুরি অগ্রাধিকার বলে, আর ভিত্তিমূলক স্তরের জাতীয় পাঠ্যক্রম কাঠামো (NCF-FS, 2022) 3 থেকে 8 বছরের পড়াশোনাকে খেলাভিত্তিক রাখে।",
+ pathA:"শিশু তৃতীয় শ্রেণির মধ্যে FLN অর্জন করেছে",pathB:"শিশু FLN থেকে বঞ্চিত হয়েছে",
+ ladA:"FLN থাকলে, পরের প্রতিটি শ্রেণিতে শেখা ওপরে উঠতে থাকে।",ladB:"FLN ছাড়া, শিশু আরও পিছিয়ে পড়ে, কারণ পাঠগুলি ধরে নেয় সে পড়তে পারে।",
+ ladNote:"এই ছবি ধারণাটি দেখায়, মাপা তথ্য নয়।",grade:"শ্রে",
+ brainB:"মস্তিষ্কের বিকাশ 6 বছর বয়সের আগে ঘটে,",brainP:"NCF-FS অনুযায়ী। বলা, শোনা, ধ্বনি আর গোনা এই বছরগুলিতেই সবচেয়ে দ্রুত বাড়ে, তাই এখন শিক্ষক ও শিশুর একসঙ্গে বসা সবচেয়ে বেশি কাজে দেয়।",
+ brainNote:"পট্টি: 6 বছরের আগে ঘটা মস্তিষ্ক বিকাশের অংশ (NCF-FS)।",
+ shapesH:"নিপুণ ভারত পুরো শিশুর জন্য তিনটি লক্ষ্য ঠিক করে",
+ shapesP:"FLN শুধু পড়া আর যোগ-বিয়োগ নয়। নিপুণ ভারত এটিকে তিনটি বিকাশ লক্ষ্যের সঙ্গে যুক্ত করে। শ্রেণিকক্ষে এটি কেমন দেখায় তা দেখতে প্রতিটি লক্ষ্য ছুঁয়ে দেখুন।",
+ dgIn:"দিশা সেশনে:",
+ dg:[{t:"স্বাস্থ্য ও সুস্থতা",d:"শিশুরা সুস্থ থাকে, নিরাপদ বোধ করে এবং আত্মবিশ্বাসের সঙ্গে চলাফেরা করে।",c:"সকালের বৃত্তে অঙ্গভঙ্গির গান; পাঠ শুরুর আগে শিক্ষক দেখে নেন কোনো শিশু ক্লান্ত বা মনমরা কি না।"},
+  {t:"কার্যকর যোগাযোগকারী",d:"শিশুরা প্রথমে নিজের বাড়ির ভাষায়, তারপর অন্য ভাষায় বলে, শোনে, পড়ে ও লেখে।",c:"শিশু ছবির গল্পটি নিজের কথায় আবার বলে; শিক্ষক জিজ্ঞেস করেন, 'তারপর কী হল?'"},
+  {t:"সক্রিয় শিক্ষার্থী",d:"শিশুরা খোঁজে, সমস্যার সমাধান করে এবং সংখ্যা ও আকার সহ চারপাশের জগতের সঙ্গে যুক্ত হয়।",c:"পাতা আকার অনুযায়ী সাজানো, গেট পর্যন্ত পা গোনা, ক্লাসে ত্রিভুজ খোঁজা।"}],
+ goalsH:"প্রতিটি ধাপে শিশু কী পারবে",
+ goalsP:"নিপুণ ভারতের শ্রেণিভিত্তিক লক্ষ্য শিক্ষককে বলে 'ঠিক পথে' থাকা কেমন দেখায়। একটি ধাপ বেছে নিন।",
+ goalsNote:"লক্ষ্যগুলি নিপুণ ভারত নির্দেশিকা ও PIB বিজ্ঞপ্তি থেকে সংক্ষেপে নেওয়া; ছাপার আগে কোর্স টিমের উচিত নির্দেশিকার পরিশিষ্টের সঙ্গে সঠিক সংখ্যা মিলিয়ে নেওয়া।",
+ litH:"পড়া ও ভাষা",numH:"সংখ্যা ও গণিত",numLbl:"শিশু কোন সংখ্যা পর্যন্ত কাজ করে",
+ gname:["বালবাটিকা","শ্রেণি 1","শ্রেণি 2","শ্রেণি 3"],
+ G:[{t:"বালবাটিকা (5–6 বছর)",lit:["অক্ষর ও তাদের ধ্বনি চেনে","2–3 অক্ষরের সহজ শব্দ পড়ে"],num:["10 পর্যন্ত সংখ্যা চেনে ও পড়ে","জিনিস ও ছবি ক্রম অনুযায়ী সাজায়"]},
+  {t:"শ্রেণি 1",lit:["4–5টি সহজ শব্দের ছোট বাক্য পড়ে","যা পড়ে তা বোঝে"],num:["99 পর্যন্ত সংখ্যা পড়ে ও লেখে","সহজ যোগ ও বিয়োগ করে"]},
+  {t:"শ্রেণি 2",lit:["এক মিনিটে 45–60টি শব্দ নির্ভুল পড়ে","বয়স অনুযায়ী লেখা বোঝে"],num:["999 পর্যন্ত সংখ্যা পড়ে ও লেখে","99-এর মধ্যে বিয়োগ করে"]},
+  {t:"শ্রেণি 3 (নিপুণ লক্ষ্য)",lit:["এক মিনিটে অন্তত 60টি শব্দ নির্ভুল পড়ে","বুঝে পড়ে, এটাই FLN লক্ষ্য"],num:["9999 পর্যন্ত সংখ্যা পড়ে ও লেখে","সহজ গুণ করে"]}],
+ gapsH:"তৃতীয় শ্রেণির অনেক শিশু এখনও সেখানে পৌঁছায়নি",
+ gapsP:"চারটি জাতীয় সমীক্ষা FLN আলাদা আলাদা ভাবে মাপে, তাই তাদের সংখ্যার সরাসরি তুলনা করা যায় না। তবু সবগুলি একই কথা দেখায়: অনেক শিশু পাকা পড়া ও অঙ্ক ছাড়াই তৃতীয় শ্রেণিতে পৌঁছে যায়।",
+ legend:["প্রত্যাশার চেয়ে এগিয়ে","প্রত্যাশা পূরণ","আংশিক","প্রাথমিক দক্ষতা নেই"],
+ S:[{t:"FLS 2022",h:"ভিত্তিমূলক শিক্ষা সমীক্ষা 2022",d:"NCERT মার্চ 2022-এ 10,000 বিদ্যালয়ের প্রায় 86,000 জন তৃতীয় শ্রেণির শিশুকে 20টি ভাষায় পরীক্ষা করেছিল। প্রতিটি স্তরে শিশুদের অংশ:",stackL:"সংখ্যাজ্ঞান",more:"ইংরেজিতে 34% শিশু প্রত্যাশার চেয়ে এগিয়ে ছিল এবং 15% শিশুর প্রাথমিক দক্ষতা ছিল না। হিন্দিতে 25% এগিয়ে ছিল এবং 21% শিশুর প্রাথমিক দক্ষতা ছিল না।"},
+  {t:"PRS 2024",h:"পরখ রাষ্ট্রীয় সর্বেক্ষণ 2024",d:"ডিসেম্বর 2024-এ 781টি জেলার প্রায় 21 লক্ষ শিশু। তৃতীয় শ্রেণির গড় নম্বর:",bars:["ভাষা","গণিত"],more:"তৃতীয় শ্রেণির 60%-এরও কম শিশু দুই অঙ্কের সংখ্যার যোগ-বিয়োগ সহজে করতে পেরেছে। তফসিলি উপজাতির শিশুদের গড় নম্বর ছিল সবচেয়ে কম।"},
+  {t:"ASER 2024",h:"অসর 2024, গ্রামীণ ভারত",d:"তৃতীয় শ্রেণির যে শিশুরা দ্বিতীয় শ্রেণির স্তরের লেখা পড়তে পারে, এবং দুই অঙ্কের বিয়োগ করতে পারে:",bars:["দ্বিতীয় শ্রেণির লেখা, সরকারি বিদ্যালয় 2022","দ্বিতীয় শ্রেণির লেখা, সরকারি বিদ্যালয় 2024","বিয়োগ, সরকারি বিদ্যালয় 2024","বিয়োগ, সব বিদ্যালয় 2024"],more:"সরকারি বিদ্যালয়ে পড়ার স্তর দুই বছরে প্রায় 7 পয়েন্ট বেড়েছে, যা অসরে এখন পর্যন্ত সবচেয়ে দ্রুত বৃদ্ধি, তবু চারজনের মধ্যে তিনজন শিশু দ্বিতীয় শ্রেণির লেখা পড়তে পারে না।"},
+  {t:"NAS 2017",h:"জাতীয় সাফল্য সমীক্ষা 2017",d:"তৃতীয় শ্রেণির ফলাফল, যা থেকে নিপুণ ভারতের প্রয়োজন সামনে আসে:",bars:["ভাষা","গণিত"],more:"জাতীয় শিক্ষানীতি 2020 অনুযায়ী 5 কোটিরও বেশি প্রাথমিক বিদ্যালয়ের শিশু FLN অর্জন করেনি। বিশ্ব ব্যাংকের হিসাবে ভারতে 'লার্নিং পভার্টি' প্রায় 55%।"}],
+ dishaH:"দিশা এই ঘাটতি পূরণে কীভাবে সাহায্য করে",
+ dishaP:"দিশার প্রতিটি FLN পাঠ 15 মিনিটের একটি সেশন, যা শিক্ষক ও শিশু একসঙ্গে করেন। পাঁচটি ধাপই ছুঁয়ে দেখুন।",
+ steps:[["নমস্কার","2 মিনিট","নাম ধরে স্বাগত, একটি ছোট গান বা ছড়া। শিশু স্বচ্ছন্দ ও নিরাপদ বোধ করে।"],
+  ["শিক্ষক দেখান","3 মিনিট","শিক্ষক ছবির কার্ড দিয়ে আজকের একটি দক্ষতা করে দেখান, যেমন 'ম'-এর ধ্বনি বা 20 পর্যন্ত গোনা।"],
+  ["একসঙ্গে","6 মিনিট","শিশু ও শিক্ষক স্ক্রিনে একসঙ্গে খেলেন। শিশু আটকে গেলে শিক্ষক তিনটি সংকেত দেন: ইঙ্গিত করুন, বলুন, করে দেখান।"],
+  ["শিশু দেখায়","3 মিনিট","শিশু একা চেষ্টা করে আর শিক্ষক সাহায্য না করে দেখেন।"],
+  ["শিক্ষক লেখেন","1 মিনিট","শিক্ষক একটি চিহ্ন দেন: এখনও নয়, শিখছে, পেরেছে, বা নিপুণ-প্রস্তুত।"]],
+ langH:"প্রতিটি পাঠ শিশুর নিজের ভাষায়",
+ langP:"জাতীয় শিক্ষানীতি 2020 বলে শিশুরা নিজের বাড়ির ভাষায় সবচেয়ে ভালো শেখে, অন্তত পঞ্চম শ্রেণি পর্যন্ত। শুরুতে শিক্ষক শিশুর ভাষা বেছে নেন, আর 'শুনুন' বোতাম যারা এখনও পড়তে পারে না তাদের জন্য প্রতিটি পাঠ পড়ে শোনায়।",
+ flowH:"প্রতিটি যাচাই বিদ্যালয়ের FLN ছবিতে যোগ হয়",
+ flowP:"শিক্ষক প্রতিটি দক্ষতা এখনও নয়, শিখছে, পেরেছে বা নিপুণ-প্রস্তুত হিসেবে লেখেন। বছরে চারবার বিদ্যালয় দেখে কোন শিশুদের সাহায্য দরকার, আর সরকার পায় শুধু মোট সংখ্যা।",
+ flow:[["শিশু","শিক্ষকের সঙ্গে খেলে দক্ষতা দেখায়।"],["শিক্ষক","প্রতিটি দক্ষতায় একটি সহজ চিহ্ন দেন।"],["বিদ্যালয়","প্রতিটি শিশুর অগ্রগতি নাম সহ, গোপনে দেখে।"],["সরকার","শুধু শ্রেণি ও বিদ্যালয়ের মোট সংখ্যা পায়, নাম কখনও নয়।"]],
+ chips:["আগে অভিভাবকের সম্মতি","10-এর কম দল লুকানো থাকে","যাচাই সপ্তাহ 1, 12, 24 ও 36-এ"],
+ dpdp:"ভারতের তথ্য সুরক্ষা আইন (DPDP আইন 2023) 18 বছরের কম বয়সী প্রত্যেককে শিশু মনে করে এবং অভিভাবকের যাচাই করা সম্মতি চায়, তাই দিশা কোনো রেকর্ড রাখার আগে অভিভাবককে জিজ্ঞেস করে।",
+ checkH:"শিক্ষক ও শিশুর জন্য ছোট অনুশীলন",
+ checkP:"প্রতিটি প্রশ্ন একসঙ্গে জোরে পড়ুন। শিশু উত্তর বেছে নেয় আর শিক্ষক তাকে বুঝিয়ে বলতে সাহায্য করেন।",
+ Q:[["কোন শ্রেণির শেষে প্রতিটি শিশুর বুঝে পড়া ও প্রাথমিক অঙ্ক করা শেখা উচিত?",["শ্রেণি 1","শ্রেণি 3","শ্রেণি 5"],1,"নিপুণ ভারতের লক্ষ্য তৃতীয় শ্রেণির শেষ।"],
+  ["তৃতীয় শ্রেণির পরে কী হয়?",["শিশুরা পড়ে শেখে","শিশুরা পড়া বন্ধ করে","শিশুরা শুধু অঙ্ক করে"],0,"আগে আমরা পড়তে শিখি, তারপর পড়ে প্রতিটি বিষয় শিখি।"],
+  ["দিশা থেকে সরকার কী পায়?",["প্রতিটি শিশুর নাম ও নম্বর","শ্রেণি ও বিদ্যালয়ের মোট সংখ্যা","কিছুই না"],1,"শুধু মোট সংখ্যা, নাম কখনও নয়, তাও অভিভাবকের সম্মতিতে।"]],
+ yes:"হ্যাঁ! ",notq:"পুরোপুরি নয়। ",score:(s,n)=>`${n}টির মধ্যে ${s}টি ঠিক। `+(s===n?"একসঙ্গে দারুণ কাজ!":"যেগুলি ভুল হয়েছে সেগুলি নিয়ে কথা বলুন, তারপর আবার চেষ্টা করুন।"),
+ again:"আবার চেষ্টা করুন",srcH:"সূত্র",
+ disclaimer:"দিশা কেরিয়ার ল্যাব · FLN কোর্স, মডিউল 0-এর খসড়া। এটি ভারত সরকারের সরকারি প্রকাশনা নয়।",
+ banner:""
+},
+kn:{
+ review:true,
+ langLabel:"ಭಾಷೆ",listen:"ಆಲಿಸಿ",noVoice:"ಈ ಸಾಧನದಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇದನ್ನು ಓದಿ ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+ kick:"ಮಾಡ್ಯೂಲ್ 0 · ಶಿಕ್ಷಕ ಮತ್ತು ಮಗು ಜೊತೆಯಾಗಿ",
+ h1:"ಮೂರನೇ ತರಗತಿಯೊಳಗೆ ಪ್ರತಿ ಮಗುವೂ ಓದಬೇಕು ಮತ್ತು ಎಣಿಸಬೇಕು",
+ intro:"ಈ ಮೊದಲ ಮಾಡ್ಯೂಲ್ ಭಾರತ ಸರ್ಕಾರದ ನಿಪುಣ ಭಾರತ್ ಅಭಿಯಾನವು ಮೂಲಭೂತ ಸಾಕ್ಷರತೆ ಮತ್ತು ಸಂಖ್ಯಾಜ್ಞಾನ (FLN) ಎಂದರೆ ಏನು ಎಂದು ಹೇಳುತ್ತದೆ, ಅದು ಏಕೆ ಮುಖ್ಯ, ಇಂದು ಮಕ್ಕಳು ಎಲ್ಲಿದ್ದಾರೆ, ಮತ್ತು ದಿಶಾ ಕೋರ್ಸ್ ಈ ಕೊರತೆಯನ್ನು ತುಂಬಲು ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ವಿವರಿಸುತ್ತದೆ. ಆರಂಭಿಕ ಕೌಶಲಗಳು ಮುಂದಿನ ಎಲ್ಲಾ ಕಲಿಕೆಯಲ್ಲಿ ಹೇಗೆ ಬೆಳೆಯುತ್ತವೆ ಎಂದು ನೋಡಲು ಮರವನ್ನು ಸ್ಪರ್ಶಿಸಿ.",
+ defT:"ಭಾರತ ಸರ್ಕಾರದ ಪ್ರಕಾರ FLN:",
+ def:"ಮೂರನೇ ತರಗತಿಯ ಕೊನೆಗೆ ಮಗು ಅರ್ಥ ಮಾಡಿಕೊಂಡು ಓದಬಲ್ಲದು ಮತ್ತು ಕೂಡುವುದು-ಕಳೆಯುವುದರಂತಹ ಮೂಲ ಗಣಿತ ಮಾಡಬಲ್ಲದು. ನಿಪುಣ ಭಾರತ್ (5 ಜುಲೈ 2021 ರಂದು ಆರಂಭ) 3 ರಿಂದ 9 ವರ್ಷದ ಮಕ್ಕಳಿಗಾಗಿ ಇದೆ, ಮತ್ತು 2026–27 ರೊಳಗೆ ಪ್ರತಿ ಮಗುವೂ ಇಲ್ಲಿಗೆ ತಲುಪುವುದು ಇದರ ಗುರಿ.",
+ treeAria:"ಕಲಿಕೆಯ ಮರ: ಬೇರುಗಳು ಆರಂಭಿಕ ಕೌಶಲಗಳು, ಕಾಂಡ ಸರಾಗ ಓದು ಮತ್ತು ಎಣಿಕೆ, ಕೊಂಬೆಗಳು ಮುಂದಿನ ಎಲ್ಲಾ ವಿಷಯಗಳು",
+ treeH:"ಮರದ ಯಾವುದೇ ಭಾಗವನ್ನು ಸ್ಪರ್ಶಿಸಿ",treeP:"ಬೇರು, ಕಾಂಡ ಅಥವಾ ಕೊಂಬೆಗಳು: ಪ್ರತಿ ಭಾಗವೂ FLN ಮಗುವನ್ನು ಹೇಗೆ ರೂಪಿಸುತ್ತದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ.",
+ tree:{roots:["ಬೇರುಗಳು: ಆರಂಭಿಕ ಕೌಶಲಗಳು","ಮಾತನಾಡುವುದು, ಕೇಳುವುದು, ಪದಗಳಲ್ಲಿನ ಧ್ವನಿಗಳನ್ನು ಗುರುತಿಸುವುದು, ಮತ್ತು 'ಹೆಚ್ಚು' ಹಾಗೂ 'ಕಡಿಮೆ' ಎಂಬ ತಿಳುವಳಿಕೆ. NCF-FS ಇವುಗಳನ್ನು 3 ನೇ ವಯಸ್ಸಿನಿಂದ ಹಾಡು, ಕಥೆ ಮತ್ತು ಆಟಗಳ ಮೂಲಕ ಬೆಳೆಸುತ್ತದೆ."],
+  trunk:["ಕಾಂಡ: ಸರಾಗತೆ","ಮೂರನೇ ತರಗತಿಯೊಳಗೆ ಮಗು ಒಂದು ಚಿಕ್ಕ ಪಾಠವನ್ನು ಅರ್ಥ ಮಾಡಿಕೊಂಡು ಸುಲಭವಾಗಿ ಓದುತ್ತದೆ ಮತ್ತು 9999 ರವರೆಗಿನ ಸಂಖ್ಯೆಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಇದೇ ನಿಪುಣ ಗುರಿ."],
+  branches:["ಕೊಂಬೆಗಳು: ಪ್ರತಿ ವಿಷಯ","ಸುಲಭವಾಗಿ ಓದುವ ಮತ್ತು ಎಣಿಸುವ ಮಗು ವಿಜ್ಞಾನ, ಇತಿಹಾಸ, ಕಥೆಗಳು, ಹಣ ಮತ್ತು ಸಮಯವನ್ನು ತಾನೇ ಕಲಿಯಬಲ್ಲದು. ಕಾಂಡವಿಲ್ಲದೆ ಕೊಂಬೆಗಳು ಬೆಳೆಯಲಾರವು."]},
+ svg:{talk:"ಮಾತು-ಆಲಿಕೆ",sounds:"ಧ್ವನಿಗಳು",numsense:"ಸಂಖ್ಯಾ ಪ್ರಜ್ಞೆ",fluent:"ಸರಾಗ ಓದು-ಎಣಿಕೆ",science:"ವಿಜ್ಞಾನ",stories:"ಕಥೆಗಳು",money:"ಹಣ ಮತ್ತು ಸಮಯ",history:"ಇತಿಹಾಸ",every:"ಪ್ರತಿ ವಿಷಯ"},
+ nav:["ಇದು ಏಕೆ ಮುಖ್ಯ","FLN ಮಗುವನ್ನು ಹೇಗೆ ರೂಪಿಸುತ್ತದೆ","ತರಗತಿವಾರು ಗುರಿಗಳು","ಇಂದು ಮಕ್ಕಳು ಎಲ್ಲಿದ್ದಾರೆ","ದಿಶಾ ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ","ಸಣ್ಣ ಅಭ್ಯಾಸ","ಮೂಲಗಳು"],
+ whyH:"ಮೂರನೇ ತರಗತಿಯವರೆಗೆ ಮಗು ಓದಲು ಕಲಿಯುತ್ತದೆ. ನಂತರ ಓದಿ ಕಲಿಯುತ್ತದೆ.",
+ whyP:"ನಾಲ್ಕನೇ ತರಗತಿಯಿಂದ ಪುಸ್ತಕಗಳು ಮಗು ಓದಬಲ್ಲದು ಮತ್ತು ಎಣಿಸಬಲ್ಲದು ಎಂದು ಭಾವಿಸುತ್ತವೆ. ಹಾಗೆ ಮಾಡಲಾಗದ ಮಗು ಪ್ರತಿ ವರ್ಷ ಪ್ರತಿ ವಿಷಯದಲ್ಲೂ ಇನ್ನಷ್ಟು ಹಿಂದೆ ಬೀಳುತ್ತದೆ. ಆದ್ದರಿಂದಲೇ ರಾಷ್ಟ್ರೀಯ ಶಿಕ್ಷಣ ನೀತಿ 2020 FLN ಅನ್ನು ಶಾಲಾ ಶಿಕ್ಷಣದ ಅತ್ಯಂತ ತುರ್ತು ಆದ್ಯತೆ ಎನ್ನುತ್ತದೆ, ಮತ್ತು ಮೂಲಭೂತ ಹಂತದ ರಾಷ್ಟ್ರೀಯ ಪಠ್ಯಕ್ರಮ ಚೌಕಟ್ಟು (NCF-FS, 2022) 3 ರಿಂದ 8 ವರ್ಷದ ಕಲಿಕೆಯನ್ನು ಆಟ ಆಧಾರಿತವಾಗಿ ಇಡುತ್ತದೆ.",
+ pathA:"ಮಗು ಮೂರನೇ ತರಗತಿಯೊಳಗೆ FLN ಪಡೆದಿದೆ",pathB:"ಮಗು FLN ತಪ್ಪಿಸಿಕೊಂಡಿದೆ",
+ ladA:"FLN ಇದ್ದರೆ, ಮುಂದಿನ ಪ್ರತಿ ತರಗತಿಯಲ್ಲೂ ಕಲಿಕೆ ಮೇಲೇರುತ್ತಲೇ ಇರುತ್ತದೆ.",ladB:"FLN ಇಲ್ಲದಿದ್ದರೆ, ಮಗು ಇನ್ನಷ್ಟು ಹಿಂದೆ ಬೀಳುತ್ತದೆ, ಏಕೆಂದರೆ ಪಾಠಗಳು ಅದು ಓದಬಲ್ಲದು ಎಂದು ಭಾವಿಸುತ್ತವೆ.",
+ ladNote:"ಈ ಚಿತ್ರ ಕಲ್ಪನೆಯನ್ನು ತೋರಿಸುತ್ತದೆ, ಅಳೆದ ದತ್ತಾಂಶವಲ್ಲ.",grade:"ತ",
+ brainB:"ಮೆದುಳಿನ ಬೆಳವಣಿಗೆ 6 ವರ್ಷಕ್ಕಿಂತ ಮೊದಲು ಆಗುತ್ತದೆ,",brainP:"NCF-FS ಪ್ರಕಾರ. ಮಾತು, ಆಲಿಕೆ, ಧ್ವನಿಗಳು ಮತ್ತು ಎಣಿಕೆ ಈ ವರ್ಷಗಳಲ್ಲೇ ಅತಿ ವೇಗವಾಗಿ ಬೆಳೆಯುತ್ತವೆ, ಆದ್ದರಿಂದ ಈಗ ಶಿಕ್ಷಕ ಮತ್ತು ಮಗು ಜೊತೆಯಾಗಿ ಕುಳಿತರೆ ಹೆಚ್ಚು ಪ್ರಯೋಜನ.",
+ brainNote:"ಪಟ್ಟಿ: 6 ವರ್ಷಕ್ಕಿಂತ ಮೊದಲು ಆಗುವ ಮೆದುಳಿನ ಬೆಳವಣಿಗೆಯ ಪಾಲು (NCF-FS).",
+ shapesH:"ನಿಪುಣ ಭಾರತ್ ಇಡೀ ಮಗುವಿಗಾಗಿ ಮೂರು ಗುರಿಗಳನ್ನು ನಿಗದಿಪಡಿಸುತ್ತದೆ",
+ shapesP:"FLN ಎಂದರೆ ಕೇವಲ ಓದು ಮತ್ತು ಕೂಡು-ಕಳೆ ಅಲ್ಲ. ನಿಪುಣ ಭಾರತ್ ಇದನ್ನು ಮೂರು ಅಭಿವೃದ್ಧಿ ಗುರಿಗಳಿಗೆ ಜೋಡಿಸುತ್ತದೆ. ತರಗತಿಯಲ್ಲಿ ಇದು ಹೇಗೆ ಕಾಣುತ್ತದೆ ಎಂದು ನೋಡಲು ಪ್ರತಿ ಗುರಿಯನ್ನು ಸ್ಪರ್ಶಿಸಿ.",
+ dgIn:"ದಿಶಾ ಅವಧಿಯಲ್ಲಿ:",
+ dg:[{t:"ಆರೋಗ್ಯ ಮತ್ತು ಯೋಗಕ್ಷೇಮ",d:"ಮಕ್ಕಳು ಆರೋಗ್ಯವಾಗಿರುತ್ತಾರೆ, ಸುರಕ್ಷಿತವೆನಿಸುತ್ತಾರೆ ಮತ್ತು ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಓಡಾಡುತ್ತಾರೆ.",c:"ಬೆಳಗಿನ ವೃತ್ತದಲ್ಲಿ ಅಭಿನಯ ಗೀತೆಗಳು; ಪಾಠ ಆರಂಭಿಸುವ ಮೊದಲು ಯಾವ ಮಗು ದಣಿದಿದೆ ಅಥವಾ ಬೇಸರದಲ್ಲಿದೆ ಎಂದು ಶಿಕ್ಷಕರು ಗಮನಿಸುತ್ತಾರೆ."},
+  {t:"ಪರಿಣಾಮಕಾರಿ ಸಂವಹನಕಾರರು",d:"ಮಕ್ಕಳು ಮೊದಲು ತಮ್ಮ ಮನೆ ಭಾಷೆಯಲ್ಲಿ, ನಂತರ ಇತರ ಭಾಷೆಗಳಲ್ಲಿ ಮಾತನಾಡುತ್ತಾರೆ, ಕೇಳುತ್ತಾರೆ, ಓದುತ್ತಾರೆ ಮತ್ತು ಬರೆಯುತ್ತಾರೆ.",c:"ಮಗು ಚಿತ್ರಕಥೆಯನ್ನು ತನ್ನದೇ ಮಾತುಗಳಲ್ಲಿ ಮತ್ತೆ ಹೇಳುತ್ತದೆ; ಶಿಕ್ಷಕರು 'ಮುಂದೇನಾಯಿತು?' ಎಂದು ಕೇಳುತ್ತಾರೆ."},
+  {t:"ಸಕ್ರಿಯ ಕಲಿಕಾರ್ಥಿಗಳು",d:"ಮಕ್ಕಳು ಅನ್ವೇಷಿಸುತ್ತಾರೆ, ಸಮಸ್ಯೆಗಳನ್ನು ಬಿಡಿಸುತ್ತಾರೆ ಮತ್ತು ಸಂಖ್ಯೆಗಳು ಹಾಗೂ ಆಕಾರಗಳು ಸೇರಿದಂತೆ ತಮ್ಮ ಸುತ್ತಲಿನ ಲೋಕದೊಂದಿಗೆ ಬೆರೆಯುತ್ತಾರೆ.",c:"ಎಲೆಗಳನ್ನು ಗಾತ್ರದ ಪ್ರಕಾರ ಜೋಡಿಸುವುದು, ಗೇಟಿನವರೆಗೆ ಹೆಜ್ಜೆ ಎಣಿಸುವುದು, ತರಗತಿಯಲ್ಲಿ ತ್ರಿಕೋನ ಹುಡುಕುವುದು."}],
+ goalsH:"ಪ್ರತಿ ಹಂತದಲ್ಲಿ ಮಗು ಏನು ಮಾಡಬಲ್ಲದು",
+ goalsP:"ನಿಪುಣ ಭಾರತ್‌ನ ತರಗತಿವಾರು ಗುರಿಗಳು 'ಸರಿಯಾದ ದಾರಿಯಲ್ಲಿ' ಇರುವುದು ಹೇಗೆ ಕಾಣುತ್ತದೆ ಎಂದು ಶಿಕ್ಷಕರಿಗೆ ಹೇಳುತ್ತವೆ. ಒಂದು ಹಂತವನ್ನು ಆರಿಸಿ.",
+ goalsNote:"ಗುರಿಗಳನ್ನು ನಿಪುಣ ಭಾರತ್ ಮಾರ್ಗಸೂಚಿಗಳು ಮತ್ತು PIB ಪ್ರಕಟಣೆಗಳಿಂದ ಸಂಕ್ಷಿಪ್ತವಾಗಿ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ; ಮುದ್ರಿಸುವ ಮೊದಲು ಕೋರ್ಸ್ ತಂಡವು ಮಾರ್ಗಸೂಚಿಗಳ ಅನುಬಂಧದೊಂದಿಗೆ ನಿಖರ ಅಂಕಿಗಳನ್ನು ಹೊಂದಿಸಿಕೊಳ್ಳಬೇಕು.",
+ litH:"ಓದು ಮತ್ತು ಭಾಷೆ",numH:"ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಗಣಿತ",numLbl:"ಮಗು ಯಾವ ಸಂಖ್ಯೆಯವರೆಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+ gname:["ಬಾಲವಾಟಿಕಾ","ತರಗತಿ 1","ತರಗತಿ 2","ತರಗತಿ 3"],
+ G:[{t:"ಬಾಲವಾಟಿಕಾ (5–6 ವರ್ಷ)",lit:["ಅಕ್ಷರಗಳು ಮತ್ತು ಅವುಗಳ ಧ್ವನಿಗಳನ್ನು ಗುರುತಿಸುತ್ತದೆ","2–3 ಅಕ್ಷರಗಳ ಸರಳ ಪದಗಳನ್ನು ಓದುತ್ತದೆ"],num:["10 ರವರೆಗಿನ ಸಂಖ್ಯೆಗಳನ್ನು ಗುರುತಿಸಿ ಓದುತ್ತದೆ","ವಸ್ತುಗಳು ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಕ್ರಮವಾಗಿ ಜೋಡಿಸುತ್ತದೆ"]},
+  {t:"ತರಗತಿ 1",lit:["4–5 ಸರಳ ಪದಗಳ ಚಿಕ್ಕ ವಾಕ್ಯಗಳನ್ನು ಓದುತ್ತದೆ","ಓದಿದ್ದನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತದೆ"],num:["99 ರವರೆಗಿನ ಸಂಖ್ಯೆಗಳನ್ನು ಓದುತ್ತದೆ ಮತ್ತು ಬರೆಯುತ್ತದೆ","ಸರಳ ಕೂಡುವಿಕೆ ಮತ್ತು ಕಳೆಯುವಿಕೆ ಮಾಡುತ್ತದೆ"]},
+  {t:"ತರಗತಿ 2",lit:["ಒಂದು ನಿಮಿಷದಲ್ಲಿ 45–60 ಪದಗಳನ್ನು ಸರಿಯಾಗಿ ಓದುತ್ತದೆ","ವಯಸ್ಸಿಗೆ ತಕ್ಕ ಪಾಠ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತದೆ"],num:["999 ರವರೆಗಿನ ಸಂಖ್ಯೆಗಳನ್ನು ಓದುತ್ತದೆ ಮತ್ತು ಬರೆಯುತ್ತದೆ","99 ರೊಳಗೆ ಕಳೆಯುವಿಕೆ ಮಾಡುತ್ತದೆ"]},
+  {t:"ತರಗತಿ 3 (ನಿಪುಣ ಗುರಿ)",lit:["ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಕನಿಷ್ಠ 60 ಪದಗಳನ್ನು ಸರಿಯಾಗಿ ಓದುತ್ತದೆ","ಅರ್ಥ ಮಾಡಿಕೊಂಡು ಓದುತ್ತದೆ, ಇದೇ FLN ಗುರಿ"],num:["9999 ರವರೆಗಿನ ಸಂಖ್ಯೆಗಳನ್ನು ಓದುತ್ತದೆ ಮತ್ತು ಬರೆಯುತ್ತದೆ","ಸರಳ ಗುಣಾಕಾರ ಮಾಡುತ್ತದೆ"]}],
+ gapsH:"ಮೂರನೇ ತರಗತಿಯ ಅನೇಕ ಮಕ್ಕಳು ಇನ್ನೂ ಅಲ್ಲಿಗೆ ತಲುಪಿಲ್ಲ",
+ gapsP:"ನಾಲ್ಕು ರಾಷ್ಟ್ರೀಯ ಸಮೀಕ್ಷೆಗಳು FLN ಅನ್ನು ಬೇರೆ ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಅಳೆಯುತ್ತವೆ, ಆದ್ದರಿಂದ ಅವುಗಳ ಅಂಕಿಗಳನ್ನು ನೇರವಾಗಿ ಹೋಲಿಸಲಾಗದು. ಆದರೂ ಎಲ್ಲವೂ ಒಂದೇ ವಿಷಯ ತೋರಿಸುತ್ತವೆ: ಅನೇಕ ಮಕ್ಕಳು ಗಟ್ಟಿಯಾದ ಓದು ಮತ್ತು ಗಣಿತವಿಲ್ಲದೆ ಮೂರನೇ ತರಗತಿ ತಲುಪುತ್ತಾರೆ.",
+ legend:["ನಿರೀಕ್ಷೆಗಿಂತ ಮುಂದೆ","ನಿರೀಕ್ಷೆ ಪೂರೈಸಿದೆ","ಭಾಗಶಃ","ಮೂಲ ಕೌಶಲಗಳಿಲ್ಲ"],
+ S:[{t:"FLS 2022",h:"ಮೂಲಭೂತ ಕಲಿಕಾ ಅಧ್ಯಯನ 2022",d:"NCERT ಮಾರ್ಚ್ 2022 ರಲ್ಲಿ 10,000 ಶಾಲೆಗಳ ಸುಮಾರು 86,000 ಮೂರನೇ ತರಗತಿ ಮಕ್ಕಳನ್ನು 20 ಭಾಷೆಗಳಲ್ಲಿ ಪರೀಕ್ಷಿಸಿತು. ಪ್ರತಿ ಹಂತದಲ್ಲಿನ ಮಕ್ಕಳ ಪಾಲು:",stackL:"ಸಂಖ್ಯಾಜ್ಞಾನ",more:"ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ 34% ಮಕ್ಕಳು ನಿರೀಕ್ಷೆಗಿಂತ ಮುಂದಿದ್ದರು ಮತ್ತು 15% ಮಕ್ಕಳಿಗೆ ಮೂಲ ಕೌಶಲಗಳಿರಲಿಲ್ಲ. ಹಿಂದಿಯಲ್ಲಿ 25% ಮುಂದಿದ್ದರು ಮತ್ತು 21% ಮಕ್ಕಳಿಗೆ ಮೂಲ ಕೌಶಲಗಳಿರಲಿಲ್ಲ."},
+  {t:"PRS 2024",h:"ಪರಖ್ ರಾಷ್ಟ್ರೀಯ ಸರ್ವೇಕ್ಷಣ 2024",d:"ಡಿಸೆಂಬರ್ 2024 ರಲ್ಲಿ 781 ಜಿಲ್ಲೆಗಳ ಸುಮಾರು 21 ಲಕ್ಷ ಮಕ್ಕಳು. ಮೂರನೇ ತರಗತಿಯ ಸರಾಸರಿ ಅಂಕಗಳು:",bars:["ಭಾಷೆ","ಗಣಿತ"],more:"ಮೂರನೇ ತರಗತಿಯ 60% ಕ್ಕಿಂತ ಕಡಿಮೆ ಮಕ್ಕಳು ಎರಡಂಕಿ ಸಂಖ್ಯೆಗಳ ಕೂಡು-ಕಳೆಯನ್ನು ಸುಲಭವಾಗಿ ಮಾಡಿದರು. ಪರಿಶಿಷ್ಟ ಪಂಗಡದ ಮಕ್ಕಳ ಸರಾಸರಿ ಅಂಕಗಳು ಅತಿ ಕಡಿಮೆ ಇದ್ದವು."},
+  {t:"ASER 2024",h:"ಅಸರ್ 2024, ಗ್ರಾಮೀಣ ಭಾರತ",d:"ಎರಡನೇ ತರಗತಿ ಮಟ್ಟದ ಪಾಠ ಓದಬಲ್ಲ, ಮತ್ತು ಎರಡಂಕಿ ಕಳೆಯುವಿಕೆ ಮಾಡಬಲ್ಲ ಮೂರನೇ ತರಗತಿ ಮಕ್ಕಳು:",bars:["ತರಗತಿ 2 ಪಾಠ, ಸರ್ಕಾರಿ ಶಾಲೆ 2022","ತರಗತಿ 2 ಪಾಠ, ಸರ್ಕಾರಿ ಶಾಲೆ 2024","ಕಳೆಯುವಿಕೆ, ಸರ್ಕಾರಿ ಶಾಲೆ 2024","ಕಳೆಯುವಿಕೆ, ಎಲ್ಲಾ ಶಾಲೆಗಳು 2024"],more:"ಸರ್ಕಾರಿ ಶಾಲೆಗಳಲ್ಲಿ ಓದಿನ ಮಟ್ಟ ಎರಡು ವರ್ಷಗಳಲ್ಲಿ ಸುಮಾರು 7 ಅಂಕ ಹೆಚ್ಚಿತು, ಇದು ಅಸರ್‌ನಲ್ಲಿ ಇದುವರೆಗಿನ ಅತಿ ವೇಗದ ಏರಿಕೆ, ಆದರೂ ನಾಲ್ಕರಲ್ಲಿ ಮೂರು ಮಕ್ಕಳು ಎರಡನೇ ತರಗತಿ ಪಾಠ ಓದಲಾರರು."},
+  {t:"NAS 2017",h:"ರಾಷ್ಟ್ರೀಯ ಸಾಧನಾ ಸಮೀಕ್ಷೆ 2017",d:"ನಿಪುಣ ಭಾರತ್‌ನ ಅಗತ್ಯವನ್ನು ಮುಂದಿಟ್ಟ ಮೂರನೇ ತರಗತಿಯ ಫಲಿತಾಂಶಗಳು:",bars:["ಭಾಷೆ","ಗಣಿತ"],more:"ರಾಷ್ಟ್ರೀಯ ಶಿಕ್ಷಣ ನೀತಿ 2020 ರ ಪ್ರಕಾರ 5 ಕೋಟಿಗೂ ಹೆಚ್ಚು ಪ್ರಾಥಮಿಕ ಶಾಲಾ ಮಕ್ಕಳು FLN ಪಡೆದಿರಲಿಲ್ಲ. ವಿಶ್ವ ಬ್ಯಾಂಕ್ ಪ್ರಕಾರ ಭಾರತದಲ್ಲಿ 'ಲರ್ನಿಂಗ್ ಪಾವರ್ಟಿ' ಸುಮಾರು 55%."}],
+ dishaH:"ದಿಶಾ ಈ ಕೊರತೆಯನ್ನು ತುಂಬಲು ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ",
+ dishaP:"ದಿಶಾದ ಪ್ರತಿ FLN ಪಾಠವೂ 15 ನಿಮಿಷದ ಒಂದು ಅವಧಿ, ಇದನ್ನು ಶಿಕ್ಷಕ ಮತ್ತು ಮಗು ಜೊತೆಯಾಗಿ ಮಾಡುತ್ತಾರೆ. ಐದೂ ಹಂತಗಳನ್ನು ಸ್ಪರ್ಶಿಸಿ ನೋಡಿ.",
+ steps:[["ನಮಸ್ಕಾರ","2 ನಿಮಿಷ","ಹೆಸರಿನಿಂದ ಸ್ವಾಗತ, ಒಂದು ಚಿಕ್ಕ ಹಾಡು ಅಥವಾ ಪದ್ಯ. ಮಗುವಿಗೆ ನಿರಾಳ ಮತ್ತು ಸುರಕ್ಷಿತ ಎನಿಸುತ್ತದೆ."],
+  ["ಶಿಕ್ಷಕರು ತೋರಿಸುತ್ತಾರೆ","3 ನಿಮಿಷ","ಶಿಕ್ಷಕರು ಚಿತ್ರ ಕಾರ್ಡ್‌ನಿಂದ ಇಂದಿನ ಒಂದು ಕೌಶಲವನ್ನು ಮಾಡಿ ತೋರಿಸುತ್ತಾರೆ, ಉದಾಹರಣೆಗೆ 'ಮ' ಧ್ವನಿ ಅಥವಾ 20 ರವರೆಗೆ ಎಣಿಕೆ."],
+  ["ಜೊತೆಯಾಗಿ","6 ನಿಮಿಷ","ಮಗು ಮತ್ತು ಶಿಕ್ಷಕರು ಪರದೆಯ ಮೇಲೆ ಜೊತೆಯಾಗಿ ಆಡುತ್ತಾರೆ. ಮಗು ಸಿಲುಕಿದರೆ ಶಿಕ್ಷಕರು ಮೂರು ಸುಳಿವು ಕೊಡುತ್ತಾರೆ: ತೋರಿಸಿ, ಹೇಳಿ, ಮಾಡಿ ತೋರಿಸಿ."],
+  ["ಮಗು ತೋರಿಸುತ್ತದೆ","3 ನಿಮಿಷ","ಮಗು ತಾನೇ ಪ್ರಯತ್ನಿಸುತ್ತದೆ ಮತ್ತು ಶಿಕ್ಷಕರು ಸಹಾಯ ಮಾಡದೆ ಗಮನಿಸುತ್ತಾರೆ."],
+  ["ಶಿಕ್ಷಕರು ದಾಖಲಿಸುತ್ತಾರೆ","1 ನಿಮಿಷ","ಶಿಕ್ಷಕರು ಒಂದು ಗುರುತು ಹಾಕುತ್ತಾರೆ: ಇನ್ನೂ ಇಲ್ಲ, ಕಲಿಯುತ್ತಿದೆ, ಬಂತು, ಅಥವಾ ನಿಪುಣ-ಸಿದ್ಧ."]],
+ langH:"ಪ್ರತಿ ಪಾಠವೂ ಮಗುವಿನ ಸ್ವಂತ ಭಾಷೆಯಲ್ಲಿ",
+ langP:"ರಾಷ್ಟ್ರೀಯ ಶಿಕ್ಷಣ ನೀತಿ 2020 ಮಕ್ಕಳು ತಮ್ಮ ಮನೆ ಭಾಷೆಯಲ್ಲಿ ಅತ್ಯುತ್ತಮವಾಗಿ ಕಲಿಯುತ್ತಾರೆ ಎನ್ನುತ್ತದೆ, ಕನಿಷ್ಠ ಐದನೇ ತರಗತಿಯವರೆಗೆ. ಆರಂಭದಲ್ಲಿ ಶಿಕ್ಷಕರು ಮಗುವಿನ ಭಾಷೆಯನ್ನು ಆರಿಸುತ್ತಾರೆ, ಮತ್ತು 'ಆಲಿಸಿ' ಬಟನ್ ಇನ್ನೂ ಓದಲಾಗದ ಮಕ್ಕಳಿಗಾಗಿ ಪ್ರತಿ ಪಾಠವನ್ನು ಓದಿ ಹೇಳುತ್ತದೆ.",
+ flowH:"ಪ್ರತಿ ಪರಿಶೀಲನೆಯೂ ಶಾಲೆಯ FLN ಚಿತ್ರಕ್ಕೆ ಸೇರುತ್ತದೆ",
+ flowP:"ಶಿಕ್ಷಕರು ಪ್ರತಿ ಕೌಶಲವನ್ನು ಇನ್ನೂ ಇಲ್ಲ, ಕಲಿಯುತ್ತಿದೆ, ಬಂತು ಅಥವಾ ನಿಪುಣ-ಸಿದ್ಧ ಎಂದು ದಾಖಲಿಸುತ್ತಾರೆ. ವರ್ಷಕ್ಕೆ ನಾಲ್ಕು ಬಾರಿ ಶಾಲೆ ಯಾವ ಮಕ್ಕಳಿಗೆ ಸಹಾಯ ಬೇಕು ಎಂದು ನೋಡುತ್ತದೆ, ಮತ್ತು ಸರ್ಕಾರಕ್ಕೆ ಕೇವಲ ಒಟ್ಟು ಸಂಖ್ಯೆಗಳು ಸಿಗುತ್ತವೆ.",
+ flow:[["ಮಗು","ಶಿಕ್ಷಕರೊಂದಿಗೆ ಆಡುತ್ತಾ ಕೌಶಲ ತೋರಿಸುತ್ತದೆ."],["ಶಿಕ್ಷಕರು","ಪ್ರತಿ ಕೌಶಲಕ್ಕೂ ಒಂದು ಸರಳ ಗುರುತು ಹಾಕುತ್ತಾರೆ."],["ಶಾಲೆ","ಪ್ರತಿ ಮಗುವಿನ ಪ್ರಗತಿಯನ್ನು ಹೆಸರಿನೊಂದಿಗೆ, ಖಾಸಗಿಯಾಗಿ ನೋಡುತ್ತದೆ."],["ಸರ್ಕಾರ","ಕೇವಲ ತರಗತಿ ಮತ್ತು ಶಾಲೆಯ ಒಟ್ಟು ಸಂಖ್ಯೆಗಳನ್ನು ಪಡೆಯುತ್ತದೆ, ಹೆಸರುಗಳನ್ನು ಎಂದಿಗೂ ಅಲ್ಲ."]],
+ chips:["ಮೊದಲು ಪೋಷಕರ ಒಪ್ಪಿಗೆ","10 ಕ್ಕಿಂತ ಚಿಕ್ಕ ಗುಂಪುಗಳನ್ನು ಮರೆಮಾಡಲಾಗುತ್ತದೆ","ಪರಿಶೀಲನೆ ವಾರ 1, 12, 24 ಮತ್ತು 36 ರಲ್ಲಿ"],
+ dpdp:"ಭಾರತದ ದತ್ತಾಂಶ ಸಂರಕ್ಷಣಾ ಕಾನೂನು (DPDP ಕಾಯ್ದೆ 2023) 18 ವರ್ಷದೊಳಗಿನ ಪ್ರತಿಯೊಬ್ಬರನ್ನೂ ಮಗು ಎಂದು ಪರಿಗಣಿಸುತ್ತದೆ ಮತ್ತು ಪೋಷಕರ ಪರಿಶೀಲಿತ ಒಪ್ಪಿಗೆ ಕೇಳುತ್ತದೆ, ಆದ್ದರಿಂದ ದಿಶಾ ಯಾವುದೇ ದಾಖಲೆ ಇಡುವ ಮೊದಲು ಪೋಷಕರನ್ನು ಕೇಳುತ್ತದೆ.",
+ checkH:"ಶಿಕ್ಷಕ ಮತ್ತು ಮಗುವಿಗೆ ಸಣ್ಣ ಅಭ್ಯಾಸ",
+ checkP:"ಪ್ರತಿ ಪ್ರಶ್ನೆಯನ್ನು ಜೊತೆಯಾಗಿ ಜೋರಾಗಿ ಓದಿ. ಮಗು ಉತ್ತರ ಆರಿಸುತ್ತದೆ ಮತ್ತು ಶಿಕ್ಷಕರು ಅದನ್ನು ವಿವರಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತಾರೆ.",
+ Q:[["ಯಾವ ತರಗತಿಯ ಕೊನೆಗೆ ಪ್ರತಿ ಮಗುವೂ ಅರ್ಥ ಮಾಡಿಕೊಂಡು ಓದಲು ಮತ್ತು ಮೂಲ ಗಣಿತ ಮಾಡಲು ಕಲಿಯಬೇಕು?",["ತರಗತಿ 1","ತರಗತಿ 3","ತರಗತಿ 5"],1,"ನಿಪುಣ ಭಾರತ್‌ನ ಗುರಿ ಮೂರನೇ ತರಗತಿಯ ಕೊನೆ."],
+  ["ಮೂರನೇ ತರಗತಿಯ ನಂತರ ಏನಾಗುತ್ತದೆ?",["ಮಕ್ಕಳು ಓದಿ ಕಲಿಯುತ್ತಾರೆ","ಮಕ್ಕಳು ಓದುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತಾರೆ","ಮಕ್ಕಳು ಕೇವಲ ಗಣಿತ ಮಾಡುತ್ತಾರೆ"],0,"ಮೊದಲು ನಾವು ಓದಲು ಕಲಿಯುತ್ತೇವೆ, ನಂತರ ಓದಿ ಪ್ರತಿ ವಿಷಯ ಕಲಿಯುತ್ತೇವೆ."],
+  ["ದಿಶಾದಿಂದ ಸರ್ಕಾರಕ್ಕೆ ಏನು ಸಿಗುತ್ತದೆ?",["ಪ್ರತಿ ಮಗುವಿನ ಹೆಸರು ಮತ್ತು ಅಂಕಗಳು","ತರಗತಿ ಮತ್ತು ಶಾಲೆಯ ಒಟ್ಟು ಸಂಖ್ಯೆಗಳು","ಏನೂ ಇಲ್ಲ"],1,"ಕೇವಲ ಒಟ್ಟು ಸಂಖ್ಯೆಗಳು, ಹೆಸರುಗಳು ಎಂದಿಗೂ ಇಲ್ಲ, ಅದೂ ಪೋಷಕರ ಒಪ್ಪಿಗೆಯೊಂದಿಗೆ."]],
+ yes:"ಹೌದು! ",notq:"ಪೂರ್ತಿಯಾಗಿ ಅಲ್ಲ. ",score:(s,n)=>`${n} ರಲ್ಲಿ ${s} ಸರಿ. `+(s===n?"ಜೊತೆಯಾಗಿ ಅದ್ಭುತ ಕೆಲಸ!":"ತಪ್ಪಿದವುಗಳ ಬಗ್ಗೆ ಮಾತನಾಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."),
+ again:"ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",srcH:"ಮೂಲಗಳು",
+ disclaimer:"ದಿಶಾ ಕೆರಿಯರ್ ಲ್ಯಾಬ್ · FLN ಕೋರ್ಸ್, ಮಾಡ್ಯೂಲ್ 0 ಕರಡು. ಇದು ಭಾರತ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಪ್ರಕಟಣೆಯಲ್ಲ.",
+ banner:""
+},
+ta:{
+ review:true,
+ langLabel:"மொழி",listen:"கேளுங்கள்",noVoice:"இந்தச் சாதனத்தில் இந்த மொழிக்கான குரல் இல்லை, அதனால் இதைப் படித்துக் காட்ட முடியாது.",
+ kick:"தொகுதி 0 · ஆசிரியரும் குழந்தையும் சேர்ந்து",
+ h1:"மூன்றாம் வகுப்புக்குள் ஒவ்வொரு குழந்தையும் படிக்கவும் எண்ணவும் வேண்டும்",
+ intro:"இந்த முதல் தொகுதி, இந்திய அரசின் நிபுண் பாரத் இயக்கம் அடிப்படை எழுத்தறிவு மற்றும் எண்ணறிவு (FLN) என்பதை எப்படிப் புரிந்துகொள்கிறது, அது ஏன் முக்கியம், இன்று குழந்தைகள் எங்கே இருக்கிறார்கள், திஷா பாடநெறி இந்த இடைவெளியை நிரப்ப எப்படி உதவுகிறது என்பதை விளக்குகிறது. ஆரம்பத் திறன்கள் பின்வரும் எல்லாக் கற்றலிலும் எப்படி வளர்கின்றன என்று பார்க்க மரத்தைத் தொடுங்கள்.",
+ defT:"இந்திய அரசின்படி FLN:",
+ def:"மூன்றாம் வகுப்பின் முடிவில் குழந்தை புரிந்து படிக்கவும், கூட்டல்-கழித்தல் போன்ற அடிப்படைக் கணக்கு செய்யவும் முடிய வேண்டும். நிபுண் பாரத் (5 ஜூலை 2021 அன்று தொடங்கியது) 3 முதல் 9 வயதுக் குழந்தைகளுக்கானது, 2026–27க்குள் ஒவ்வொரு குழந்தையும் இங்கு வந்து சேர வேண்டும் என்பதே அதன் இலக்கு.",
+ treeAria:"கற்றல் மரம்: வேர்கள் ஆரம்பத் திறன்கள், தண்டு சரளமாகப் படித்தலும் எண்ணுதலும், கிளைகள் பின்வரும் எல்லாப் பாடங்களும்",
+ treeH:"மரத்தின் எந்தப் பகுதியையும் தொடுங்கள்",treeP:"வேர், தண்டு அல்லது கிளைகள்: ஒவ்வொரு பகுதியும் FLN குழந்தையை எப்படி உருவாக்குகிறது என்று காட்டுகிறது.",
+ tree:{roots:["வேர்கள்: ஆரம்பத் திறன்கள்","பேசுதல், கேட்டல், சொற்களில் உள்ள ஒலிகளை அறிதல், 'அதிகம்' 'குறைவு' பற்றிய புரிதல். NCF-FS இவற்றை 3 வயது முதல் பாடல், கதை, விளையாட்டு மூலம் வளர்க்கிறது."],
+  trunk:["தண்டு: சரளம்","மூன்றாம் வகுப்புக்குள் குழந்தை ஒரு சிறு பகுதியைப் பொருள் புரிந்து எளிதாகப் படிக்கிறது, 9999 வரையிலான எண்களுடன் வேலை செய்கிறது. இதுவே நிபுண் இலக்கு."],
+  branches:["கிளைகள்: ஒவ்வொரு பாடமும்","எளிதாகப் படிக்கவும் எண்ணவும் தெரிந்த குழந்தை அறிவியல், வரலாறு, கதைகள், பணம், நேரம் ஆகியவற்றைத் தானே கற்க முடியும். தண்டு இல்லாமல் கிளைகள் வளர முடியாது."]},
+ svg:{talk:"பேசுதல்-கேட்டல்",sounds:"ஒலிகள்",numsense:"எண் உணர்வு",fluent:"சரளமாகப் படித்தல்-எண்ணுதல்",science:"அறிவியல்",stories:"கதைகள்",money:"பணமும் நேரமும்",history:"வரலாறு",every:"ஒவ்வொரு பாடமும்"},
+ nav:["இது ஏன் முக்கியம்","FLN குழந்தையை எப்படி உருவாக்குகிறது","வகுப்பு வாரியான இலக்குகள்","இன்று குழந்தைகள் எங்கே","திஷா எப்படி உதவுகிறது","சிறு பயிற்சி","ஆதாரங்கள்"],
+ whyH:"மூன்றாம் வகுப்பு வரை குழந்தை படிக்கக் கற்கிறது. அதன் பிறகு படித்துக் கற்கிறது.",
+ whyP:"நான்காம் வகுப்பு முதல் புத்தகங்கள் குழந்தை படிக்கவும் எண்ணவும் தெரியும் என்று எடுத்துக்கொள்கின்றன. அப்படிச் செய்ய முடியாத குழந்தை ஒவ்வொரு ஆண்டும் ஒவ்வொரு பாடத்திலும் மேலும் பின்தங்குகிறது. அதனால்தான் தேசியக் கல்விக் கொள்கை 2020 FLN-ஐப் பள்ளிக் கல்வியின் மிக அவசர முன்னுரிமை என்கிறது, அடித்தள நிலைக்கான தேசியப் பாடத்திட்டக் கட்டமைப்பு (NCF-FS, 2022) 3 முதல் 8 வயது வரையிலான கற்றலை விளையாட்டு அடிப்படையில் வைக்கிறது.",
+ pathA:"குழந்தை மூன்றாம் வகுப்புக்குள் FLN பெற்றது",pathB:"குழந்தை FLN-ஐத் தவறவிட்டது",
+ ladA:"FLN இருந்தால், அடுத்த ஒவ்வொரு வகுப்பிலும் கற்றல் மேலே ஏறிக்கொண்டே இருக்கும்.",ladB:"FLN இல்லாமல், குழந்தை மேலும் பின்தங்குகிறது, ஏனெனில் பாடங்கள் அது படிக்கத் தெரியும் என்று எடுத்துக்கொள்கின்றன.",
+ ladNote:"இந்தப் படம் கருத்தைக் காட்டுகிறது, அளந்த தரவு அல்ல.",grade:"வ",
+ brainB:"மூளை வளர்ச்சி 6 வயதுக்கு முன்பே நடக்கிறது,",brainP:"NCF-FS படி. பேசுதல், கேட்டல், ஒலிகள், எண்ணுதல் ஆகியவை இந்த ஆண்டுகளில்தான் மிக வேகமாக வளர்கின்றன, அதனால் இப்போது ஆசிரியரும் குழந்தையும் சேர்ந்து அமர்வது மிகுந்த பலன் தரும்.",
+ brainNote:"பட்டை: 6 வயதுக்கு முன் நடக்கும் மூளை வளர்ச்சியின் பங்கு (NCF-FS).",
+ shapesH:"நிபுண் பாரத் முழுக் குழந்தைக்காக மூன்று இலக்குகளை வகுக்கிறது",
+ shapesP:"FLN என்பது படித்தலும் கூட்டல்-கழித்தலும் மட்டுமல்ல. நிபுண் பாரத் அதை மூன்று வளர்ச்சி இலக்குகளுடன் இணைக்கிறது. வகுப்பறையில் இது எப்படித் தெரிகிறது என்று பார்க்க ஒவ்வொரு இலக்கையும் தொடுங்கள்.",
+ dgIn:"திஷா அமர்வில்:",
+ dg:[{t:"உடல்நலமும் நல்வாழ்வும்",d:"குழந்தைகள் ஆரோக்கியமாக இருக்கிறார்கள், பாதுகாப்பாக உணர்கிறார்கள், தன்னம்பிக்கையுடன் நடமாடுகிறார்கள்.",c:"காலை வட்டத்தில் அபிநயப் பாடல்கள்; பாடம் தொடங்கும் முன் எந்தக் குழந்தையாவது சோர்வாகவோ சோகமாகவோ இருக்கிறதா என்று ஆசிரியர் கவனிக்கிறார்."},
+  {t:"திறம்படத் தொடர்புகொள்பவர்கள்",d:"குழந்தைகள் முதலில் தங்கள் வீட்டு மொழியிலும், பிறகு பிற மொழிகளிலும் பேசுகிறார்கள், கேட்கிறார்கள், படிக்கிறார்கள், எழுதுகிறார்கள்.",c:"குழந்தை படக்கதையைத் தன் சொந்த வார்த்தைகளில் மீண்டும் சொல்கிறது; ஆசிரியர் 'அப்புறம் என்ன ஆனது?' என்று கேட்கிறார்."},
+  {t:"ஈடுபாடுள்ள கற்பவர்கள்",d:"குழந்தைகள் ஆராய்கிறார்கள், சிக்கல்களைத் தீர்க்கிறார்கள், எண்கள் மற்றும் வடிவங்கள் உட்படத் தங்களைச் சுற்றியுள்ள உலகுடன் இணைகிறார்கள்.",c:"இலைகளை அளவுப்படி வரிசைப்படுத்துதல், வாசல் வரை அடிகளை எண்ணுதல், வகுப்பில் முக்கோணங்களைத் தேடுதல்."}],
+ goalsH:"ஒவ்வொரு நிலையிலும் குழந்தை என்ன செய்ய வேண்டும்",
+ goalsP:"நிபுண் பாரத்தின் வகுப்பு வாரியான இலக்குகள் 'சரியான பாதையில்' இருப்பது எப்படி இருக்கும் என்று ஆசிரியருக்குச் சொல்கின்றன. ஒரு நிலையைத் தேர்ந்தெடுங்கள்.",
+ goalsNote:"இலக்குகள் நிபுண் பாரத் வழிகாட்டுதல்கள் மற்றும் PIB அறிவிப்புகளிலிருந்து சுருக்கமாக எடுக்கப்பட்டவை; அச்சிடும் முன் பாடநெறிக் குழு வழிகாட்டுதல்களின் பின்னிணைப்புடன் சரியான எண்களைச் சரிபார்க்க வேண்டும்.",
+ litH:"படித்தலும் மொழியும்",numH:"எண்களும் கணிதமும்",numLbl:"குழந்தை எந்த எண் வரை வேலை செய்கிறது",
+ gname:["பால்வாடிகா","வகுப்பு 1","வகுப்பு 2","வகுப்பு 3"],
+ G:[{t:"பால்வாடிகா (5–6 வயது)",lit:["எழுத்துகளையும் அவற்றின் ஒலிகளையும் அறிகிறது","2–3 எழுத்துகள் கொண்ட எளிய சொற்களைப் படிக்கிறது"],num:["10 வரையிலான எண்களை அறிந்து படிக்கிறது","பொருட்களையும் படங்களையும் வரிசைப்படுத்துகிறது"]},
+  {t:"வகுப்பு 1",lit:["4–5 எளிய சொற்கள் கொண்ட சிறு வாக்கியங்களைப் படிக்கிறது","படித்ததைப் புரிந்துகொள்கிறது"],num:["99 வரையிலான எண்களைப் படிக்கிறது, எழுதுகிறது","எளிய கூட்டல், கழித்தல் செய்கிறது"]},
+  {t:"வகுப்பு 2",lit:["ஒரு நிமிடத்தில் 45–60 சொற்களைச் சரியாகப் படிக்கிறது","வயதுக்கேற்ற பகுதியைப் புரிந்துகொள்கிறது"],num:["999 வரையிலான எண்களைப் படிக்கிறது, எழுதுகிறது","99க்குள் கழித்தல் செய்கிறது"]},
+  {t:"வகுப்பு 3 (நிபுண் இலக்கு)",lit:["ஒரு நிமிடத்தில் குறைந்தது 60 சொற்களைச் சரியாகப் படிக்கிறது","புரிந்து படிக்கிறது, இதுவே FLN இலக்கு"],num:["9999 வரையிலான எண்களைப் படிக்கிறது, எழுதுகிறது","எளிய பெருக்கல் செய்கிறது"]}],
+ gapsH:"மூன்றாம் வகுப்பின் பல குழந்தைகள் இன்னும் அங்கு வந்து சேரவில்லை",
+ gapsP:"நான்கு தேசிய ஆய்வுகள் FLN-ஐ வெவ்வேறு முறைகளில் அளக்கின்றன, அதனால் அவற்றின் எண்களை நேரடியாக ஒப்பிட முடியாது. ஆனாலும் அனைத்தும் ஒரே விஷயத்தைக் காட்டுகின்றன: பல குழந்தைகள் உறுதியான படித்தல், கணிதம் இல்லாமலே மூன்றாம் வகுப்புக்கு வருகிறார்கள்.",
+ legend:["எதிர்பார்ப்பை மிஞ்சியது","எதிர்பார்ப்பு நிறைவு","பகுதியளவு","அடிப்படைத் திறன் இல்லை"],
+ S:[{t:"FLS 2022",h:"அடிப்படைக் கற்றல் ஆய்வு 2022",d:"NCERT மார்ச் 2022 இல் 10,000 பள்ளிகளின் சுமார் 86,000 மூன்றாம் வகுப்புக் குழந்தைகளை 20 மொழிகளில் சோதித்தது. ஒவ்வொரு நிலையிலும் குழந்தைகளின் பங்கு:",stackL:"எண்ணறிவு",more:"ஆங்கிலத்தில் 34% குழந்தைகள் எதிர்பார்ப்பை மிஞ்சினர், 15% பேருக்கு அடிப்படைத் திறன் இல்லை. இந்தியில் 25% மிஞ்சினர், 21% பேருக்கு அடிப்படைத் திறன் இல்லை."},
+  {t:"PRS 2024",h:"பரக் தேசிய ஆய்வு 2024",d:"டிசம்பர் 2024 இல் 781 மாவட்டங்களின் சுமார் 21 லட்சம் குழந்தைகள். மூன்றாம் வகுப்பின் சராசரி மதிப்பெண்கள்:",bars:["மொழி","கணிதம்"],more:"மூன்றாம் வகுப்பின் 60%க்கும் குறைவான குழந்தைகளே இரண்டு இலக்க எண்களின் கூட்டல்-கழித்தலை எளிதாகச் செய்தனர். பழங்குடியினக் குழந்தைகளின் சராசரி மதிப்பெண்கள் மிகக் குறைவாக இருந்தன."},
+  {t:"ASER 2024",h:"அசர் 2024, கிராமப்புற இந்தியா",d:"இரண்டாம் வகுப்பு நிலைப் பகுதியைப் படிக்கவும், இரண்டு இலக்கக் கழித்தல் செய்யவும் முடிந்த மூன்றாம் வகுப்புக் குழந்தைகள்:",bars:["வகுப்பு 2 பகுதி, அரசுப் பள்ளி 2022","வகுப்பு 2 பகுதி, அரசுப் பள்ளி 2024","கழித்தல், அரசுப் பள்ளி 2024","கழித்தல், எல்லாப் பள்ளிகளும் 2024"],more:"அரசுப் பள்ளிகளில் படித்தல் நிலை இரண்டு ஆண்டுகளில் சுமார் 7 புள்ளிகள் உயர்ந்தது, இது அசரில் இதுவரை கண்ட மிக வேகமான உயர்வு, இருந்தும் நான்கில் மூன்று குழந்தைகள் இரண்டாம் வகுப்புப் பகுதியைப் படிக்க முடியவில்லை."},
+  {t:"NAS 2017",h:"தேசிய அடைவு ஆய்வு 2017",d:"நிபுண் பாரத்தின் தேவையை வெளிக்காட்டிய மூன்றாம் வகுப்பு முடிவுகள்:",bars:["மொழி","கணிதம்"],more:"தேசியக் கல்விக் கொள்கை 2020 படி 5 கோடிக்கும் அதிகமான தொடக்கப் பள்ளிக் குழந்தைகள் FLN அடையவில்லை. உலக வங்கியின்படி இந்தியாவில் 'கற்றல் வறுமை' சுமார் 55%."}],
+ dishaH:"திஷா இந்த இடைவெளியை நிரப்ப எப்படி உதவுகிறது",
+ dishaP:"திஷாவின் ஒவ்வொரு FLN பாடமும் 15 நிமிட அமர்வு, அதை ஆசிரியரும் குழந்தையும் சேர்ந்து செய்கிறார்கள். ஐந்து படிகளையும் தொட்டுப் பாருங்கள்.",
+ steps:[["வணக்கம்","2 நிமிடம்","பெயர் சொல்லி வரவேற்பு, ஒரு சிறு பாடல் அல்லது பாட்டு. குழந்தை நிம்மதியாகவும் பாதுகாப்பாகவும் உணர்கிறது."],
+  ["ஆசிரியர் காட்டுகிறார்","3 நிமிடம்","ஆசிரியர் படஅட்டை மூலம் இன்றைய ஒரு திறனைச் செய்து காட்டுகிறார், உதாரணமாக 'ம' ஒலி அல்லது 20 வரை எண்ணுதல்."],
+  ["சேர்ந்து","6 நிமிடம்","குழந்தையும் ஆசிரியரும் திரையில் சேர்ந்து விளையாடுகிறார்கள். குழந்தை சிக்கினால் ஆசிரியர் மூன்று குறிப்புகள் தருகிறார்: சுட்டிக்காட்டுங்கள், சொல்லுங்கள், செய்து காட்டுங்கள்."],
+  ["குழந்தை காட்டுகிறது","3 நிமிடம்","குழந்தை தனியாக முயல்கிறது, ஆசிரியர் உதவாமல் கவனிக்கிறார்."],
+  ["ஆசிரியர் பதிவு செய்கிறார்","1 நிமிடம்","ஆசிரியர் ஒரு குறி இடுகிறார்: இன்னும் இல்லை, கற்கிறது, வந்துவிட்டது, அல்லது நிபுண்-தயார்."]],
+ langH:"ஒவ்வொரு பாடமும் குழந்தையின் சொந்த மொழியில்",
+ langP:"குழந்தைகள் தங்கள் வீட்டு மொழியில்தான் மிகச் சிறப்பாகக் கற்கிறார்கள் என்று தேசியக் கல்விக் கொள்கை 2020 சொல்கிறது, குறைந்தது ஐந்தாம் வகுப்பு வரை. தொடக்கத்தில் ஆசிரியர் குழந்தையின் மொழியைத் தேர்ந்தெடுக்கிறார், 'கேளுங்கள்' பொத்தான் இன்னும் படிக்கத் தெரியாத குழந்தைகளுக்காக ஒவ்வொரு பாடத்தையும் படித்துக் காட்டுகிறது.",
+ flowH:"ஒவ்வொரு சோதனையும் பள்ளியின் FLN படத்தில் சேர்கிறது",
+ flowP:"ஆசிரியர் ஒவ்வொரு திறனையும் இன்னும் இல்லை, கற்கிறது, வந்துவிட்டது அல்லது நிபுண்-தயார் என்று பதிவு செய்கிறார். ஆண்டுக்கு நான்கு முறை எந்தக் குழந்தைகளுக்கு உதவி தேவை என்று பள்ளி பார்க்கிறது, அரசுக்கு மொத்த எண்ணிக்கைகள் மட்டுமே கிடைக்கின்றன.",
+ flow:[["குழந்தை","ஆசிரியருடன் விளையாடித் திறனைக் காட்டுகிறது."],["ஆசிரியர்","ஒவ்வொரு திறனுக்கும் ஒரு எளிய குறி இடுகிறார்."],["பள்ளி","ஒவ்வொரு குழந்தையின் முன்னேற்றத்தையும் பெயருடன், தனிப்பட்ட முறையில் பார்க்கிறது."],["அரசு","வகுப்பு மற்றும் பள்ளியின் மொத்த எண்ணிக்கைகளை மட்டுமே பெறுகிறது, பெயர்களை ஒருபோதும் இல்லை."]],
+ chips:["முதலில் பெற்றோர் ஒப்புதல்","10க்குக் குறைவான குழுக்கள் மறைக்கப்படும்","சோதனை வாரம் 1, 12, 24, 36 இல்"],
+ dpdp:"இந்தியாவின் தரவுப் பாதுகாப்புச் சட்டம் (DPDP சட்டம் 2023) 18 வயதுக்குட்பட்ட ஒவ்வொருவரையும் குழந்தையாகக் கருதுகிறது, பெற்றோரின் சரிபார்க்கப்பட்ட ஒப்புதலைக் கேட்கிறது, அதனால் திஷா எந்தப் பதிவையும் வைக்கும் முன் பெற்றோரிடம் கேட்கிறது.",
+ checkH:"ஆசிரியருக்கும் குழந்தைக்கும் ஒரு சிறு பயிற்சி",
+ checkP:"ஒவ்வொரு கேள்வியையும் சேர்ந்து உரக்கப் படியுங்கள். குழந்தை பதிலைத் தேர்ந்தெடுக்கிறது, ஆசிரியர் அதை விளக்க உதவுகிறார்.",
+ Q:[["எந்த வகுப்பின் முடிவுக்குள் ஒவ்வொரு குழந்தையும் புரிந்து படிக்கவும் அடிப்படைக் கணக்கு செய்யவும் கற்க வேண்டும்?",["வகுப்பு 1","வகுப்பு 3","வகுப்பு 5"],1,"நிபுண் பாரத்தின் இலக்கு மூன்றாம் வகுப்பின் முடிவு."],
+  ["மூன்றாம் வகுப்புக்குப் பிறகு என்ன நடக்கிறது?",["குழந்தைகள் படித்துக் கற்கிறார்கள்","குழந்தைகள் படிப்பதை நிறுத்துகிறார்கள்","குழந்தைகள் கணக்கு மட்டுமே செய்கிறார்கள்"],0,"முதலில் நாம் படிக்கக் கற்கிறோம், பிறகு படித்து ஒவ்வொரு பாடத்தையும் கற்கிறோம்."],
+  ["திஷாவிடமிருந்து அரசுக்கு என்ன கிடைக்கிறது?",["ஒவ்வொரு குழந்தையின் பெயரும் மதிப்பெண்ணும்","வகுப்பு மற்றும் பள்ளியின் மொத்த எண்ணிக்கைகள்","எதுவும் இல்லை"],1,"மொத்த எண்ணிக்கைகள் மட்டுமே, பெயர்கள் ஒருபோதும் இல்லை, அதுவும் பெற்றோர் ஒப்புதலுடன்."]],
+ yes:"ஆம்! ",notq:"முழுமையாக இல்லை. ",score:(s,n)=>`${n} இல் ${s} சரி. `+(s===n?"சேர்ந்து அருமையான வேலை!":"தவறியவை பற்றிப் பேசுங்கள், பிறகு மீண்டும் முயலுங்கள்."),
+ again:"மீண்டும் முயலுங்கள்",srcH:"ஆதாரங்கள்",
+ disclaimer:"திஷா கரியர் லேப் · FLN பாடநெறி, தொகுதி 0 வரைவு. இது இந்திய அரசின் அதிகாரப்பூர்வ வெளியீடு அல்ல.",
+ banner:""
+},
+te:{
+ review:true,
+ langLabel:"భాష",listen:"వినండి",noVoice:"ఈ పరికరంలో ఈ భాష గొంతు లేదు, కాబట్టి దీన్ని చదివి వినిపించలేము.",
+ kick:"మాడ్యూల్ 0 · ఉపాధ్యాయుడు, పిల్లలు కలిసి",
+ h1:"మూడో తరగతి నాటికి ప్రతి చిన్నారి చదవాలి, లెక్కించాలి",
+ intro:"ఈ మొదటి మాడ్యూల్ భారత ప్రభుత్వ నిపుణ్ భారత్ మిషన్ పునాది అక్షరాస్యత, సంఖ్యాజ్ఞానం (FLN) అంటే ఏమిటని చెబుతుందో, అది ఎందుకు ముఖ్యమో, ఈరోజు పిల్లలు ఎక్కడ ఉన్నారో, దిశా కోర్సు ఈ లోటును పూరించడానికి ఎలా సహాయపడుతుందో వివరిస్తుంది. ప్రారంభ నైపుణ్యాలు తర్వాతి ప్రతి చదువులో ఎలా పెరుగుతాయో చూడటానికి చెట్టును తాకండి.",
+ defT:"భారత ప్రభుత్వం ప్రకారం FLN:",
+ def:"మూడో తరగతి చివరికి పిల్లలు అర్థం చేసుకుంటూ చదవగలగాలి, కూడిక-తీసివేత వంటి ప్రాథమిక గణితం చేయగలగాలి. నిపుణ్ భారత్ (5 జూలై 2021న ప్రారంభం) 3 నుంచి 9 ఏళ్ల పిల్లల కోసం, 2026–27 నాటికి ప్రతి చిన్నారి ఇక్కడికి చేరాలనేది దీని లక్ష్యం.",
+ treeAria:"అభ్యాస వృక్షం: వేర్లు ప్రారంభ నైపుణ్యాలు, కాండం సులభంగా చదవడం, లెక్కించడం, కొమ్మలు తర్వాతి అన్ని విషయాలు",
+ treeH:"చెట్టులోని ఏ భాగాన్నైనా తాకండి",treeP:"వేర్లు, కాండం లేదా కొమ్మలు: ప్రతి భాగం FLN పిల్లలను ఎలా తీర్చిదిద్దుతుందో చూపిస్తుంది.",
+ tree:{roots:["వేర్లు: ప్రారంభ నైపుణ్యాలు","మాట్లాడటం, వినడం, పదాల్లోని శబ్దాలను గుర్తించడం, 'ఎక్కువ' 'తక్కువ' అనే అవగాహన. NCF-FS వీటిని 3 ఏళ్ల వయసు నుంచి పాటలు, కథలు, ఆటల ద్వారా పెంచుతుంది."],
+  trunk:["కాండం: సరళత","మూడో తరగతి నాటికి పిల్లలు ఒక చిన్న పాఠాన్ని అర్థం చేసుకుంటూ సులభంగా చదువుతారు, 9999 వరకు సంఖ్యలతో పని చేస్తారు. ఇదే నిపుణ్ లక్ష్యం."],
+  branches:["కొమ్మలు: ప్రతి విషయం","సులభంగా చదివి, లెక్కించగల పిల్లలు విజ్ఞానం, చరిత్ర, కథలు, డబ్బు, సమయం తామే నేర్చుకోగలరు. కాండం లేకుండా కొమ్మలు పెరగలేవు."]},
+ svg:{talk:"మాట-వినికిడి",sounds:"శబ్దాలు",numsense:"సంఖ్యా జ్ఞానం",fluent:"సులభ చదువు-లెక్క",science:"విజ్ఞానం",stories:"కథలు",money:"డబ్బు, సమయం",history:"చరిత్ర",every:"ప్రతి విషయం"},
+ nav:["ఇది ఎందుకు ముఖ్యం","FLN పిల్లలను ఎలా తీర్చిదిద్దుతుంది","తరగతి వారీ లక్ష్యాలు","ఈరోజు పిల్లలు ఎక్కడ","దిశా ఎలా సహాయం చేస్తుంది","చిన్న సాధన","ఆధారాలు"],
+ whyH:"మూడో తరగతి వరకు పిల్లలు చదవడం నేర్చుకుంటారు. ఆ తర్వాత చదివి నేర్చుకుంటారు.",
+ whyP:"నాలుగో తరగతి నుంచి పుస్తకాలు పిల్లలు చదవగలరు, లెక్కించగలరు అని భావిస్తాయి. అలా చేయలేని పిల్లలు ప్రతి ఏటా ప్రతి విషయంలో మరింత వెనకబడతారు. అందుకే జాతీయ విద్యా విధానం 2020 FLN ను పాఠశాల విద్యలో అత్యంత అత్యవసర ప్రాధాన్యం అంటుంది, పునాది దశ జాతీయ పాఠ్యప్రణాళిక చట్రం (NCF-FS, 2022) 3 నుంచి 8 ఏళ్ల చదువును ఆటల ఆధారంగా ఉంచుతుంది.",
+ pathA:"పిల్లలు మూడో తరగతి నాటికి FLN సాధించారు",pathB:"పిల్లలు FLN కోల్పోయారు",
+ ladA:"FLN ఉంటే, తర్వాతి ప్రతి తరగతిలో నేర్చుకోవడం పైకి ఎక్కుతూనే ఉంటుంది.",ladB:"FLN లేకపోతే, పిల్లలు మరింత వెనకబడతారు, ఎందుకంటే పాఠాలు వారు చదవగలరని భావిస్తాయి.",
+ ladNote:"ఈ చిత్రం ఆలోచనను చూపిస్తుంది, కొలిచిన డేటా కాదు.",grade:"త",
+ brainB:"మెదడు అభివృద్ధి 6 ఏళ్ల వయసుకు ముందే జరుగుతుంది,",brainP:"NCF-FS ప్రకారం. మాట, వినికిడి, శబ్దాలు, లెక్కింపు ఈ ఏళ్లలోనే అత్యంత వేగంగా పెరుగుతాయి, కాబట్టి ఇప్పుడు ఉపాధ్యాయుడు, పిల్లలు కలిసి కూర్చోవడం ఎక్కువ ఫలితం ఇస్తుంది.",
+ brainNote:"పట్టీ: 6 ఏళ్లకు ముందు జరిగే మెదడు అభివృద్ధి వాటా (NCF-FS).",
+ shapesH:"నిపుణ్ భారత్ పిల్లల సంపూర్ణ వికాసం కోసం మూడు లక్ష్యాలను నిర్ణయిస్తుంది",
+ shapesP:"FLN అంటే కేవలం చదవడం, కూడిక-తీసివేత మాత్రమే కాదు. నిపుణ్ భారత్ దీన్ని మూడు అభివృద్ధి లక్ష్యాలతో ముడిపెడుతుంది. తరగతి గదిలో ఇది ఎలా కనిపిస్తుందో చూడటానికి ప్రతి లక్ష్యాన్ని తాకండి.",
+ dgIn:"దిశా సెషన్‌లో:",
+ dg:[{t:"ఆరోగ్యం, శ్రేయస్సు",d:"పిల్లలు ఆరోగ్యంగా ఉంటారు, సురక్షితంగా భావిస్తారు, ఆత్మవిశ్వాసంతో కదులుతారు.",c:"ఉదయం వృత్తంలో అభినయ గీతాలు; పాఠం మొదలయ్యే ముందు ఏ పిల్లవాడైనా అలసిపోయాడా లేదా దిగులుగా ఉన్నాడా అని ఉపాధ్యాయుడు గమనిస్తారు."},
+  {t:"సమర్థవంతమైన సంభాషణకర్తలు",d:"పిల్లలు మొదట తమ ఇంటి భాషలో, తర్వాత ఇతర భాషల్లో మాట్లాడతారు, వింటారు, చదువుతారు, రాస్తారు.",c:"పిల్లలు బొమ్మల కథను తమ మాటల్లో మళ్లీ చెబుతారు; ఉపాధ్యాయుడు 'తర్వాత ఏమైంది?' అని అడుగుతారు."},
+  {t:"చురుకైన అభ్యాసకులు",d:"పిల్లలు అన్వేషిస్తారు, సమస్యలను పరిష్కరిస్తారు, సంఖ్యలు, ఆకారాలతో సహా తమ చుట్టూ ఉన్న ప్రపంచంతో కలిసిపోతారు.",c:"ఆకులను పరిమాణం ప్రకారం అమర్చడం, గేటు వరకు అడుగులు లెక్కించడం, తరగతిలో త్రిభుజాలను వెతకడం."}],
+ goalsH:"ప్రతి దశలో పిల్లలు ఏమి చేయగలగాలి",
+ goalsP:"నిపుణ్ భారత్ తరగతి వారీ లక్ష్యాలు 'సరైన దారిలో' ఉండటం ఎలా ఉంటుందో ఉపాధ్యాయులకు చెబుతాయి. ఒక దశను ఎంచుకోండి.",
+ goalsNote:"లక్ష్యాలను నిపుణ్ భారత్ మార్గదర్శకాలు, PIB ప్రకటనల నుంచి సంక్షిప్తంగా తీసుకున్నాం; ముద్రించే ముందు కోర్సు బృందం మార్గదర్శకాల అనుబంధంతో ఖచ్చితమైన అంకెలను సరిచూసుకోవాలి.",
+ litH:"చదువు, భాష",numH:"సంఖ్యలు, గణితం",numLbl:"పిల్లలు ఏ సంఖ్య వరకు పని చేస్తారు",
+ gname:["బాలవాటిక","తరగతి 1","తరగతి 2","తరగతి 3"],
+ G:[{t:"బాలవాటిక (5–6 ఏళ్లు)",lit:["అక్షరాలను, వాటి శబ్దాలను గుర్తిస్తారు","2–3 అక్షరాల సులభ పదాలను చదువుతారు"],num:["10 వరకు సంఖ్యలను గుర్తించి చదువుతారు","వస్తువులను, బొమ్మలను క్రమంలో అమర్చుతారు"]},
+  {t:"తరగతి 1",lit:["4–5 సులభ పదాల చిన్న వాక్యాలను చదువుతారు","చదివినది అర్థం చేసుకుంటారు"],num:["99 వరకు సంఖ్యలను చదువుతారు, రాస్తారు","సులభమైన కూడిక, తీసివేత చేస్తారు"]},
+  {t:"తరగతి 2",lit:["ఒక నిమిషంలో 45–60 పదాలను సరిగ్గా చదువుతారు","వయసుకు తగిన పాఠాన్ని అర్థం చేసుకుంటారు"],num:["999 వరకు సంఖ్యలను చదువుతారు, రాస్తారు","99 లోపు తీసివేత చేస్తారు"]},
+  {t:"తరగతి 3 (నిపుణ్ లక్ష్యం)",lit:["ఒక నిమిషంలో కనీసం 60 పదాలను సరిగ్గా చదువుతారు","అర్థం చేసుకుంటూ చదువుతారు, ఇదే FLN లక్ష్యం"],num:["9999 వరకు సంఖ్యలను చదువుతారు, రాస్తారు","సులభమైన గుణకారం చేస్తారు"]}],
+ gapsH:"మూడో తరగతిలోని చాలామంది పిల్లలు ఇంకా అక్కడికి చేరలేదు",
+ gapsP:"నాలుగు జాతీయ సర్వేలు FLN ను వేర్వేరు పద్ధతుల్లో కొలుస్తాయి, కాబట్టి వాటి అంకెలను నేరుగా పోల్చలేము. అయినా అన్నీ ఒకే విషయం చూపిస్తాయి: చాలామంది పిల్లలు గట్టి చదువు, గణితం లేకుండానే మూడో తరగతికి చేరుకుంటున్నారు.",
+ legend:["అంచనాకు మించి","అంచనా నెరవేరింది","పాక్షికంగా","ప్రాథమిక నైపుణ్యాలు లేవు"],
+ S:[{t:"FLS 2022",h:"పునాది అభ్యాస అధ్యయనం 2022",d:"NCERT మార్చి 2022లో 10,000 పాఠశాలల్లోని సుమారు 86,000 మంది మూడో తరగతి పిల్లలను 20 భాషల్లో పరీక్షించింది. ప్రతి స్థాయిలో పిల్లల వాటా:",stackL:"సంఖ్యాజ్ఞానం",more:"ఇంగ్లీషులో 34% పిల్లలు అంచనాకు మించారు, 15% మందికి ప్రాథమిక నైపుణ్యాలు లేవు. హిందీలో 25% మించారు, 21% మందికి ప్రాథమిక నైపుణ్యాలు లేవు."},
+  {t:"PRS 2024",h:"పరఖ్ రాష్ట్రీయ సర్వేక్షణ్ 2024",d:"డిసెంబర్ 2024లో 781 జిల్లాల్లోని సుమారు 21 లక్షల మంది పిల్లలు. మూడో తరగతి సగటు మార్కులు:",bars:["భాష","గణితం"],more:"మూడో తరగతిలో 60% కంటే తక్కువ మంది పిల్లలు రెండంకెల సంఖ్యల కూడిక-తీసివేతను సులభంగా చేయగలిగారు. షెడ్యూల్డ్ తెగల పిల్లల సగటు మార్కులు అత్యల్పంగా ఉన్నాయి."},
+  {t:"ASER 2024",h:"అసర్ 2024, గ్రామీణ భారతం",d:"రెండో తరగతి స్థాయి పాఠం చదవగల, రెండంకెల తీసివేత చేయగల మూడో తరగతి పిల్లలు:",bars:["తరగతి 2 పాఠం, ప్రభుత్వ పాఠశాల 2022","తరగతి 2 పాఠం, ప్రభుత్వ పాఠశాల 2024","తీసివేత, ప్రభుత్వ పాఠశాల 2024","తీసివేత, అన్ని పాఠశాలలు 2024"],more:"ప్రభుత్వ పాఠశాలల్లో చదువు స్థాయి రెండేళ్లలో సుమారు 7 పాయింట్లు పెరిగింది, ఇది అసర్‌లో ఇప్పటివరకు అత్యంత వేగవంతమైన పెరుగుదల, అయినా నలుగురిలో ముగ్గురు పిల్లలు రెండో తరగతి పాఠం చదవలేకపోతున్నారు."},
+  {t:"NAS 2017",h:"జాతీయ సాధన సర్వే 2017",d:"నిపుణ్ భారత్ అవసరాన్ని బయటపెట్టిన మూడో తరగతి ఫలితాలు:",bars:["భాష","గణితం"],more:"జాతీయ విద్యా విధానం 2020 ప్రకారం 5 కోట్ల కంటే ఎక్కువ మంది ప్రాథమిక పాఠశాల పిల్లలు FLN సాధించలేదు. ప్రపంచ బ్యాంకు ప్రకారం భారతదేశంలో 'లెర్నింగ్ పావర్టీ' సుమారు 55%."}],
+ dishaH:"దిశా ఈ లోటును పూరించడానికి ఎలా సహాయపడుతుంది",
+ dishaP:"దిశాలోని ప్రతి FLN పాఠం 15 నిమిషాల సెషన్, దీన్ని ఉపాధ్యాయుడు, పిల్లలు కలిసి చేస్తారు. ఐదు దశలనూ తాకి చూడండి.",
+ steps:[["నమస్కారం","2 నిమిషాలు","పేరుతో పలకరింపు, ఒక చిన్న పాట లేదా పద్యం. పిల్లలు ప్రశాంతంగా, సురక్షితంగా భావిస్తారు."],
+  ["ఉపాధ్యాయుడు చూపిస్తారు","3 నిమిషాలు","ఉపాధ్యాయుడు బొమ్మల కార్డుతో ఈరోజు ఒక నైపుణ్యాన్ని చేసి చూపిస్తారు, ఉదాహరణకు 'మ' శబ్దం లేదా 20 వరకు లెక్కించడం."],
+  ["కలిసి","6 నిమిషాలు","పిల్లలు, ఉపాధ్యాయుడు తెరపై కలిసి ఆడతారు. పిల్లలు ఆగిపోతే ఉపాధ్యాయుడు మూడు సూచనలు ఇస్తారు: వేలు చూపండి, చెప్పండి, చేసి చూపండి."],
+  ["పిల్లలు చూపిస్తారు","3 నిమిషాలు","పిల్లలు సొంతంగా ప్రయత్నిస్తారు, ఉపాధ్యాయుడు సహాయం చేయకుండా గమనిస్తారు."],
+  ["ఉపాధ్యాయుడు నమోదు చేస్తారు","1 నిమిషం","ఉపాధ్యాయుడు ఒక గుర్తు పెడతారు: ఇంకా లేదు, నేర్చుకుంటున్నారు, వచ్చేసింది, లేదా నిపుణ్-సిద్ధం."]],
+ langH:"ప్రతి పాఠం పిల్లల సొంత భాషలో",
+ langP:"పిల్లలు తమ ఇంటి భాషలోనే ఉత్తమంగా నేర్చుకుంటారని జాతీయ విద్యా విధానం 2020 చెబుతుంది, కనీసం ఐదో తరగతి వరకు. ప్రారంభంలో ఉపాధ్యాయుడు పిల్లల భాషను ఎంచుకుంటారు, 'వినండి' బటన్ ఇంకా చదవలేని పిల్లల కోసం ప్రతి పాఠాన్ని చదివి వినిపిస్తుంది.",
+ flowH:"ప్రతి పరిశీలన పాఠశాల FLN చిత్రంలో కలుస్తుంది",
+ flowP:"ఉపాధ్యాయుడు ప్రతి నైపుణ్యాన్ని ఇంకా లేదు, నేర్చుకుంటున్నారు, వచ్చేసింది లేదా నిపుణ్-సిద్ధం అని నమోదు చేస్తారు. ఏడాదికి నాలుగు సార్లు ఏ పిల్లలకు సహాయం కావాలో పాఠశాల చూస్తుంది, ప్రభుత్వానికి మొత్తం సంఖ్యలు మాత్రమే అందుతాయి.",
+ flow:[["పిల్లలు","ఉపాధ్యాయుడితో ఆడుతూ నైపుణ్యం చూపిస్తారు."],["ఉపాధ్యాయుడు","ప్రతి నైపుణ్యానికి ఒక సులభ గుర్తు పెడతారు."],["పాఠశాల","ప్రతి చిన్నారి పురోగతిని పేరుతో, గోప్యంగా చూస్తుంది."],["ప్రభుత్వం","తరగతి, పాఠశాల మొత్తం సంఖ్యలు మాత్రమే పొందుతుంది, పేర్లు ఎప్పుడూ కాదు."]],
+ chips:["ముందు తల్లిదండ్రుల అనుమతి","10 కంటే చిన్న సమూహాలు దాచబడతాయి","పరిశీలన వారం 1, 12, 24, 36లో"],
+ dpdp:"భారత డేటా రక్షణ చట్టం (DPDP చట్టం 2023) 18 ఏళ్ల లోపు ప్రతి ఒక్కరినీ పిల్లలుగా పరిగణిస్తుంది, తల్లిదండ్రుల ధృవీకరించిన అనుమతి కోరుతుంది, కాబట్టి దిశా ఏ రికార్డు ఉంచే ముందైనా తల్లిదండ్రులను అడుగుతుంది.",
+ checkH:"ఉపాధ్యాయుడు, పిల్లల కోసం చిన్న సాధన",
+ checkP:"ప్రతి ప్రశ్నను కలిసి గట్టిగా చదవండి. పిల్లలు జవాబు ఎంచుకుంటారు, ఉపాధ్యాయుడు దాన్ని వివరించడంలో సహాయం చేస్తారు.",
+ Q:[["ఏ తరగతి చివరికి ప్రతి చిన్నారి అర్థం చేసుకుంటూ చదవడం, ప్రాథమిక గణితం చేయడం నేర్చుకోవాలి?",["తరగతి 1","తరగతి 3","తరగతి 5"],1,"నిపుణ్ భారత్ లక్ష్యం మూడో తరగతి చివరి."],
+  ["మూడో తరగతి తర్వాత ఏమవుతుంది?",["పిల్లలు చదివి నేర్చుకుంటారు","పిల్లలు చదవడం ఆపేస్తారు","పిల్లలు గణితం మాత్రమే చేస్తారు"],0,"ముందు మనం చదవడం నేర్చుకుంటాం, తర్వాత చదివి ప్రతి విషయం నేర్చుకుంటాం."],
+  ["దిశా నుంచి ప్రభుత్వానికి ఏమి అందుతుంది?",["ప్రతి చిన్నారి పేరు, మార్కులు","తరగతి, పాఠశాల మొత్తం సంఖ్యలు","ఏమీ లేదు"],1,"మొత్తం సంఖ్యలు మాత్రమే, పేర్లు ఎప్పుడూ కాదు, అదీ తల్లిదండ్రుల అనుమతితో."]],
+ yes:"అవును! ",notq:"పూర్తిగా కాదు. ",score:(s,n)=>`${n}లో ${s} సరైనవి. `+(s===n?"కలిసి అద్భుతంగా చేశారు!":"తప్పిన వాటి గురించి మాట్లాడుకోండి, తర్వాత మళ్లీ ప్రయత్నించండి."),
+ again:"మళ్లీ ప్రయత్నించండి",srcH:"ఆధారాలు",
+ disclaimer:"దిశా కెరీర్ ల్యాబ్ · FLN కోర్సు, మాడ్యూల్ 0 ముసాయిదా. ఇది భారత ప్రభుత్వ అధికారిక ప్రచురణ కాదు.",
+ banner:""
+}
+};
+const PARTIAL="This translation is a draft and needs a native-speaker review before schools use it.";
+const VOICE={en:"en-IN",hi:"hi-IN",mr:"mr-IN",bn:"bn-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN"};
+let L="en";
+const $=id=>document.getElementById(id);
+const T=k=>{const v=D[L][k];return v===undefined?D.en[k]:v};
+const own=k=>D[L][k]!==undefined;
+
+/* tree */
+let treePick=null;
+const parts=[...document.querySelectorAll('#tree .part')];
+function drawTree(){
+ $('tree').setAttribute('aria-label',T('treeAria'));
+ document.querySelectorAll('#tree text').forEach(t=>t.textContent=T('svg')[t.dataset.t]);
+ parts.forEach(p=>{p.classList.toggle('dim',!!treePick&&p.dataset.p!==treePick);p.setAttribute('aria-label',T('tree')[p.dataset.p][0])});
+ const t=treePick?T('tree')[treePick]:[T('treeH'),T('treeP')];
+ $('treeinfo').innerHTML=`<h3></h3><p></p>`;$('treeinfo').querySelector('h3').textContent=t[0];$('treeinfo').querySelector('p').textContent=t[1];
+}
+parts.forEach(p=>{const go=()=>{treePick=p.dataset.p;drawTree()};p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+/* ladder */
+let path='A';
+const LH={A:[30,45,60,72,82,90],B:[30,40,42,40,36,32]};
+function drawLad(){$('ladder').innerHTML=LH[path].map((h,i)=>`<div class="${path==='A'?'on':''}" style="height:${h}%">${T('grade')}${i+3}</div>`).join('');$('ladnote').textContent=T(path==='A'?'ladA':'ladB');$('pA').setAttribute('aria-pressed',path==='A');$('pB').setAttribute('aria-pressed',path==='B')}
+$('pA').onclick=()=>{path='A';drawLad()};$('pB').onclick=()=>{path='B';drawLad()};
+
+/* tabs */
+const tabState={};
+function tabs(box,body,items,render){
+ const i0=tabState[box]||0;
+ $(box).innerHTML=items.map(x=>`<button role="tab" type="button">${x.t}</button>`).join('');
+ const draw=i=>{tabState[box]=i;$(box).querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.classList.toggle('on',i===j)});$(body).innerHTML=render(items[i],i)};
+ $(box).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>draw(i));draw(i0);
+}
+const MAX=[10,99,999,9999];
+const SURV=[{stack:[10,42,37,11]},{bars:[64,60]},{bars:[16.3,23.4,27.6,33.7]},{bars:[47,53]}];
+const C=["#2f8f4e","#7cc08e","#f5a623","#b3261e"];
+function drawTabs(){
+ tabs('dgTabs','dgBody',T('dg'),x=>`<h3>${x.t}</h3><p>${x.d}</p><p><b>${T('dgIn')}</b> ${x.c}</p>`);
+ tabs('gTabs','gBody',T('G'),(x,s)=>`<div class="card"><h3>${T('litH')}</h3><ul>${x.lit.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+  <div class="card"><h3>${T('numH')}</h3><ul>${x.num.map(l=>`<li>${l}</li>`).join('')}</ul>
+  <p class="note" style="margin-top:10px">${T('numLbl')}</p>
+  ${MAX.map((m,i)=>`<div class="bar"><span>${T('gname')[i]}</span><div class="track"><div class="fill" style="width:${i<=s?(i+1)*25:0}%;background:${i===s?'var(--saf)':'var(--br2)'}"></div></div><span class="num">${m}</span></div>`).join('')}</div>`);
+ const leg=`<div class="legend">${T('legend').map((l,i)=>`<span><i style="background:${C[i]}"></i>${l}</span>`).join('')}</div>`;
+ tabs('sTabs','sBody',T('S'),(x,i)=>{const v=SURV[i];return `<h3>${x.h}</h3><p>${x.d}</p>`+
+  (v.stack?`<b>${x.stackL}</b><div class="stackbar">${v.stack.map((p,j)=>`<div style="flex-basis:${p}%;background:${C[j]}">${p}%</div>`).join('')}</div>`+leg:'')+
+  (v.bars?v.bars.map((n,j)=>`<div class="bar"><span>${x.bars[j]}</span><div class="track"><div class="fill" style="width:${n}%;background:var(--br2)"></div></div><span class="num">${n}%</span></div>`).join(''):'')+
+  `<p style="margin-top:12px">${x.more}</p>`});
+}
+
+/* steps */
+let stepI=0;
+function drawSteps(){
+ const ST=T('steps');
+ $('steps').innerHTML=ST.map((s,i)=>`<button class="step" type="button"><b>${i+1}. ${s[0]}</b><small>${s[1]}</small></button>`).join('');
+ const sel=i=>{stepI=i;$('steps').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});$('stepInfo').innerHTML=`<h3>${i+1}. ${ST[i][0]} · ${ST[i][1]}</h3><p>${ST[i][2]}</p>`};
+ $('steps').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>sel(i));sel(stepI);
+ $('flow').innerHTML=T('flow').map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
+ $('chips').innerHTML=T('chips').map(c=>`<span class="chip">${c}</span>`).join('');
+}
+
+/* quiz */
+function quiz(){
+ const Q=T('Q');let score=0,done=0;$('score').textContent='';
+ $('quiz').innerHTML=Q.map((q,i)=>`<div class="q card"><p>${i+1}. ${q[0]}</p><div class="row">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${i}" aria-live="polite"></div></div>`).join('');
+ $('quiz').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.o,q=Q[i],row=b.parentNode;if(row.dataset.done)return;row.dataset.done=1;done++;
+  row.querySelectorAll('button').forEach((x,k)=>{if(k===q[2])x.classList.add('right')});
+  if(j===q[2]){score++;$('fb'+i).textContent=T('yes')+q[3]}else{b.classList.add('wrong');$('fb'+i).textContent=T('notq')+q[3]}
+  if(done===Q.length)$('score').textContent=T('score')(score,Q.length)});
+}
+$('again').onclick=quiz;
+
+/* speech */
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function voiceFor(code){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-')===code)||vs.find(v=>v.lang.toLowerCase().startsWith(code.slice(0,2)))}
+document.querySelectorAll('.listen').forEach(b=>b.addEventListener('click',()=>{
+ if(!('speechSynthesis' in window)){$('banner').hidden=false;$('banner').textContent=T('noVoice');return}
+ speechSynthesis.cancel();
+ const sec=$(b.dataset.sec);
+ const txt=[...sec.querySelectorAll('[data-k]')].filter(e=>own(e.dataset.k)&&e.offsetParent!==null&&!e.classList.contains('listen')).map(e=>e.textContent).join('. ');
+ const v=voiceFor(VOICE[L]);
+ if(!txt||(!v&&L!=='en')){$('banner').hidden=false;$('banner').textContent=T('noVoice');return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang=VOICE[L];if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u);
+}));
+
+/* apply language */
+function apply(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-k]').forEach(e=>{const v=T(e.dataset.k);if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('.listen').forEach(b=>b.innerHTML=ICON+`<span></span>`);
+ document.querySelectorAll('.listen span').forEach(s=>s.textContent=T('listen'));
+ $('nav').innerHTML=NAV.map((id,i)=>`<a href="#${id}">${T('nav')[i]}</a>`).join('');
+ const partial=!!D[L].review;
+ $('banner').hidden=!partial;$('banner').textContent=partial?PARTIAL:'';
+ drawTree();drawLad();drawTabs();drawSteps();quiz();
+}
+$('lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('fln-lang',L)}catch(_){}apply()});
+try{const s=localStorage.getItem('fln-lang');if(s&&D[s])L=s}catch(_){}
+try{const q=new URLSearchParams(location.search).get('lang');if(q&&D[q])L=q}catch(_){}
+$('lang').value=L;apply();
+}
+</script>
+</body>
+</html>

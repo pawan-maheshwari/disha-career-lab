@@ -18,7 +18,7 @@ package.json: what is committed is what is served. Owner: Pawan Maheshwari.
   `disha-v2-layer` "wraps, never replaces"; pay, consent, news, cutoff engine, etc.).
 - **Module source files are mirrored inline.** `webinar-module.js`, `dimensions-module.js`,
   `earlybird-module.js`, `sample-module.js`, `disha-v2-layer.js`, `disha-elite-layer.js`,
-  `disha-bank-500.js` are byte-identical to their `<script id="disha-…">` block.
+  `disha-bank-500.js`, `fln-module.js` are byte-identical to their `<script id="disha-…">` block.
   **Edit the .js file, then run `python3 tools/claude/sync_modules.py`.** This is the
   cheapest way to change behaviour — you never open index.html.
 - Each module exposes one global (`window.DISHA_WEBINAR`, `DISHA_SAMPLE`, `DISHA_TOPNEWS`…)
@@ -26,6 +26,7 @@ package.json: what is committed is what is served. Owner: Pawan Maheshwari.
 - `gallery-module.js` is loaded by `<script src>` (not inlined). `app.js`, `content/*.js`
   (per-country packs) are standalone sources.
 - `schools-directory-india.html` (1.9 MB) — separate directory app.
+- `fln/module0.html` — FLN course Module 0 (NIPUN Bharat), standalone page in 7 languages; `fln-module.js` (`DISHA_FLN`) opens it full screen.
 - `blog/` — static articles. `data/cutoffs.json` + `cutoff-review.md` — cut-off data.
 - Backend: Supabase (`disha-supabase.json`, `webinar-schema.sql`), Google Apps Script
   webhook (`disha-webhook.gs`), OTP config `disha-otp.json`.

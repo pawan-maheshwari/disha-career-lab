@@ -1015,14 +1015,15 @@ const own=k=>D[L][k]!==undefined;
 
 /* tree */
 /* keep each tree label inside its circle or pill, whatever the language */
-const TMW={talk:98,sounds:98,numsense:98,fluent:130,science:120,history:110,every:84,stories:80,money:80};
-function fitTxt(t){const txt=T('svg')[t.dataset.t];t.style.fontSize='';t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');t.textContent=txt;const mw=TMW[t.dataset.t];if(!mw||!t.getComputedTextLength)return;
+const TMW={talk:104,sounds:104,numsense:104,fluent:180,science:120,history:110,every:84,stories:80,money:80};
+function fitTxt0(t){const txt=T('svg')[t.dataset.t];t.style.fontSize='';t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');t.textContent=txt;const mw=TMW[t.dataset.t];if(!mw||!t.getComputedTextLength)return;
  let L=t.getComputedTextLength();if(L<=mw)return;
  const w=txt.split(' ');
  if(t.classList.contains('w')&&w.length>1){let best=1,bd=1e9;for(let k=1;k<w.length;k++){const d=Math.abs(w.slice(0,k).join(' ').length-w.slice(k).join(' ').length);if(d<bd){bd=d;best=k}}
   t.textContent='';const x=t.getAttribute('x');[w.slice(0,best).join(' '),w.slice(best).join(' ')].forEach((s,k)=>{const sp=document.createElementNS('http://www.w3.org/2000/svg','tspan');sp.setAttribute('x',x);sp.setAttribute('dy',k?'1.15em':'-0.5em');sp.textContent=s;t.appendChild(sp)});
   L=Math.max(...[...t.children].map(c=>c.getComputedTextLength()));if(L<=mw)return}
  t.style.fontSize=Math.max(10,15*mw/L)+'px';if(!t.children.length&&t.getComputedTextLength()>mw){t.setAttribute('textLength',mw);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}
+function fitTxt(t){fitTxt0(t);const r=t.previousElementSibling;if(!r||r.tagName!=='rect'||!t.getComputedTextLength)return;if(!r.dataset.w)r.dataset.w=r.getAttribute('width');const w=Math.max(+r.dataset.w,Math.min(TMW[t.dataset.t]+16,t.getComputedTextLength()+20));r.setAttribute('width',w);r.setAttribute('x',+t.getAttribute('x')-w/2)}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.querySelectorAll('#tree text').forEach(fitTxt));
 let treePick=null;
 const parts=[...document.querySelectorAll('#tree .part')];

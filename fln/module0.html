@@ -77,7 +77,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .step{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);text-align:left;min-height:84px}
 .step b{display:block;font-family:var(--hd),"Baloo 2",sans-serif;font-size:18px}
 .step small{color:var(--mut)}
-.step.on{border-color:var(--saf);background:light-dark(#fff4de,#3a2412)}
+.step.on{border-color:var(--saf);background:light-dark(#fff4de,#3a2412);color:var(--ink)}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 @media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:15px}
@@ -139,7 +139,7 @@ footer ol{padding-left:1.2em}
 .stepper button{min-width:44px;padding:0;font-size:22px;line-height:1}
 @media(max-width:420px){.stepper{grid-template-columns:minmax(0,1fr)}}
 .level{font:800 24px "Baloo 2",sans-serif;color:var(--br2)}
-.lnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px}
+.lnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px}@media(max-width:520px){.lnav{display:grid;grid-template-columns:1fr 1fr}.lnav #lDone{order:-1;grid-column:1/-1}.lnav button{width:100%;padding-left:8px;padding-right:8px}}
 .factsband{background:var(--brand);color:#fff;padding-block:28px}
 .factsband h2{color:#fff}.factsband p{color:#ffe9e0;margin:0}
 .btnlink{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:12px;background:var(--br2);color:var(--onbr);font-weight:600;text-decoration:none;white-space:nowrap}

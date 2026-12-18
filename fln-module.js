@@ -23,6 +23,7 @@ window.DISHA_FLN = (function () {
     overlay.parentNode && overlay.parentNode.removeChild(overlay);
     overlay = null;
     document.body.style.overflow = "";
+    document.body.classList.remove("disha-fln-open");
   }
 
   function onKey(e) { if (e.key === "Escape") close(); }
@@ -39,7 +40,9 @@ window.DISHA_FLN = (function () {
         "padding:8px 12px;background:#8C1515;color:#fff;font:600 15px/1.3 system-ui,sans-serif}" +
         "#disha-fln .fln-bar button{background:#fff;color:#8C1515;border:0;border-radius:8px;" +
         "padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;min-height:40px}" +
-        "#disha-fln iframe{flex:1;width:100%;border:0}";
+        "#disha-fln iframe{flex:1;width:100%;border:0}" +
+        /* keep the floating country button off the course page */
+        "body.disha-fln-open #dg-pill{display:none!important}";
       document.head.appendChild(st);
     }
     overlay = document.createElement("div");
@@ -67,6 +70,7 @@ window.DISHA_FLN = (function () {
     overlay.appendChild(fr);
     document.body.appendChild(overlay);
     document.body.style.overflow = "hidden";
+    document.body.classList.add("disha-fln-open");
     document.addEventListener("keydown", onKey);
     b.focus();
   }

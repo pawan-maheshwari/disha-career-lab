@@ -148,9 +148,15 @@ a.mcard{color:inherit;text-decoration:none}a.mcard:hover{border-color:var(--br2)
 #toTop[hidden]{display:none}
 header h1:focus{outline:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Copyright watermark: a faint repeated line over the page. It never takes taps and stays
+   faint enough that every text colour keeps AA contrast (checked at 6% ink). */
+.wm{position:fixed;inset:0;z-index:15;pointer-events:none;background:var(--ink);opacity:.06;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="320" height="180"%3E%3Ctext x="160" y="96" text-anchor="middle" transform="rotate%28-24 160 90%29" font-family="system-ui,sans-serif" font-size="17" font-weight="700"%3E%C2%A9 PlanetAI LLP %C2%B7 DISHA FLN%3C/text%3E%3C/svg%3E') 0 0/320px 180px repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="320" height="180"%3E%3Ctext x="160" y="96" text-anchor="middle" transform="rotate%28-24 160 90%29" font-family="system-ui,sans-serif" font-size="17" font-weight="700"%3E%C2%A9 PlanetAI LLP %C2%B7 DISHA FLN%3C/text%3E%3C/svg%3E') 0 0/320px 180px repeat}
+@media print{.wm{position:fixed;opacity:.1;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.copy{margin:14px 0 0;font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
+<div class="wm" aria-hidden="true"></div>
 <div class="topbar"><div class="wrap">
  <label for="lang" data-k="langLabel">Language</label>
  <select id="lang">
@@ -291,6 +297,7 @@ header h1:focus{outline:none}
   <li>Government of India, Digital Personal Data Protection Act 2023 and Rules 2025.</li>
  </ol>
  <p data-k="disclaimer"></p>
+ <p class="copy">© 2026 PlanetAI LLP. DISHA FLN course. All rights reserved.</p>
 </div></footer>
 
 <button id="toTop" type="button" hidden><span aria-hidden="true">&#8593;</span><span></span></button>

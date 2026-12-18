@@ -127,3 +127,8 @@ footer{padding-block:28px;font-size:14px;color:var(--mut)}
 #toTop{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--brand);color:#fff;border-color:#fff;border-radius:99px;padding:8px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px}
 #toTop[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Copyright watermark: a faint repeated line over the page. It never takes taps and stays
+   faint enough that every text colour keeps AA contrast (checked at 6% ink). */
+.wm{position:fixed;inset:0;z-index:15;pointer-events:none;background:var(--ink);opacity:.06;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="320" height="180"%3E%3Ctext x="160" y="96" text-anchor="middle" transform="rotate%28-24 160 90%29" font-family="system-ui,sans-serif" font-size="17" font-weight="700"%3E%C2%A9 PlanetAI LLP %C2%B7 DISHA FLN%3C/text%3E%3C/svg%3E') 0 0/320px 180px repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="320" height="180"%3E%3Ctext x="160" y="96" text-anchor="middle" transform="rotate%28-24 160 90%29" font-family="system-ui,sans-serif" font-size="17" font-weight="700"%3E%C2%A9 PlanetAI LLP %C2%B7 DISHA FLN%3C/text%3E%3C/svg%3E') 0 0/320px 180px repeat}
+@media print{.wm{position:fixed;opacity:.1;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.copy{margin:14px 0 0;font-size:13px;color:var(--mut)}

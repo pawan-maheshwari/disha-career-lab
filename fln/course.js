@@ -60,7 +60,8 @@ document.body.innerHTML=`
  </div>
 </div></section>
 </main>
-<footer><div class="wrap"><nav class="mnav" id="mnav"></nav></div></footer>
+<footer><div class="wrap"><nav class="mnav" id="mnav"></nav><p class="copy">© 2026 PlanetAI LLP. DISHA FLN course. All rights reserved.</p></div></footer>
+<div class="wm" aria-hidden="true"></div>
 <button id="toTop" type="button" hidden><span aria-hidden="true">&#8593;</span><span></span></button>`;
 
 const title=()=>(strand==="L"?T("ML"):T("MN"))[idx];

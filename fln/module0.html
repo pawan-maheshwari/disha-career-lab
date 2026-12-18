@@ -1014,11 +1014,15 @@ const T=k=>{const v=D[L][k];return v===undefined?D.en[k]:v};
 const own=k=>D[L][k]!==undefined;
 
 /* tree */
+/* keep each tree label inside its circle or pill, whatever the language */
+const TMW={talk:98,sounds:98,numsense:98,fluent:130,science:120,history:110,every:84,stories:80,money:80};
+function fitTxt(t){t.style.fontSize='';t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');const mw=TMW[t.dataset.t];if(!mw||!t.getComputedTextLength)return;const L=t.getComputedTextLength();if(L<=mw)return;const fs=Math.max(9,13*mw/L);t.style.fontSize=fs+'px';if(t.getComputedTextLength()>mw){t.setAttribute('textLength',mw);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.querySelectorAll('#tree text').forEach(fitTxt));
 let treePick=null;
 const parts=[...document.querySelectorAll('#tree .part')];
 function drawTree(){
  $('tree').setAttribute('aria-label',T('treeAria'));
- document.querySelectorAll('#tree text').forEach(t=>t.textContent=T('svg')[t.dataset.t]);
+ document.querySelectorAll('#tree text').forEach(t=>{t.textContent=T('svg')[t.dataset.t];fitTxt(t)});
  parts.forEach(p=>{p.classList.toggle('dim',!!treePick&&p.dataset.p!==treePick);p.setAttribute('aria-label',T('tree')[p.dataset.p][0])});
  const t=treePick?T('tree')[treePick]:[T('treeH'),T('treeP')];
  $('treeinfo').innerHTML=`<h3></h3><p></p>`;$('treeinfo').querySelector('h3').textContent=t[0];$('treeinfo').querySelector('p').textContent=t[1];

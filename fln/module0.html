@@ -52,7 +52,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 #tree{width:100%;height:auto;display:block}
 #tree .part{cursor:pointer;transition:opacity .4s}
 #tree .dim{opacity:.18}
-#tree text{font:600 13px Hind,"Baloo Da 2","Baloo Tamma 2","Baloo Tammudu 2","Baloo Thambi 2",sans-serif;fill:#2a1414;pointer-events:none}
+#tree text{font:600 15px Hind,"Baloo Da 2","Baloo Tamma 2","Baloo Tammudu 2","Baloo Thambi 2",sans-serif;fill:#2a1414;pointer-events:none}
 #tree .w{fill:#fff}
 #treeinfo{min-height:120px}
 #treeinfo h3{color:#2a1414}#treeinfo p{color:#4a2e2e}
@@ -1016,13 +1016,19 @@ const own=k=>D[L][k]!==undefined;
 /* tree */
 /* keep each tree label inside its circle or pill, whatever the language */
 const TMW={talk:98,sounds:98,numsense:98,fluent:130,science:120,history:110,every:84,stories:80,money:80};
-function fitTxt(t){t.style.fontSize='';t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');const mw=TMW[t.dataset.t];if(!mw||!t.getComputedTextLength)return;const L=t.getComputedTextLength();if(L<=mw)return;const fs=Math.max(9,13*mw/L);t.style.fontSize=fs+'px';if(t.getComputedTextLength()>mw){t.setAttribute('textLength',mw);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}
+function fitTxt(t){const txt=T('svg')[t.dataset.t];t.style.fontSize='';t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');t.textContent=txt;const mw=TMW[t.dataset.t];if(!mw||!t.getComputedTextLength)return;
+ let L=t.getComputedTextLength();if(L<=mw)return;
+ const w=txt.split(' ');
+ if(t.classList.contains('w')&&w.length>1){let best=1,bd=1e9;for(let k=1;k<w.length;k++){const d=Math.abs(w.slice(0,k).join(' ').length-w.slice(k).join(' ').length);if(d<bd){bd=d;best=k}}
+  t.textContent='';const x=t.getAttribute('x');[w.slice(0,best).join(' '),w.slice(best).join(' ')].forEach((s,k)=>{const sp=document.createElementNS('http://www.w3.org/2000/svg','tspan');sp.setAttribute('x',x);sp.setAttribute('dy',k?'1.15em':'-0.5em');sp.textContent=s;t.appendChild(sp)});
+  L=Math.max(...[...t.children].map(c=>c.getComputedTextLength()));if(L<=mw)return}
+ t.style.fontSize=Math.max(10,15*mw/L)+'px';if(!t.children.length&&t.getComputedTextLength()>mw){t.setAttribute('textLength',mw);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.querySelectorAll('#tree text').forEach(fitTxt));
 let treePick=null;
 const parts=[...document.querySelectorAll('#tree .part')];
 function drawTree(){
  $('tree').setAttribute('aria-label',T('treeAria'));
- document.querySelectorAll('#tree text').forEach(t=>{t.textContent=T('svg')[t.dataset.t];fitTxt(t)});
+ document.querySelectorAll('#tree text').forEach(fitTxt);
  parts.forEach(p=>{p.classList.toggle('dim',!!treePick&&p.dataset.p!==treePick);p.setAttribute('aria-label',T('tree')[p.dataset.p][0])});
  const t=treePick?T('tree')[treePick]:[T('treeH'),T('treeP')];
  $('treeinfo').innerHTML=`<h3></h3><p></p>`;$('treeinfo').querySelector('h3').textContent=t[0];$('treeinfo').querySelector('p').textContent=t[1];

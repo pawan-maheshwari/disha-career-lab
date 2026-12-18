@@ -10,22 +10,35 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 |---|---|---|---|
 | `index.html` | 2.8 MB | 13023 | 45 |
 | `schools-directory-india.html` | 1.9 MB | 587 | 1 |
-| `fln/module0.html` | 257 KB | 1173 |  |
+| `fln/module0.html` | 259 KB | 1188 |  |
 | `disha-bank-500.js` | 228 KB | 36 | 1 |
 | `blog/where-india-chooses-its-future.html` | 198 KB | 224 | 1 |
 | `disha-elite-layer.js` | 168 KB | 2254 |  |
 | `webinar-module.js` | 54 KB | 909 |  |
+| `fln/m/common.js` | 52 KB | 16 | 7 |
 | `sample-module.js` | 40 KB | 478 |  |
 | `blog/index.html` | 40 KB | 107 | 1 |
 | `dimensions-module.js` | 30 KB | 400 |  |
 | `disha-v2-layer.js` | 29 KB | 762 |  |
+| `fln/m/l5.js` | 28 KB | 96 |  |
+| `fln/m/l4.js` | 28 KB | 90 |  |
+| `fln/m/n5.js` | 25 KB | 112 |  |
 | `app.js` | 25 KB | 539 |  |
+| `fln/m/l2.js` | 22 KB | 93 |  |
+| `fln/m/n1.js` | 22 KB | 90 |  |
 | `content/south-africa.js` | 22 KB | 478 | 1 |
+| `fln/m/n2.js` | 20 KB | 80 |  |
+| `fln/m/l1.js` | 20 KB | 88 |  |
+| `fln/m/l3.js` | 19 KB | 90 |  |
+| `fln/m/n4.js` | 19 KB | 77 |  |
 | `content/uae.js` | 19 KB | 464 | 1 |
+| `fln/m/n3.js` | 19 KB | 86 |  |
 | `content/nepal.js` | 19 KB | 457 | 1 |
 | `gallery-module.js` | 18 KB | 345 |  |
 | `patch.py` | 12 KB | 274 |  |
+| `fln/course.js` | 11 KB | 184 |  |
 | `disha-webhook.gs` | 11 KB | 265 |  |
+| `fln/course.css` | 10 KB | 129 |  |
 | `tools/cutoff_watch.py` | 10 KB | 256 |  |
 | `trust-module.js` | 8 KB | 123 |  |
 | `earlybird-module.js` | 6 KB | 165 |  |
@@ -39,6 +52,16 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tools/claude/check_html.py` | 2 KB | 65 |  |
 | `tools/claude/sync_modules.py` | 2 KB | 57 |  |
 | `.github/workflows/supabase-keepalive.yaml` | 1 KB | 42 |  |
+| `fln/l5.html` | 1 KB | 18 |  |
+| `fln/n2.html` | 1 KB | 18 |  |
+| `fln/n4.html` | 1 KB | 18 |  |
+| `fln/n5.html` | 1 KB | 18 |  |
+| `fln/l1.html` | 1 KB | 18 |  |
+| `fln/l4.html` | 1 KB | 18 |  |
+| `fln/n1.html` | 1 KB | 18 |  |
+| `fln/l3.html` | 1 KB | 18 |  |
+| `fln/n3.html` | 1 KB | 18 |  |
+| `fln/l2.html` | 1 KB | 18 |  |
 | `tools/claude/embed_webhook.py` | 767 B | 17 |  |
 
 ## Backup / snapshot files — IGNORE (never read or edit)
@@ -186,26 +209,27 @@ _(157 structural anchors, first 120 shown — grep for the rest)_
 - functions (17): $@305, esc@306, qe@307, nf@308, boot@314, cbseRows@343, icseRows@348, rowsFor@353, searchAll@359, filtered@384, render@401, field@466, openSchool@473, closeSheet@519, toast@556, cell@557, kaBars@570
 ### `fln/module0.html`
 - L10 style
-- L162 section `top`
-- L194 section `map`
-- L200 section `lessons`
-- L211 section `why`
-- L230 section `shapes`
-- L237 section `goals`
-- L245 section `gaps`
-- L252 section `disha`
-- L257 div# `steps`
-- L258 div# `stepInfo`
-- L271 section `check`
-- L279 section `sources`
-- L296 script
-- L298 data `NAV`
-- L1009 data `PARTIAL`
-- L1010 data `VOICE`
-- L1042 data `MAX`
-- L1043 data `SURV`
-- L1143 data `ICON`
-- functions (25): $@1012, T@1013, own@1014, drawTree@1019, drawLad@1031, tabs@1036, draw@1039, drawTabs@1045, drawSteps@1060, sel@1063, quiz@1070, drawMap@1082, lane@1083, save@1091, pebbles@1092, newGroups@1093, act@1094, st@1102, drawLesson@1105, redrawAct@1118, bindAct@1119, go@1128, bindLesson@1129, voiceFor@1144, apply@1156
+- L164 section `top`
+- L196 section `map`
+- L202 section `lessons`
+- L213 section `why`
+- L232 section `shapes`
+- L239 section `goals`
+- L247 section `gaps`
+- L254 section `disha`
+- L259 div# `steps`
+- L260 div# `stepInfo`
+- L273 section `check`
+- L281 section `sources`
+- L298 script
+- L300 data `NAV`
+- L1011 data `PARTIAL`
+- L1012 data `VOICE`
+- L1020 data `TMW`
+- L1055 data `MAX`
+- L1056 data `SURV`
+- L1158 data `ICON`
+- functions (27): $@1014, T@1015, own@1016, fitTxt0@1021, fitTxt@1028, drawTree@1032, drawLad@1044, tabs@1049, draw@1052, drawTabs@1058, drawSteps@1073, sel@1076, quiz@1083, drawMap@1095, lane@1096, save@1104, pebbles@1105, newGroups@1106, act@1107, st@1115, drawLesson@1118, redrawAct@1131, bindAct@1132, go@1141, bindLesson@1142, voiceFor@1159, apply@1171
 ### `disha-bank-500.js`
 - functions (2): byDim@29, subjectItems@32
 ### `blog/where-india-chooses-its-future.html`
@@ -266,8 +290,14 @@ _(157 structural anchors, first 120 shown — grep for the rest)_
 - L275 data `CLOCK_KEY`
 - L308 data `SAVE_KEY`
 - functions (42): classNum@29, planFor@48, totalFor@53, harvest@68, poolFor@81, topicOf@98, seedFrom@109, rng@115, aptQuota@137, admits@152, draw@159, selectV2@166, served@213, sectionOf@233, sectionRanges@239, coverage@251, clockGet@277, clockStart@283, clockLeft@288, clockClear@292, mmss@296, signature@310, saveDraft@315, loadDraft@322, clearDraft@328, onQuiz@341, paintClock@401, notify@443, yearsOf@470, appetite@487, durationAdjust@519, reactH@534, coverageBlock@543, v2StreamBlock@587, itemIndex@617, paperIds@629, variance@636, alphaOf@647, scoreItem@663, matrixFor@674, reliability@708, install@729
+### `fln/m/l4.js`
+- functions (1): judge@85
 ### `app.js`
 - functions (15): initializeMLModel@51, trainSimpleModel@55, calculateFinalScores@201, showResults@210, startQuiz@378, loadQuestion@392, selectOption@411, prevQuestion@430, restartQuiz@437, renderLibrary@444, filterLibrary@459, filterByStream@469, showCareerDetail@478, downloadReport@486, navigateTo@513
+### `fln/m/l1.js`
+- functions (1): pic@69
+### `fln/m/n4.js`
+- functions (1): show@66
 ### `gallery-module.js`
 - L20 data `BASE`
 - L21 data `ITEMS`
@@ -276,6 +306,13 @@ _(157 structural anchors, first 120 shown — grep for the rest)_
 - functions (20): T@48, src@49, reducedMotion@50, css@56, mount@112, scan@143, scaledWidth@154, measure@156, build@162, endDrag@223, wrap@238, centreIndex@246, paint@258, tick@266, setPlaying@273, showLb@279, closeLb@289, onKey@291, open@310, close@330
 ### `patch.py`
 - functions (2): once@20, whatson_link@72
+### `fln/course.js`
+- L10 data `LANGS`
+- L11 data `LVC`
+- L20 data `KEY`
+- L69 data `ICON`
+- L118 data `WEEKS`
+- functions (18): $@13, esc@14, T@15, U@16, W@17, rand@18, shuffle@19, save@23, title@66, voiceFor@70, say@71, noVoice@79, drawAct@86, drawLesson@100, drawCheck@119, drawNav@144, lk@147, apply@154
 ### `disha-webhook.gs`
 - functions (13): out@30, today_@35, hour_@36, tag_@39, sweep_@50, count_@60, bump_@61, checkLimits_@64, enrolCap_@88, enrolmentProblem_@106, doGet@115, sendSms@130, doPost@148
 ### `tools/cutoff_watch.py`

@@ -145,6 +145,7 @@ footer ol{padding-left:1.2em}
 .btnlink{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:12px;background:var(--br2);color:var(--onbr);font-weight:600;text-decoration:none;white-space:nowrap}
 #toTop{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--brand);color:#fff;border-color:#fff;border-radius:99px;padding:8px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px}
 #toTop[hidden]{display:none}
+header h1:focus{outline:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -1148,7 +1149,9 @@ function bindLesson(){
 /* back to top */
 const tt=$('toTop');
 addEventListener('scroll',()=>{tt.hidden=scrollY<500},{passive:true});
-tt.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('lang').focus({preventScroll:true})};
+/* jump straight to the top and leave the language picker unfocused:
+   on iPhone a picker focused by script, inside the app's frame, stops opening on tap */
+tt.onclick=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();scrollTo(0,0);const h=document.querySelector('header h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}};
 
 /* speech */
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';

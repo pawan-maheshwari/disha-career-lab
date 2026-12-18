@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Da+2:wght@700&family=Baloo+Tamma+2:wght@700&family=Baloo+Tammudu+2:wght@700&family=Baloo+Thambi+2:wght@700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#170b0b);--ink:light-dark(#2a1414,#f6e9e4);--mut:light-dark(#6b5050,#c9b1ab);--brand:#8C1515;--br2:light-dark(#8C1515,#e36a5c);--saf:#f5a623;--leaf:#2f8f4e;--card:light-dark(#ffffff,#241313);--line:light-dark(#ecdcd2,#3d2320);--soft:light-dark(#fbeee2,#2c1716);--hd:"Baloo 2"}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#170b0b);--ink:light-dark(#2a1414,#f6e9e4);--mut:light-dark(#6b5050,#c9b1ab);--brand:#8C1515;--br2:light-dark(#8C1515,#e36a5c);--saf:#f5a623;--leaf:#24733f;--onbr:light-dark(#fff,#170b0b);--card:light-dark(#ffffff,#241313);--line:light-dark(#ecdcd2,#3d2320);--soft:light-dark(#fbeee2,#2c1716);--hd:"Baloo 2"}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html:lang(bn){--hd:"Baloo Da 2"}html:lang(kn){--hd:"Baloo Tamma 2"}html:lang(te){--hd:"Baloo Tammudu 2"}html:lang(ta){--hd:"Baloo Thambi 2"}
 *{box-sizing:border-box;min-width:0}
@@ -31,10 +31,11 @@ header p{color:#ffe9e0}
 .def{background:#fff;color:#2a1414;border-radius:16px;padding:16px 18px;margin-top:16px;border-left:6px solid var(--saf)}
 .def b{color:#8C1515}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:6px;padding-block:8px;white-space:nowrap}
-nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:600;font-size:15px}
+nav .scroll{display:flex;gap:6px;padding-block:8px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:600;font-size:15px;background:var(--soft);scroll-snap-align:start}
 nav a:hover,nav a:focus-visible{background:var(--soft)}
-@media(max-width:900px){nav{position:static}}
+section{scroll-margin-top:64px}
 section{padding-block:48px;border-bottom:1px solid var(--line)}
 section.alt{background:var(--soft)}
 .sh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
@@ -43,7 +44,7 @@ section.alt{background:var(--soft)}
 @media(max-width:820px){header .wrap,.grid2{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--br2);background:transparent;color:var(--ink);padding:6px 16px;font-weight:600}
-button[aria-pressed=true],button.on{background:var(--br2);color:#fff}
+button[aria-pressed=true],button.on{background:var(--br2);color:var(--onbr)}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
 .listen{display:inline-flex;align-items:center;gap:8px;font-size:15px}
 .listen svg{width:18px;height:18px;fill:currentColor}
@@ -54,6 +55,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 #tree text{font:600 13px Hind,"Baloo Da 2","Baloo Tamma 2","Baloo Tammudu 2","Baloo Thambi 2",sans-serif;fill:#2a1414;pointer-events:none}
 #tree .w{fill:#fff}
 #treeinfo{min-height:120px}
+#treeinfo h3{color:#2a1414}#treeinfo p{color:#4a2e2e}
 .bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .track{height:22px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
 .fill{height:100%;transition:width .7s ease}
@@ -85,10 +87,64 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .q{margin:14px 0}.q p{font-weight:600}
 .q .row button{border-color:var(--line)}
 .q button.right{background:var(--leaf);border-color:var(--leaf);color:#fff}
-.q button.wrong{background:#b3261e;border-color:#b3261e;color:#fff}
+.q button.wrong{background:#a4231b;border-color:#b3261e;color:#fff}
 .fb{min-height:1.6em;font-size:15px}
 footer{padding-block:32px;font-size:14px;color:var(--mut)}
 footer ol{padding-left:1.2em}
+/* course map */
+.map0{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;border:3px solid var(--saf);margin:18px 0}
+@media(max-width:600px){.map0{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600}
+.tag.here{background:var(--saf);color:#2a1414}.tag.soon{background:var(--line);color:var(--ink)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:720px){.lanes{grid-template-columns:minmax(0,1fr)}}
+.lane h3{display:flex;align-items:center;gap:8px}
+.lane h3 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.mcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;padding:14px}
+.mcard .code{grid-row:span 3;width:44px;height:44px;border-radius:12px;color:#fff;font:800 17px/44px "Baloo 2",sans-serif;text-align:center}
+.mcard b{font-size:17px}.mcard p{margin:0;font-size:15px}.mcard small{color:var(--mut);font-size:14px}
+.cL{background:#24733f}.cN{background:#8C1515}
+/* lessons */
+.lpills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.lpills button{min-width:44px;padding:6px 12px}
+.lpills button.done{border-color:var(--leaf)}
+.lpills button.done::after{content:" ✓";color:var(--leaf)}
+.lpills button.on.done::after{color:inherit}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.prog div{height:100%;background:var(--leaf);transition:width .4s}
+.lesson{padding:20px}
+.lesson .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.lsteps{list-style:none;margin:16px 0 0;padding:0}
+.lsteps>li{position:relative;padding:0 0 18px 52px}
+.lsteps>li::before{content:"";position:absolute;left:18px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.lsteps>li:last-child::before{display:none}
+.lsteps .dot{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--br2);color:var(--onbr);font:800 17px/38px "Baloo 2",sans-serif;text-align:center}
+.lsteps h4{margin:6px 0 4px;font-size:16px;color:var(--br2)}
+.lsteps p{margin:0}
+.act{margin-top:12px;background:var(--soft);border:2px dashed var(--saf);border-radius:14px;padding:14px}
+.act .row{margin:8px 0}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0;cursor:pointer;font-weight:600}
+.tick input{width:22px;height:22px;accent-color:var(--leaf)}
+.beats{display:flex;flex-wrap:wrap;gap:8px;min-height:30px;margin:8px 0}
+.beats i{width:26px;height:26px;border-radius:50%;background:var(--saf);display:block;animation:pop .25s}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}
+.groups button{display:block;width:100%;min-height:110px;border-color:var(--line);background:var(--card);padding:8px}
+.groups button span{display:block;font-size:14px;margin-bottom:4px}
+.groups svg{width:100%;height:70px}
+.groups button.right{border-color:var(--leaf);border-width:3px}
+.stepper{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0}
+.stepper div{display:flex;align-items:center;gap:6px}
+.stepper output{min-width:2.4em;text-align:center;font:800 22px "Baloo 2",sans-serif}
+.stepper button{min-width:44px;padding:0;font-size:22px;line-height:1}
+@media(max-width:420px){.stepper{grid-template-columns:minmax(0,1fr)}}
+.level{font:800 24px "Baloo 2",sans-serif;color:var(--br2)}
+.lnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px}
+.factsband{background:var(--brand);color:#fff;padding-block:28px}
+.factsband h2{color:#fff}.factsband p{color:#ffe9e0;margin:0}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:12px;background:var(--br2);color:var(--onbr);font-weight:600;text-decoration:none;white-space:nowrap}
+#toTop{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--brand);color:#fff;border-color:#fff;border-radius:99px;padding:8px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px}
+#toTop[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -123,7 +179,7 @@ footer ol{padding-left:1.2em}
     <rect x="140" y="205" width="140" height="26" rx="13" fill="#ffd38a"/><text x="210" y="223" text-anchor="middle" data-t="fluent"></text>
    </g>
    <g class="part" data-p="branches" tabindex="0" role="button">
-    <circle cx="210" cy="95" r="80" fill="#3d9b5a"/><circle cx="125" cy="125" r="55" fill="#2f8f4e"/><circle cx="295" cy="125" r="55" fill="#2f8f4e"/>
+    <circle cx="210" cy="95" r="80" fill="#2a7a44"/><circle cx="125" cy="125" r="55" fill="#23703c"/><circle cx="295" cy="125" r="55" fill="#23703c"/>
     <text class="w" x="210" y="70" text-anchor="middle" data-t="science"></text><text class="w" x="125" y="128" text-anchor="middle" data-t="stories"></text>
     <text class="w" x="295" y="128" text-anchor="middle" data-t="money"></text><text class="w" x="210" y="108" text-anchor="middle" data-t="history"></text>
     <text class="w" x="210" y="140" text-anchor="middle" data-t="every"></text>
@@ -134,6 +190,23 @@ footer ol{padding-left:1.2em}
 </div></header>
 
 <nav><div class="wrap scroll" id="nav"></div></nav>
+
+<section id="map"><div class="wrap">
+ <div class="sh"><h2 data-k="mapH"></h2><button class="listen" data-sec="map" type="button"></button></div>
+ <p data-k="mapP"></p>
+ <div id="mapBody"></div>
+</div></section>
+
+<section id="lessons" class="alt"><div class="wrap">
+ <div class="sh"><h2 data-k="lesH"></h2><button class="listen" data-sec="lessons" type="button"></button></div>
+ <p data-k="lesP"></p>
+ <p class="note" id="progT" aria-live="polite"></p>
+ <div class="prog"><div id="progB"></div></div>
+ <div class="lpills" id="lpills" role="group"></div>
+ <div class="card lesson" id="lesson"></div>
+</div></section>
+
+<div class="factsband" id="facts"><div class="wrap"><h2 data-k="factsH"></h2><p data-k="factsP"></p></div></div>
 
 <section id="why"><div class="wrap">
  <div class="sh"><h2 data-k="whyH"></h2><button class="listen" data-sec="why" type="button"></button></div>
@@ -218,9 +291,11 @@ footer ol{padding-left:1.2em}
  <p data-k="disclaimer"></p>
 </div></footer>
 
+<button id="toTop" type="button" hidden><span aria-hidden="true">&#8593;</span><span></span></button>
+
 <script>
 {
-const NAV=["why","shapes","goals","gaps","disha","check","sources"];
+const NAV=["map","lessons","why","shapes","goals","gaps","disha","check","sources"];
 const D={
 en:{
  langLabel:"Language",listen:"Listen",noVoice:"This device has no voice for this language, so it can't read aloud.",
@@ -697,6 +772,240 @@ te:{
  banner:""
 }
 };
+const LX={
+en:{
+ navMap:"Course map",navLessons:"Lessons",top:"Top",
+ mapH:"The DISHA FLN course at a glance",
+ mapP:"Module 0 opens the course. Then two strands run side by side all year: literacy on Monday and Wednesday, numeracy on Tuesday and Thursday, and a story or check-in day on Friday. Every module has four levels, from Balvatika to Grade 3.",
+ here:"You are here",soon:"Coming next",start:"Start the lessons",wk:"Weeks",lit:"Literacy",num:"Numeracy",
+ M0:["Why FLN matters","Five short lessons a teacher and child do together, ending with a friendly 'Show what I know' check."],
+ ML:[["Talk and listen","Picture talk, rhymes and retelling a story in the home language."],["Sounds and letters","Hear a sound, find its letter and trace it."],["Blend into words","Slide letter tiles together to build and read words."],["Read smoothly","Read a short passage aloud and watch the reading bar grow."],["Read to understand and write","Answer questions about a story, write a sentence, take a book home."]],
+ MN:[["Before numbers","Sort, match, compare more and less, put events in order."],["Numbers and place value","Count objects and build numbers with bundles of tens and hundreds."],["Add and take away","Story sums with counters and the number line."],["Shapes, patterns and space","Build shapes, continue patterns, give and follow directions."],["Equal groups and everyday maths","Equal groups, measuring, money and simple tallies."]],
+ lesH:"Module 0 lessons: teacher and child together",
+ lesP:"Each lesson takes about 15 minutes and follows the same five steps. Sit side by side, with the screen between you like a shared table.",
+ lesN:"Lesson",min:"15 min · teacher + child",aimL:"Aim",
+ stepN:["Warm-up · 2 min","Teacher shows · 3 min","Do it together · 6 min","Child shows · 3 min","Teacher records · 1 min"],
+ rec:["Not yet","Getting there","Got it"],recNote:"One tap is enough. It stays on this device.",
+ prev:"Previous lesson",next:"Next lesson",markDone:"Mark lesson done",isDone:"Lesson done",
+ prog:(d,n)=>`${d} of ${n} lessons done`,
+ LS:[
+  {t:"Meet the learning tree",aim:"The child sees that reading and counting are the roots of everything they will learn.",warm:"Sing a counting rhyme the child knows, in their home language.",show:"Tap the roots, trunk and branches of the tree at the top of the page, and say what each part means in simple words.",tog:"Ask the child which branch they want to grow. Tap it below and talk about it together.",child:"The child points to the roots and names one thing that helps them grow, like listening to stories."},
+  {t:"Words all around us",aim:"The child notices that words and numbers are everywhere.",warm:"Play 'I spy' with something the child can see in the room.",show:"Point to one printed word in the room, such as a name on a chart, and read it slowly with your finger under it.",tog:"Walk around together and tick each place where you find words or numbers.",child:"The child finds one more word or number alone and shows it to you."},
+  {t:"Clap the sounds",aim:"The child hears that words are made of smaller sounds.",warm:"Clap and say the child's name slowly, one clap for each part.",show:"Say a word such as ba-na-na and clap once for each part.",tog:"Say a word. The child claps, and you tap Clap for each beat. Count the dots together.",child:"The child claps three words alone while you check the beats."},
+  {t:"More or less",aim:"The child compares groups before using numbers.",warm:"Hold up fingers on both hands and ask which hand has more.",show:"Look at the two groups below. Count the first group aloud, touching each pebble.",tog:"The child taps the group that has more. Then count both groups together.",child:"The child makes two groups with real pebbles or seeds and says which has more."},
+  {t:"Show what I know",aim:"A short, friendly check that shows where the child is starting.",warm:"Tell the child this is a game, not a test.",show:"Read one word from a word card and count five objects, so the child knows what to do.",tog:"The child reads up to 10 words and counts up to 20 objects. Set the counters below to match.",child:"The child shows one thing they are proud of, such as writing their name."}],
+ pickB:"Which branch do you want to grow?",
+ branchMsg:b=>`Reading and counting will help you learn about ${b}.`,
+ places:["A book or chart","A calendar","A clock","A food packet","A sign or poster","A bus ticket or bill"],
+ found:n=>`Found together: ${n} of 6`,
+ clap:"Clap",newWord:"New word",beats:n=>n===1?"1 beat":`${n} beats`,
+ moreQ:"Which group has more pebbles?",moreYes:"Yes! That group has more. Now count both together.",moreNo:"Look again. Count each group together.",moreNew:"New groups",grpA:"Group A",grpB:"Group B",
+ bWords:"Words read correctly (out of 10)",bCount:"Objects counted correctly (out of 20)",bLevel:"Suggested starting level",
+ levels:["Balvatika","Grade 1","Grade 2","Grade 3"],
+ bNote:"This is a starting point, and the teacher decides. It is saved only on this device; nothing is shared without a parent's consent.",
+ factsH:"For the teacher: the facts behind FLN",
+ factsP:"Read these before you start, or come back to them any time. They explain why the lessons above matter."
+},
+hi:{
+ navMap:"कोर्स का नक्शा",navLessons:"पाठ",top:"ऊपर",
+ mapH:"DISHA FLN कोर्स एक नज़र में",
+ mapP:"मॉड्यूल 0 से कोर्स शुरू होता है। फिर पूरे साल दो धाराएँ साथ-साथ चलती हैं: सोमवार और बुधवार को भाषा, मंगलवार और गुरुवार को गणित, और शुक्रवार को कहानी या जाँच का दिन। हर मॉड्यूल के चार स्तर हैं, बालवाटिका से कक्षा 3 तक।",
+ here:"आप यहाँ हैं",soon:"आगे आने वाला",start:"पाठ शुरू करें",wk:"सप्ताह",lit:"भाषा (साक्षरता)",num:"गणित (संख्याज्ञान)",
+ M0:["FLN क्यों ज़रूरी है","पाँच छोटे पाठ जो शिक्षक और बच्चा साथ करते हैं, आख़िर में एक दोस्ताना 'मुझे क्या आता है' जाँच।"],
+ ML:[["बोलना और सुनना","चित्र पर बातचीत, कविताएँ, और घर की भाषा में कहानी दोबारा सुनाना।"],["ध्वनि और अक्षर","ध्वनि सुनो, उसका अक्षर ढूँढो और उस पर उँगली फेरो।"],["जोड़कर शब्द बनाना","अक्षर-पट्टियाँ मिलाकर शब्द बनाओ और पढ़ो।"],["सहज पढ़ना","छोटा अनुच्छेद ज़ोर से पढ़ो और पढ़ने की पट्टी बढ़ती देखो।"],["समझकर पढ़ना और लिखना","कहानी पर सवालों के जवाब, एक वाक्य लिखना, किताब घर ले जाना।"]],
+ MN:[["संख्याओं से पहले","छाँटना, मिलान, ज़्यादा-कम की तुलना, घटनाओं को क्रम में रखना।"],["संख्या और स्थानीय मान","चीज़ें गिनो और दहाई-सैकड़े के बंडलों से संख्याएँ बनाओ।"],["जोड़ और घटाव","गोटियों और संख्या-रेखा से कहानी वाले सवाल।"],["आकार, पैटर्न और दिशा","आकार बनाओ, पैटर्न आगे बढ़ाओ, दिशा बताओ और मानो।"],["बराबर समूह और रोज़ का गणित","बराबर समूह, नापना, पैसा और आसान मिलान-चिह्न।"]],
+ lesH:"मॉड्यूल 0 के पाठ: शिक्षक और बच्चा साथ में",
+ lesP:"हर पाठ लगभग 15 मिनट का है और एक जैसे पाँच चरणों में चलता है। साथ-साथ बैठें, स्क्रीन बीच में रहे, जैसे एक साझा मेज़।",
+ lesN:"पाठ",min:"15 मिनट · शिक्षक + बच्चा",aimL:"उद्देश्य",
+ stepN:["शुरुआत · 2 मिनट","शिक्षक दिखाएँ · 3 मिनट","साथ में करें · 6 मिनट","बच्चा दिखाए · 3 मिनट","शिक्षक दर्ज करें · 1 मिनट"],
+ rec:["अभी नहीं","आगे बढ़ रहा है","आ गया"],recNote:"एक टैप काफ़ी है। यह इसी डिवाइस पर रहता है।",
+ prev:"पिछला पाठ",next:"अगला पाठ",markDone:"पाठ पूरा हुआ",isDone:"पाठ पूरा",
+ prog:(d,n)=>`${n} में से ${d} पाठ पूरे`,
+ LS:[
+  {t:"सीखने के पेड़ से मिलो",aim:"बच्चा समझे कि पढ़ना और गिनना आगे की हर पढ़ाई की जड़ है।",warm:"बच्चे की घर की भाषा में उसकी जानी-पहचानी गिनती वाली कविता गाएँ।",show:"पेज के ऊपर पेड़ की जड़ें, तना और डालियाँ टैप करें, और आसान शब्दों में बताएँ कि हर हिस्से का क्या मतलब है।",tog:"बच्चे से पूछें कि वह कौन-सी डाली बढ़ाना चाहता है। नीचे उसे टैप करें और साथ में बात करें।",child:"बच्चा जड़ों की ओर इशारा करे और एक चीज़ बताए जो उन्हें बढ़ाती है, जैसे कहानियाँ सुनना।"},
+  {t:"हमारे चारों ओर शब्द",aim:"बच्चा देखे कि शब्द और संख्याएँ हर जगह हैं।",warm:"कमरे में दिखने वाली किसी चीज़ से 'मैं देख रहा हूँ' खेल खेलें।",show:"कमरे में छपा एक शब्द दिखाएँ, जैसे चार्ट पर कोई नाम, और नीचे उँगली रखकर धीरे-धीरे पढ़ें।",tog:"साथ में घूमें और जहाँ-जहाँ शब्द या संख्याएँ मिलें, उस पर निशान लगाएँ।",child:"बच्चा अकेले एक और शब्द या संख्या ढूँढकर आपको दिखाए।"},
+  {t:"ताली से ध्वनियाँ",aim:"बच्चा सुने कि शब्द छोटी-छोटी ध्वनियों से बने हैं।",warm:"बच्चे का नाम धीरे-धीरे बोलें और हर हिस्से पर एक ताली बजाएँ।",show:"के-ला जैसा कोई शब्द बोलें और हर हिस्से पर एक ताली बजाएँ।",tog:"एक शब्द बोलें। बच्चा ताली बजाए, और आप हर ताल पर 'ताली' टैप करें। साथ में बिंदु गिनें।",child:"बच्चा अकेले तीन शब्दों पर ताली बजाए, आप ताल जाँचें।"},
+  {t:"ज़्यादा या कम",aim:"बच्चा संख्या से पहले समूहों की तुलना करे।",warm:"दोनों हाथों की उँगलियाँ दिखाएँ और पूछें किस हाथ में ज़्यादा हैं।",show:"नीचे के दो समूह देखें। हर कंकड़ छूते हुए पहला समूह ज़ोर से गिनें।",tog:"बच्चा उस समूह पर टैप करे जिसमें ज़्यादा हैं। फिर दोनों समूह साथ में गिनें।",child:"बच्चा असली कंकड़ या बीजों से दो समूह बनाए और बताए किसमें ज़्यादा हैं।"},
+  {t:"मुझे क्या आता है",aim:"एक छोटी, दोस्ताना जाँच जो दिखाए कि बच्चा कहाँ से शुरू कर रहा है।",warm:"बच्चे को बताएँ कि यह खेल है, परीक्षा नहीं।",show:"शब्द-कार्ड से एक शब्द पढ़ें और पाँच चीज़ें गिनें, ताकि बच्चा समझ जाए क्या करना है।",tog:"बच्चा 10 तक शब्द पढ़े और 20 तक चीज़ें गिने। नीचे के काउंटर उसी हिसाब से सेट करें।",child:"बच्चा कोई एक चीज़ दिखाए जिस पर उसे गर्व है, जैसे अपना नाम लिखना।"}],
+ pickB:"तुम कौन-सी डाली बढ़ाना चाहते हो?",
+ branchMsg:b=>`पढ़ना और गिनना तुम्हें ${b} के बारे में सीखने में मदद करेगा।`,
+ places:["किताब या चार्ट","कैलेंडर","घड़ी","खाने का पैकेट","बोर्ड या पोस्टर","बस टिकट या बिल"],
+ found:n=>`साथ में मिले: 6 में से ${n}`,
+ clap:"ताली",newWord:"नया शब्द",beats:n=>`${n} ताल`,
+ moreQ:"किस समूह में ज़्यादा कंकड़ हैं?",moreYes:"हाँ! उस समूह में ज़्यादा हैं। अब दोनों साथ में गिनो।",moreNo:"फिर से देखो। हर समूह साथ में गिनो।",moreNew:"नए समूह",grpA:"समूह क",grpB:"समूह ख",
+ bWords:"सही पढ़े गए शब्द (10 में से)",bCount:"सही गिनी गई चीज़ें (20 में से)",bLevel:"सुझाया गया शुरुआती स्तर",
+ levels:["बालवाटिका","कक्षा 1","कक्षा 2","कक्षा 3"],
+ bNote:"यह सिर्फ़ शुरुआत का अंदाज़ा है, फ़ैसला शिक्षक का है। यह केवल इसी डिवाइस पर सेव होता है; माता-पिता की सहमति के बिना कुछ भी साझा नहीं होता।",
+ factsH:"शिक्षक के लिए: FLN के पीछे के तथ्य",
+ factsP:"शुरू करने से पहले इन्हें पढ़ें, या कभी भी लौटकर देखें। ये बताते हैं कि ऊपर के पाठ क्यों ज़रूरी हैं।"
+},
+mr:{
+ navMap:"कोर्सचा नकाशा",navLessons:"पाठ",top:"वर",
+ mapH:"DISHA FLN कोर्स एका नजरेत",
+ mapP:"मॉड्यूल 0 ने कोर्स सुरू होतो. मग वर्षभर दोन धारा सोबत चालतात: सोमवार आणि बुधवारी भाषा, मंगळवार आणि गुरुवारी गणित, आणि शुक्रवारी गोष्ट किंवा तपासणीचा दिवस. प्रत्येक मॉड्यूलचे चार स्तर आहेत, बालवाटिका ते इयत्ता 3.",
+ here:"तुम्ही इथे आहात",soon:"पुढे येणारे",start:"पाठ सुरू करा",wk:"आठवडे",lit:"भाषा (साक्षरता)",num:"गणित (संख्याज्ञान)",
+ M0:["FLN का महत्त्वाचे आहे","शिक्षक आणि मूल सोबत करतात असे पाच छोटे पाठ, शेवटी एक मैत्रीपूर्ण 'मला काय येते' तपासणी."],
+ ML:[["बोलणे आणि ऐकणे","चित्रावर गप्पा, बडबडगीते, आणि घरच्या भाषेत गोष्ट पुन्हा सांगणे."],["ध्वनी आणि अक्षरे","ध्वनी ऐका, त्याचे अक्षर शोधा आणि त्यावर बोट फिरवा."],["जोडून शब्द बनवणे","अक्षरपट्ट्या जोडून शब्द बनवा आणि वाचा."],["सहज वाचन","छोटा उतारा मोठ्याने वाचा आणि वाचनाची पट्टी वाढताना पाहा."],["समजून वाचणे आणि लिहिणे","गोष्टीवरील प्रश्नांची उत्तरे, एक वाक्य लिहिणे, पुस्तक घरी नेणे."]],
+ MN:[["संख्यांच्या आधी","वर्गीकरण, जोड्या लावणे, जास्त-कमी तुलना, घटना क्रमाने लावणे."],["संख्या आणि स्थानिक किंमत","वस्तू मोजा आणि दशक-शतकाच्या गठ्ठ्यांनी संख्या बनवा."],["बेरीज आणि वजाबाकी","सोंगट्या आणि संख्यारेषेने गोष्टीतील उदाहरणे."],["आकार, नमुने आणि दिशा","आकार बनवा, नमुना पुढे न्या, दिशा सांगा आणि पाळा."],["समान गट आणि रोजचे गणित","समान गट, मापन, पैसे आणि सोप्या खुणा."]],
+ lesH:"मॉड्यूल 0 चे पाठ: शिक्षक आणि मूल सोबत",
+ lesP:"प्रत्येक पाठ सुमारे 15 मिनिटांचा आहे आणि त्याच पाच टप्प्यांत चालतो. शेजारी बसा, स्क्रीन मध्ये ठेवा, एखाद्या सामायिक टेबलसारखी.",
+ lesN:"पाठ",min:"15 मिनिटे · शिक्षक + मूल",aimL:"उद्देश",
+ stepN:["सुरुवात · 2 मिनिटे","शिक्षक दाखवतात · 3 मिनिटे","सोबत करू · 6 मिनिटे","मूल दाखवते · 3 मिनिटे","शिक्षक नोंद करतात · 1 मिनिट"],
+ rec:["अजून नाही","प्रगती होत आहे","जमले"],recNote:"एक टॅप पुरेसा आहे. ते याच डिव्हाइसवर राहते.",
+ prev:"मागचा पाठ",next:"पुढचा पाठ",markDone:"पाठ पूर्ण झाला",isDone:"पाठ पूर्ण",
+ prog:(d,n)=>`${n} पैकी ${d} पाठ पूर्ण`,
+ LS:[
+  {t:"शिकण्याच्या झाडाला भेटा",aim:"वाचन आणि मोजणी हे पुढच्या सगळ्या शिक्षणाचे मूळ आहे, हे मुलाला समजावे.",warm:"मुलाच्या घरच्या भाषेतील त्याच्या ओळखीचे मोजणीचे गाणे म्हणा.",show:"पानाच्या वरच्या झाडाची मुळे, खोड आणि फांद्या टॅप करा, आणि प्रत्येक भागाचा अर्थ सोप्या शब्दांत सांगा.",tog:"मुलाला विचारा कोणती फांदी वाढवायची आहे. खाली ती टॅप करा आणि सोबत बोला.",child:"मूल मुळांकडे बोट दाखवते आणि त्यांना वाढवणारी एक गोष्ट सांगते, जसे गोष्टी ऐकणे."},
+  {t:"आपल्या आजूबाजूचे शब्द",aim:"शब्द आणि संख्या सगळीकडे आहेत, हे मुलाच्या लक्षात यावे.",warm:"खोलीत दिसणाऱ्या एखाद्या वस्तूवरून 'मला दिसते' खेळ खेळा.",show:"खोलीतील एक छापलेला शब्द दाखवा, जसे तक्त्यावरील नाव, आणि खाली बोट ठेवून हळू वाचा.",tog:"सोबत फिरा आणि जिथे शब्द किंवा संख्या सापडतील तिथे खूण करा.",child:"मूल एकट्याने आणखी एक शब्द किंवा संख्या शोधून तुम्हाला दाखवते."},
+  {t:"टाळीने ध्वनी",aim:"शब्द लहान ध्वनींनी बनलेले असतात, हे मुलाला ऐकू यावे.",warm:"मुलाचे नाव हळू म्हणा आणि प्रत्येक भागाला एक टाळी वाजवा.",show:"क-म-ळ सारखा शब्द म्हणा आणि प्रत्येक भागाला एक टाळी वाजवा.",tog:"एक शब्द म्हणा. मूल टाळी वाजवते आणि तुम्ही प्रत्येक तालाला 'टाळी' टॅप करा. सोबत ठिपके मोजा.",child:"मूल एकट्याने तीन शब्दांना टाळ्या वाजवते, तुम्ही ताल तपासा."},
+  {t:"जास्त की कमी",aim:"संख्यांच्या आधी मूल गटांची तुलना करते.",warm:"दोन्ही हातांची बोटे दाखवा आणि विचारा कोणत्या हातात जास्त आहेत.",show:"खालचे दोन गट पाहा. प्रत्येक खडा शिवत पहिला गट मोठ्याने मोजा.",tog:"ज्या गटात जास्त आहेत त्यावर मूल टॅप करते. मग दोन्ही गट सोबत मोजा.",child:"मूल खऱ्या खड्यांनी किंवा बियांनी दोन गट बनवते आणि कोणत्यात जास्त आहेत ते सांगते."},
+  {t:"मला काय येते",aim:"मूल कुठून सुरुवात करत आहे हे दाखवणारी छोटी, मैत्रीपूर्ण तपासणी.",warm:"मुलाला सांगा की हा खेळ आहे, परीक्षा नाही.",show:"शब्दकार्डवरील एक शब्द वाचा आणि पाच वस्तू मोजा, म्हणजे मुलाला काय करायचे ते कळेल.",tog:"मूल 10 पर्यंत शब्द वाचते आणि 20 पर्यंत वस्तू मोजते. खालचे काउंटर त्यानुसार लावा.",child:"मूल त्याला अभिमान वाटणारी एक गोष्ट दाखवते, जसे स्वतःचे नाव लिहिणे."}],
+ pickB:"तुला कोणती फांदी वाढवायची आहे?",
+ branchMsg:b=>`वाचन आणि मोजणी तुला ${b} बद्दल शिकायला मदत करतील.`,
+ places:["पुस्तक किंवा तक्ता","दिनदर्शिका","घड्याळ","खाऊचे पाकीट","फलक किंवा पोस्टर","बस तिकीट किंवा बिल"],
+ found:n=>`सोबत सापडले: 6 पैकी ${n}`,
+ clap:"टाळी",newWord:"नवा शब्द",beats:n=>`${n} ताल`,
+ moreQ:"कोणत्या गटात जास्त खडे आहेत?",moreYes:"हो! त्या गटात जास्त आहेत. आता दोन्ही सोबत मोजा.",moreNo:"पुन्हा पाहा. प्रत्येक गट सोबत मोजा.",moreNew:"नवे गट",grpA:"गट अ",grpB:"गट ब",
+ bWords:"बरोबर वाचलेले शब्द (10 पैकी)",bCount:"बरोबर मोजलेल्या वस्तू (20 पैकी)",bLevel:"सुचवलेला सुरुवातीचा स्तर",
+ levels:["बालवाटिका","इयत्ता 1","इयत्ता 2","इयत्ता 3"],
+ bNote:"हा फक्त सुरुवातीचा अंदाज आहे, निर्णय शिक्षकांचा. हे फक्त याच डिव्हाइसवर जतन होते; पालकांच्या संमतीशिवाय काहीही शेअर होत नाही.",
+ factsH:"शिक्षकांसाठी: FLN मागील तथ्ये",
+ factsP:"सुरू करण्यापूर्वी हे वाचा, किंवा कधीही परत पाहा. वरचे पाठ का महत्त्वाचे आहेत ते यातून कळते."
+},
+bn:{
+ navMap:"কোর্সের মানচিত্র",navLessons:"পাঠ",top:"উপরে",
+ mapH:"এক নজরে DISHA FLN কোর্স",
+ mapP:"মডিউল 0 দিয়ে কোর্স শুরু হয়। তারপর সারা বছর দুটি ধারা পাশাপাশি চলে: সোম ও বুধবার ভাষা, মঙ্গল ও বৃহস্পতিবার গণিত, আর শুক্রবার গল্প বা যাচাইয়ের দিন। প্রতিটি মডিউলের চারটি স্তর, বালবাটিকা থেকে তৃতীয় শ্রেণি।",
+ here:"আপনি এখানে",soon:"পরে আসছে",start:"পাঠ শুরু করুন",wk:"সপ্তাহ",lit:"ভাষা (সাক্ষরতা)",num:"গণিত (সংখ্যাজ্ঞান)",
+ M0:["FLN কেন জরুরি","শিক্ষক ও শিশু একসঙ্গে করে এমন পাঁচটি ছোট পাঠ, শেষে একটি বন্ধুত্বপূর্ণ 'আমি কী জানি' যাচাই।"],
+ ML:[["বলা ও শোনা","ছবি নিয়ে কথা, ছড়া, আর ঘরের ভাষায় গল্প আবার বলা।"],["ধ্বনি ও অক্ষর","ধ্বনি শোনো, তার অক্ষর খোঁজো, তার ওপর আঙুল বোলাও।"],["জুড়ে শব্দ বানানো","অক্ষরের টুকরো জুড়ে শব্দ বানাও ও পড়ো।"],["সাবলীল পড়া","ছোট অনুচ্ছেদ জোরে পড়ো, পড়ার দণ্ড বাড়তে দেখো।"],["বুঝে পড়া ও লেখা","গল্পের প্রশ্নের উত্তর, একটি বাক্য লেখা, বই বাড়ি নিয়ে যাওয়া।"]],
+ MN:[["সংখ্যার আগে","বাছাই, মেলানো, বেশি-কম তুলনা, ঘটনা ক্রমে সাজানো।"],["সংখ্যা ও স্থানীয় মান","জিনিস গোনো, দশক-শতকের আঁটি দিয়ে সংখ্যা বানাও।"],["যোগ ও বিয়োগ","গুটি ও সংখ্যারেখা দিয়ে গল্পের অঙ্ক।"],["আকার, নকশা ও দিক","আকার বানাও, নকশা এগিয়ে নাও, দিক বলো ও মানো।"],["সমান দল ও রোজকার গণিত","সমান দল, মাপা, টাকা-পয়সা আর সহজ দাগ গোনা।"]],
+ lesH:"মডিউল 0-এর পাঠ: শিক্ষক ও শিশু একসঙ্গে",
+ lesP:"প্রতিটি পাঠ প্রায় 15 মিনিটের, একই পাঁচটি ধাপে চলে। পাশাপাশি বসুন, স্ক্রিন মাঝখানে রাখুন, যেন একটা ভাগ করা টেবিল।",
+ lesN:"পাঠ",min:"15 মিনিট · শিক্ষক + শিশু",aimL:"উদ্দেশ্য",
+ stepN:["শুরু · 2 মিনিট","শিক্ষক দেখান · 3 মিনিট","একসঙ্গে করি · 6 মিনিট","শিশু দেখায় · 3 মিনিট","শিক্ষক লেখেন · 1 মিনিট"],
+ rec:["এখনও না","এগোচ্ছে","পেরেছে"],recNote:"একটা ট্যাপই যথেষ্ট। এটা এই ডিভাইসেই থাকে।",
+ prev:"আগের পাঠ",next:"পরের পাঠ",markDone:"পাঠ শেষ হয়েছে",isDone:"পাঠ শেষ",
+ prog:(d,n)=>`${n}টির মধ্যে ${d}টি পাঠ শেষ`,
+ LS:[
+  {t:"শেখার গাছের সঙ্গে পরিচয়",aim:"শিশু বুঝবে যে পড়া আর গোনাই পরের সব শেখার শিকড়।",warm:"শিশুর ঘরের ভাষায় তার চেনা একটা গোনার ছড়া গান।",show:"পাতার ওপরের গাছের শিকড়, কাণ্ড আর ডালে ট্যাপ করুন, আর সহজ কথায় বলুন প্রতিটি অংশের মানে।",tog:"শিশুকে জিজ্ঞেস করুন সে কোন ডাল বাড়াতে চায়। নিচে সেটা ট্যাপ করে একসঙ্গে কথা বলুন।",child:"শিশু শিকড় দেখিয়ে এমন একটা জিনিস বলে যা তাদের বাড়ায়, যেমন গল্প শোনা।"},
+  {t:"আমাদের চারপাশে শব্দ",aim:"শিশু লক্ষ করবে যে শব্দ আর সংখ্যা সবখানে।",warm:"ঘরে দেখা যায় এমন কিছু নিয়ে 'আমি দেখছি' খেলা খেলুন।",show:"ঘরে ছাপা একটা শব্দ দেখান, যেমন চার্টে কোনো নাম, আর নিচে আঙুল রেখে ধীরে পড়ুন।",tog:"একসঙ্গে ঘুরে দেখুন, যেখানে শব্দ বা সংখ্যা পাবেন সেখানে টিক দিন।",child:"শিশু একা আরেকটা শব্দ বা সংখ্যা খুঁজে আপনাকে দেখায়।"},
+  {t:"হাততালিতে ধ্বনি",aim:"শিশু শুনবে যে শব্দ ছোট ছোট ধ্বনি দিয়ে তৈরি।",warm:"শিশুর নাম ধীরে বলুন, প্রতিটি অংশে একটা হাততালি দিন।",show:"ক-ম-লা-র মতো একটা শব্দ বলুন, প্রতিটি অংশে একবার হাততালি দিন।",tog:"একটা শব্দ বলুন। শিশু হাততালি দেয়, আর আপনি প্রতিটি তালে 'হাততালি' ট্যাপ করুন। একসঙ্গে বিন্দু গুনুন।",child:"শিশু একা তিনটি শব্দে হাততালি দেয়, আপনি তাল মিলিয়ে দেখুন।"},
+  {t:"বেশি না কম",aim:"সংখ্যার আগে শিশু দলের তুলনা করে।",warm:"দুই হাতের আঙুল দেখিয়ে জিজ্ঞেস করুন কোন হাতে বেশি।",show:"নিচের দুটি দল দেখুন। প্রতিটি নুড়ি ছুঁয়ে প্রথম দলটা জোরে গুনুন।",tog:"যে দলে বেশি, শিশু সেটায় ট্যাপ করে। তারপর দুটো দলই একসঙ্গে গুনুন।",child:"শিশু আসল নুড়ি বা বীজ দিয়ে দুটি দল বানিয়ে বলে কোনটায় বেশি।"},
+  {t:"আমি কী জানি",aim:"একটা ছোট, বন্ধুত্বপূর্ণ যাচাই যা দেখায় শিশু কোথা থেকে শুরু করছে।",warm:"শিশুকে বলুন এটা খেলা, পরীক্ষা নয়।",show:"শব্দ-কার্ড থেকে একটা শব্দ পড়ুন আর পাঁচটা জিনিস গুনুন, যাতে শিশু বোঝে কী করতে হবে।",tog:"শিশু 10টি পর্যন্ত শব্দ পড়ে আর 20টি পর্যন্ত জিনিস গোনে। নিচের কাউন্টার সেই মতো ঠিক করুন।",child:"শিশু এমন একটা জিনিস দেখায় যা নিয়ে সে গর্বিত, যেমন নিজের নাম লেখা।"}],
+ pickB:"তুমি কোন ডাল বাড়াতে চাও?",
+ branchMsg:b=>`পড়া আর গোনা তোমাকে ${b} নিয়ে শিখতে সাহায্য করবে।`,
+ places:["বই বা চার্ট","ক্যালেন্ডার","ঘড়ি","খাবারের প্যাকেট","বোর্ড বা পোস্টার","বাসের টিকিট বা বিল"],
+ found:n=>`একসঙ্গে পাওয়া গেছে: 6টির মধ্যে ${n}টি`,
+ clap:"হাততালি",newWord:"নতুন শব্দ",beats:n=>`${n} তাল`,
+ moreQ:"কোন দলে বেশি নুড়ি?",moreYes:"হ্যাঁ! ওই দলে বেশি। এবার দুটোই একসঙ্গে গোনো।",moreNo:"আবার দেখো। প্রতিটি দল একসঙ্গে গোনো।",moreNew:"নতুন দল",grpA:"দল ক",grpB:"দল খ",
+ bWords:"ঠিকভাবে পড়া শব্দ (10টির মধ্যে)",bCount:"ঠিকভাবে গোনা জিনিস (20টির মধ্যে)",bLevel:"প্রস্তাবিত শুরুর স্তর",
+ levels:["বালবাটিকা","প্রথম শ্রেণি","দ্বিতীয় শ্রেণি","তৃতীয় শ্রেণি"],
+ bNote:"এটা শুরুর একটা আন্দাজ মাত্র, সিদ্ধান্ত শিক্ষকের। এটা শুধু এই ডিভাইসে সেভ হয়; অভিভাবকের সম্মতি ছাড়া কিছুই শেয়ার হয় না।",
+ factsH:"শিক্ষকের জন্য: FLN-এর পেছনের তথ্য",
+ factsP:"শুরুর আগে এগুলো পড়ুন, বা যেকোনো সময় ফিরে দেখুন। ওপরের পাঠগুলো কেন জরুরি, এগুলো তা বোঝায়।"
+},
+kn:{
+ navMap:"ಕೋರ್ಸ್ ನಕ್ಷೆ",navLessons:"ಪಾಠಗಳು",top:"ಮೇಲೆ",
+ mapH:"ಒಂದು ನೋಟದಲ್ಲಿ DISHA FLN ಕೋರ್ಸ್",
+ mapP:"ಮಾಡ್ಯೂಲ್ 0 ಕೋರ್ಸ್ ಆರಂಭಿಸುತ್ತದೆ. ನಂತರ ವರ್ಷವಿಡೀ ಎರಡು ಧಾರೆಗಳು ಜೊತೆಜೊತೆಗೆ ನಡೆಯುತ್ತವೆ: ಸೋಮವಾರ ಮತ್ತು ಬುಧವಾರ ಭಾಷೆ, ಮಂಗಳವಾರ ಮತ್ತು ಗುರುವಾರ ಗಣಿತ, ಶುಕ್ರವಾರ ಕಥೆ ಅಥವಾ ಪರಿಶೀಲನೆಯ ದಿನ. ಪ್ರತಿ ಮಾಡ್ಯೂಲ್‌ಗೆ ನಾಲ್ಕು ಹಂತಗಳಿವೆ, ಬಾಲವಾಟಿಕೆಯಿಂದ 3ನೇ ತರಗತಿವರೆಗೆ.",
+ here:"ನೀವು ಇಲ್ಲಿದ್ದೀರಿ",soon:"ಮುಂದೆ ಬರಲಿದೆ",start:"ಪಾಠಗಳನ್ನು ಆರಂಭಿಸಿ",wk:"ವಾರಗಳು",lit:"ಭಾಷೆ (ಸಾಕ್ಷರತೆ)",num:"ಗಣಿತ (ಸಂಖ್ಯಾಜ್ಞಾನ)",
+ M0:["FLN ಏಕೆ ಮುಖ್ಯ","ಶಿಕ್ಷಕರು ಮತ್ತು ಮಗು ಜೊತೆಯಾಗಿ ಮಾಡುವ ಐದು ಚಿಕ್ಕ ಪಾಠಗಳು, ಕೊನೆಯಲ್ಲಿ ಸ್ನೇಹಪರ 'ನನಗೆ ಏನು ಬರುತ್ತದೆ' ಪರಿಶೀಲನೆ."],
+ ML:[["ಮಾತು ಮತ್ತು ಆಲಿಕೆ","ಚಿತ್ರದ ಬಗ್ಗೆ ಮಾತು, ಪದ್ಯಗಳು, ಮನೆಮಾತಿನಲ್ಲಿ ಕಥೆಯನ್ನು ಮತ್ತೆ ಹೇಳುವುದು."],["ಧ್ವನಿಗಳು ಮತ್ತು ಅಕ್ಷರಗಳು","ಧ್ವನಿ ಕೇಳು, ಅದರ ಅಕ್ಷರ ಹುಡುಕು, ಅದರ ಮೇಲೆ ಬೆರಳಾಡಿಸು."],["ಜೋಡಿಸಿ ಪದ ಮಾಡುವುದು","ಅಕ್ಷರ ಪಟ್ಟಿಗಳನ್ನು ಜೋಡಿಸಿ ಪದ ಮಾಡಿ ಓದು."],["ಸರಾಗ ಓದು","ಚಿಕ್ಕ ಭಾಗವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದು, ಓದಿನ ಪಟ್ಟಿ ಬೆಳೆಯುವುದನ್ನು ನೋಡು."],["ಅರ್ಥಮಾಡಿಕೊಂಡು ಓದು ಮತ್ತು ಬರೆ","ಕಥೆಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ, ಒಂದು ವಾಕ್ಯ ಬರೆಯುವುದು, ಪುಸ್ತಕ ಮನೆಗೆ ಒಯ್ಯುವುದು."]],
+ MN:[["ಸಂಖ್ಯೆಗಳ ಮೊದಲು","ವಿಂಗಡಿಸು, ಹೊಂದಿಸು, ಹೆಚ್ಚು-ಕಡಿಮೆ ಹೋಲಿಸು, ಘಟನೆಗಳನ್ನು ಕ್ರಮದಲ್ಲಿಡು."],["ಸಂಖ್ಯೆ ಮತ್ತು ಸ್ಥಾನಬೆಲೆ","ವಸ್ತುಗಳನ್ನು ಎಣಿಸು, ಹತ್ತು-ನೂರರ ಕಟ್ಟುಗಳಿಂದ ಸಂಖ್ಯೆ ಮಾಡು."],["ಕೂಡು ಮತ್ತು ಕಳೆ","ಕಾಯಿಗಳು ಮತ್ತು ಸಂಖ್ಯಾರೇಖೆಯಿಂದ ಕಥೆ ಲೆಕ್ಕಗಳು."],["ಆಕಾರ, ಮಾದರಿ ಮತ್ತು ದಿಕ್ಕು","ಆಕಾರ ಕಟ್ಟು, ಮಾದರಿ ಮುಂದುವರಿಸು, ದಿಕ್ಕು ಹೇಳು ಮತ್ತು ಪಾಲಿಸು."],["ಸಮ ಗುಂಪುಗಳು ಮತ್ತು ದಿನನಿತ್ಯದ ಗಣಿತ","ಸಮ ಗುಂಪುಗಳು, ಅಳತೆ, ಹಣ ಮತ್ತು ಸರಳ ಗುರುತು ಎಣಿಕೆ."]],
+ lesH:"ಮಾಡ್ಯೂಲ್ 0 ಪಾಠಗಳು: ಶಿಕ್ಷಕರು ಮತ್ತು ಮಗು ಜೊತೆಯಾಗಿ",
+ lesP:"ಪ್ರತಿ ಪಾಠ ಸುಮಾರು 15 ನಿಮಿಷ, ಅದೇ ಐದು ಹಂತಗಳಲ್ಲಿ ನಡೆಯುತ್ತದೆ. ಪಕ್ಕಪಕ್ಕ ಕುಳಿತುಕೊಳ್ಳಿ, ಪರದೆ ನಡುವೆ ಇರಲಿ, ಹಂಚಿಕೊಂಡ ಮೇಜಿನಂತೆ.",
+ lesN:"ಪಾಠ",min:"15 ನಿಮಿಷ · ಶಿಕ್ಷಕರು + ಮಗು",aimL:"ಉದ್ದೇಶ",
+ stepN:["ಆರಂಭ · 2 ನಿಮಿಷ","ಶಿಕ್ಷಕರು ತೋರಿಸುತ್ತಾರೆ · 3 ನಿಮಿಷ","ಜೊತೆಯಾಗಿ ಮಾಡೋಣ · 6 ನಿಮಿಷ","ಮಗು ತೋರಿಸುತ್ತದೆ · 3 ನಿಮಿಷ","ಶಿಕ್ಷಕರು ದಾಖಲಿಸುತ್ತಾರೆ · 1 ನಿಮಿಷ"],
+ rec:["ಇನ್ನೂ ಇಲ್ಲ","ಸುಧಾರಿಸುತ್ತಿದೆ","ಬಂತು"],recNote:"ಒಂದು ಟ್ಯಾಪ್ ಸಾಕು. ಅದು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.",
+ prev:"ಹಿಂದಿನ ಪಾಠ",next:"ಮುಂದಿನ ಪಾಠ",markDone:"ಪಾಠ ಮುಗಿದಿದೆ",isDone:"ಪಾಠ ಮುಗಿದಿದೆ",
+ prog:(d,n)=>`${n} ರಲ್ಲಿ ${d} ಪಾಠಗಳು ಮುಗಿದಿವೆ`,
+ LS:[
+  {t:"ಕಲಿಕೆಯ ಮರವನ್ನು ಭೇಟಿಯಾಗಿ",aim:"ಓದು ಮತ್ತು ಎಣಿಕೆ ಮುಂದಿನ ಎಲ್ಲ ಕಲಿಕೆಯ ಬೇರು ಎಂದು ಮಗು ಅರಿಯುತ್ತದೆ.",warm:"ಮಗುವಿನ ಮನೆಮಾತಿನಲ್ಲಿ ಅದಕ್ಕೆ ಗೊತ್ತಿರುವ ಎಣಿಕೆಯ ಹಾಡು ಹಾಡಿ.",show:"ಪುಟದ ಮೇಲಿನ ಮರದ ಬೇರು, ಕಾಂಡ ಮತ್ತು ಕೊಂಬೆಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ಪ್ರತಿ ಭಾಗದ ಅರ್ಥವನ್ನು ಸರಳ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ.",tog:"ಯಾವ ಕೊಂಬೆ ಬೆಳೆಸಬೇಕು ಎಂದು ಮಗುವನ್ನು ಕೇಳಿ. ಕೆಳಗೆ ಅದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಜೊತೆಯಾಗಿ ಮಾತಾಡಿ.",child:"ಮಗು ಬೇರುಗಳತ್ತ ತೋರಿಸಿ ಅವನ್ನು ಬೆಳೆಸುವ ಒಂದು ವಿಷಯ ಹೇಳುತ್ತದೆ, ಉದಾ. ಕಥೆ ಕೇಳುವುದು."},
+  {t:"ನಮ್ಮ ಸುತ್ತಲಿನ ಪದಗಳು",aim:"ಪದಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳು ಎಲ್ಲೆಡೆ ಇವೆ ಎಂದು ಮಗು ಗಮನಿಸುತ್ತದೆ.",warm:"ಕೋಣೆಯಲ್ಲಿ ಕಾಣುವ ಯಾವುದಾದರೂ ವಸ್ತುವಿನಿಂದ 'ನಾನು ನೋಡುತ್ತಿದ್ದೇನೆ' ಆಟ ಆಡಿ.",show:"ಕೋಣೆಯಲ್ಲಿ ಮುದ್ರಿತ ಒಂದು ಪದ ತೋರಿಸಿ, ಉದಾ. ಚಾರ್ಟ್‌ನ ಮೇಲಿನ ಹೆಸರು, ಕೆಳಗೆ ಬೆರಳಿಟ್ಟು ನಿಧಾನವಾಗಿ ಓದಿ.",tog:"ಜೊತೆಯಾಗಿ ಸುತ್ತಾಡಿ, ಪದ ಅಥವಾ ಸಂಖ್ಯೆ ಸಿಕ್ಕ ಕಡೆ ಗುರುತು ಹಾಕಿ.",child:"ಮಗು ಒಬ್ಬಂಟಿಯಾಗಿ ಇನ್ನೊಂದು ಪದ ಅಥವಾ ಸಂಖ್ಯೆ ಹುಡುಕಿ ನಿಮಗೆ ತೋರಿಸುತ್ತದೆ."},
+  {t:"ಚಪ್ಪಾಳೆಯಿಂದ ಧ್ವನಿಗಳು",aim:"ಪದಗಳು ಚಿಕ್ಕ ಧ್ವನಿಗಳಿಂದ ಮಾಡಿದವು ಎಂದು ಮಗು ಕೇಳುತ್ತದೆ.",warm:"ಮಗುವಿನ ಹೆಸರನ್ನು ನಿಧಾನವಾಗಿ ಹೇಳಿ, ಪ್ರತಿ ಭಾಗಕ್ಕೆ ಒಂದು ಚಪ್ಪಾಳೆ ತಟ್ಟಿ.",show:"ಬಾ-ಳೆ-ಹ-ಣ್ಣು ಎಂಬಂಥ ಪದ ಹೇಳಿ, ಪ್ರತಿ ಭಾಗಕ್ಕೆ ಒಮ್ಮೆ ಚಪ್ಪಾಳೆ ತಟ್ಟಿ.",tog:"ಒಂದು ಪದ ಹೇಳಿ. ಮಗು ಚಪ್ಪಾಳೆ ತಟ್ಟುತ್ತದೆ, ನೀವು ಪ್ರತಿ ತಾಳಕ್ಕೆ 'ಚಪ್ಪಾಳೆ' ಟ್ಯಾಪ್ ಮಾಡಿ. ಚುಕ್ಕೆಗಳನ್ನು ಜೊತೆಯಾಗಿ ಎಣಿಸಿ.",child:"ಮಗು ಒಬ್ಬಂಟಿಯಾಗಿ ಮೂರು ಪದಗಳಿಗೆ ಚಪ್ಪಾಳೆ ತಟ್ಟುತ್ತದೆ, ನೀವು ತಾಳ ಪರಿಶೀಲಿಸಿ."},
+  {t:"ಹೆಚ್ಚು ಅಥವಾ ಕಡಿಮೆ",aim:"ಸಂಖ್ಯೆಗಳಿಗಿಂತ ಮೊದಲು ಮಗು ಗುಂಪುಗಳನ್ನು ಹೋಲಿಸುತ್ತದೆ.",warm:"ಎರಡೂ ಕೈಗಳ ಬೆರಳು ತೋರಿಸಿ, ಯಾವ ಕೈಯಲ್ಲಿ ಹೆಚ್ಚು ಎಂದು ಕೇಳಿ.",show:"ಕೆಳಗಿನ ಎರಡು ಗುಂಪುಗಳನ್ನು ನೋಡಿ. ಪ್ರತಿ ಕಲ್ಲನ್ನು ಮುಟ್ಟುತ್ತಾ ಮೊದಲ ಗುಂಪನ್ನು ಗಟ್ಟಿಯಾಗಿ ಎಣಿಸಿ.",tog:"ಹೆಚ್ಚು ಇರುವ ಗುಂಪನ್ನು ಮಗು ಟ್ಯಾಪ್ ಮಾಡುತ್ತದೆ. ನಂತರ ಎರಡೂ ಗುಂಪುಗಳನ್ನು ಜೊತೆಯಾಗಿ ಎಣಿಸಿ.",child:"ಮಗು ನಿಜವಾದ ಕಲ್ಲು ಅಥವಾ ಬೀಜಗಳಿಂದ ಎರಡು ಗುಂಪು ಮಾಡಿ ಯಾವುದರಲ್ಲಿ ಹೆಚ್ಚು ಎಂದು ಹೇಳುತ್ತದೆ."},
+  {t:"ನನಗೆ ಏನು ಬರುತ್ತದೆ",aim:"ಮಗು ಎಲ್ಲಿಂದ ಆರಂಭಿಸುತ್ತಿದೆ ಎಂದು ತೋರಿಸುವ ಚಿಕ್ಕ, ಸ್ನೇಹಪರ ಪರಿಶೀಲನೆ.",warm:"ಇದು ಆಟ, ಪರೀಕ್ಷೆಯಲ್ಲ ಎಂದು ಮಗುವಿಗೆ ಹೇಳಿ.",show:"ಪದ ಕಾರ್ಡ್‌ನಿಂದ ಒಂದು ಪದ ಓದಿ, ಐದು ವಸ್ತುಗಳನ್ನು ಎಣಿಸಿ, ಮಗುವಿಗೆ ಏನು ಮಾಡಬೇಕು ಎಂದು ತಿಳಿಯಲಿ.",tog:"ಮಗು 10 ರವರೆಗೆ ಪದ ಓದುತ್ತದೆ, 20 ರವರೆಗೆ ವಸ್ತು ಎಣಿಸುತ್ತದೆ. ಕೆಳಗಿನ ಎಣಿಕೆಗಳನ್ನು ಅದರಂತೆ ಹೊಂದಿಸಿ.",child:"ಮಗು ತನಗೆ ಹೆಮ್ಮೆ ಎನಿಸುವ ಒಂದು ವಿಷಯ ತೋರಿಸುತ್ತದೆ, ಉದಾ. ತನ್ನ ಹೆಸರು ಬರೆಯುವುದು."}],
+ pickB:"ನೀನು ಯಾವ ಕೊಂಬೆ ಬೆಳೆಸಲು ಬಯಸುತ್ತೀಯ?",
+ branchMsg:b=>`ಓದು ಮತ್ತು ಎಣಿಕೆ ನಿನಗೆ ${b} ಬಗ್ಗೆ ಕಲಿಯಲು ನೆರವಾಗುತ್ತವೆ.`,
+ places:["ಪುಸ್ತಕ ಅಥವಾ ಚಾರ್ಟ್","ಕ್ಯಾಲೆಂಡರ್","ಗಡಿಯಾರ","ತಿಂಡಿ ಪೊಟ್ಟಣ","ಫಲಕ ಅಥವಾ ಪೋಸ್ಟರ್","ಬಸ್ ಟಿಕೆಟ್ ಅಥವಾ ಬಿಲ್"],
+ found:n=>`ಜೊತೆಯಾಗಿ ಸಿಕ್ಕಿದ್ದು: 6 ರಲ್ಲಿ ${n}`,
+ clap:"ಚಪ್ಪಾಳೆ",newWord:"ಹೊಸ ಪದ",beats:n=>`${n} ತಾಳ`,
+ moreQ:"ಯಾವ ಗುಂಪಿನಲ್ಲಿ ಹೆಚ್ಚು ಕಲ್ಲುಗಳಿವೆ?",moreYes:"ಹೌದು! ಆ ಗುಂಪಿನಲ್ಲಿ ಹೆಚ್ಚು. ಈಗ ಎರಡನ್ನೂ ಜೊತೆಯಾಗಿ ಎಣಿಸು.",moreNo:"ಮತ್ತೆ ನೋಡು. ಪ್ರತಿ ಗುಂಪನ್ನು ಜೊತೆಯಾಗಿ ಎಣಿಸು.",moreNew:"ಹೊಸ ಗುಂಪುಗಳು",grpA:"ಗುಂಪು ಅ",grpB:"ಗುಂಪು ಆ",
+ bWords:"ಸರಿಯಾಗಿ ಓದಿದ ಪದಗಳು (10 ರಲ್ಲಿ)",bCount:"ಸರಿಯಾಗಿ ಎಣಿಸಿದ ವಸ್ತುಗಳು (20 ರಲ್ಲಿ)",bLevel:"ಸೂಚಿಸಿದ ಆರಂಭಿಕ ಹಂತ",
+ levels:["ಬಾಲವಾಟಿಕೆ","1ನೇ ತರಗತಿ","2ನೇ ತರಗತಿ","3ನೇ ತರಗತಿ"],
+ bNote:"ಇದು ಆರಂಭದ ಅಂದಾಜು ಮಾತ್ರ, ತೀರ್ಮಾನ ಶಿಕ್ಷಕರದು. ಇದು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ; ಪೋಷಕರ ಒಪ್ಪಿಗೆ ಇಲ್ಲದೆ ಏನನ್ನೂ ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ.",
+ factsH:"ಶಿಕ್ಷಕರಿಗಾಗಿ: FLN ಹಿಂದಿನ ಸತ್ಯಾಂಶಗಳು",
+ factsP:"ಆರಂಭಿಸುವ ಮೊದಲು ಇವನ್ನು ಓದಿ, ಅಥವಾ ಯಾವಾಗ ಬೇಕಾದರೂ ಮರಳಿ ನೋಡಿ. ಮೇಲಿನ ಪಾಠಗಳು ಏಕೆ ಮುಖ್ಯ ಎಂದು ಇವು ತಿಳಿಸುತ್ತವೆ."
+},
+ta:{
+ navMap:"பாடநெறி வரைபடம்",navLessons:"பாடங்கள்",top:"மேலே",
+ mapH:"ஒரே பார்வையில் DISHA FLN பாடநெறி",
+ mapP:"தொகுதி 0 பாடநெறியைத் தொடங்குகிறது. பிறகு ஆண்டு முழுவதும் இரண்டு பிரிவுகள் இணையாக நடக்கின்றன: திங்கள், புதன் மொழி; செவ்வாய், வியாழன் கணிதம்; வெள்ளி கதை அல்லது சரிபார்ப்பு நாள். ஒவ்வொரு தொகுதிக்கும் பால்வாடிகா முதல் 3ஆம் வகுப்பு வரை நான்கு நிலைகள் உள்ளன.",
+ here:"நீங்கள் இங்கே",soon:"அடுத்து வருகிறது",start:"பாடங்களைத் தொடங்குக",wk:"வாரங்கள்",lit:"மொழி (எழுத்தறிவு)",num:"கணிதம் (எண்ணறிவு)",
+ M0:["FLN ஏன் முக்கியம்","ஆசிரியரும் குழந்தையும் சேர்ந்து செய்யும் ஐந்து சிறு பாடங்கள், இறுதியில் நட்பான 'எனக்கு என்ன தெரியும்' சரிபார்ப்பு."],
+ ML:[["பேசுதலும் கேட்டலும்","படத்தைப் பற்றிப் பேச்சு, பாடல்கள், வீட்டு மொழியில் கதையை மீண்டும் சொல்லுதல்."],["ஒலிகளும் எழுத்துகளும்","ஒலியைக் கேள், அதன் எழுத்தைக் கண்டுபிடி, அதன் மேல் விரலால் வரை."],["இணைத்துச் சொல் அமைத்தல்","எழுத்து அட்டைகளை இணைத்துச் சொல் அமைத்துப் படி."],["சரளமாகப் படித்தல்","சிறு பத்தியை உரக்கப் படி, படிப்புப் பட்டை வளர்வதைப் பார்."],["புரிந்து படித்தலும் எழுதுதலும்","கதைக் கேள்விகளுக்குப் பதில், ஒரு வாக்கியம் எழுதுதல், புத்தகத்தை வீட்டுக்கு எடுத்துச் செல்லுதல்."]],
+ MN:[["எண்களுக்கு முன்","வகைப்படுத்து, பொருத்து, அதிகம்-குறைவு ஒப்பிடு, நிகழ்வுகளை வரிசைப்படுத்து."],["எண்களும் இடமதிப்பும்","பொருட்களை எண்ணு, பத்து-நூறு கட்டுகளால் எண்களை அமை."],["கூட்டலும் கழித்தலும்","காய்கள் மற்றும் எண்கோட்டுடன் கதைக் கணக்குகள்."],["வடிவங்கள், அமைப்புகள், திசை","வடிவம் கட்டு, அமைப்பைத் தொடர், திசை சொல், பின்பற்று."],["சம குழுக்களும் அன்றாடக் கணிதமும்","சம குழுக்கள், அளவீடு, பணம், எளிய கோட்டுக் கணக்கு."]],
+ lesH:"தொகுதி 0 பாடங்கள்: ஆசிரியரும் குழந்தையும் சேர்ந்து",
+ lesP:"ஒவ்வொரு பாடமும் சுமார் 15 நிமிடம், அதே ஐந்து படிகளில் நடக்கிறது. பக்கம் பக்கமாக அமருங்கள், திரை நடுவில், ஒரு பகிர்ந்த மேசை போல.",
+ lesN:"பாடம்",min:"15 நிமிடம் · ஆசிரியர் + குழந்தை",aimL:"நோக்கம்",
+ stepN:["தொடக்கம் · 2 நிமிடம்","ஆசிரியர் காட்டுகிறார் · 3 நிமிடம்","சேர்ந்து செய்வோம் · 6 நிமிடம்","குழந்தை காட்டுகிறது · 3 நிமிடம்","ஆசிரியர் பதிவு செய்கிறார் · 1 நிமிடம்"],
+ rec:["இன்னும் இல்லை","முன்னேறுகிறது","வந்துவிட்டது"],recNote:"ஒரு தட்டு போதும். இது இந்தச் சாதனத்திலேயே இருக்கும்.",
+ prev:"முந்தைய பாடம்",next:"அடுத்த பாடம்",markDone:"பாடம் முடிந்தது",isDone:"பாடம் முடிந்தது",
+ prog:(d,n)=>`${n} இல் ${d} பாடங்கள் முடிந்தன`,
+ LS:[
+  {t:"கற்றல் மரத்தைச் சந்தியுங்கள்",aim:"படித்தலும் எண்ணுதலும் இனி வரும் எல்லாக் கற்றலுக்கும் வேர் என்று குழந்தை உணர்கிறது.",warm:"குழந்தையின் வீட்டு மொழியில் அதற்குத் தெரிந்த எண்ணும் பாடலைப் பாடுங்கள்.",show:"பக்கத்தின் மேலே உள்ள மரத்தின் வேர், தண்டு, கிளைகளைத் தட்டி, ஒவ்வொரு பகுதியின் பொருளை எளிய சொற்களில் சொல்லுங்கள்.",tog:"எந்தக் கிளையை வளர்க்க விரும்புகிறது என்று குழந்தையிடம் கேளுங்கள். கீழே அதைத் தட்டி சேர்ந்து பேசுங்கள்.",child:"குழந்தை வேர்களைச் சுட்டிக்காட்டி அவற்றை வளர்க்கும் ஒன்றைச் சொல்கிறது, எ.கா. கதை கேட்பது."},
+  {t:"நம்மைச் சுற்றி சொற்கள்",aim:"சொற்களும் எண்களும் எங்கும் உள்ளன என்று குழந்தை கவனிக்கிறது.",warm:"அறையில் தெரியும் ஏதாவது ஒன்றை வைத்து 'நான் பார்க்கிறேன்' விளையாட்டு விளையாடுங்கள்.",show:"அறையில் அச்சிட்ட ஒரு சொல்லைக் காட்டுங்கள், எ.கா. அட்டவணையில் ஒரு பெயர், கீழே விரல் வைத்து மெதுவாகப் படியுங்கள்.",tog:"சேர்ந்து சுற்றி வந்து, சொல் அல்லது எண் கிடைக்கும் இடங்களில் குறி இடுங்கள்.",child:"குழந்தை தனியாக இன்னொரு சொல் அல்லது எண்ணைக் கண்டுபிடித்து உங்களிடம் காட்டுகிறது."},
+  {t:"கைதட்டி ஒலிகள்",aim:"சொற்கள் சிறு ஒலிகளால் ஆனவை என்று குழந்தை கேட்கிறது.",warm:"குழந்தையின் பெயரை மெதுவாகச் சொல்லி, ஒவ்வொரு பகுதிக்கும் ஒரு கைதட்டுங்கள்.",show:"வா-ழைப்-ப-ழம் போன்ற ஒரு சொல்லைச் சொல்லி, ஒவ்வொரு பகுதிக்கும் ஒருமுறை கைதட்டுங்கள்.",tog:"ஒரு சொல்லைச் சொல்லுங்கள். குழந்தை கைதட்டுகிறது, நீங்கள் ஒவ்வொரு தாளத்துக்கும் 'கைதட்டு' தட்டுங்கள். புள்ளிகளைச் சேர்ந்து எண்ணுங்கள்.",child:"குழந்தை தனியாக மூன்று சொற்களுக்குக் கைதட்டுகிறது, நீங்கள் தாளத்தைச் சரிபாருங்கள்."},
+  {t:"அதிகமா குறைவா",aim:"எண்களுக்கு முன் குழந்தை குழுக்களை ஒப்பிடுகிறது.",warm:"இரு கைகளின் விரல்களையும் காட்டி, எந்தக் கையில் அதிகம் என்று கேளுங்கள்.",show:"கீழே உள்ள இரு குழுக்களைப் பாருங்கள். ஒவ்வொரு கூழாங்கல்லையும் தொட்டு முதல் குழுவை உரக்க எண்ணுங்கள்.",tog:"அதிகம் உள்ள குழுவைக் குழந்தை தட்டுகிறது. பிறகு இரு குழுக்களையும் சேர்ந்து எண்ணுங்கள்.",child:"குழந்தை உண்மையான கூழாங்கற்கள் அல்லது விதைகளால் இரு குழுக்கள் அமைத்து எதில் அதிகம் என்று சொல்கிறது."},
+  {t:"எனக்கு என்ன தெரியும்",aim:"குழந்தை எங்கிருந்து தொடங்குகிறது என்று காட்டும் சிறு, நட்பான சரிபார்ப்பு.",warm:"இது விளையாட்டு, தேர்வு அல்ல என்று குழந்தையிடம் சொல்லுங்கள்.",show:"சொல் அட்டையில் இருந்து ஒரு சொல்லைப் படித்து, ஐந்து பொருட்களை எண்ணுங்கள், குழந்தைக்கு என்ன செய்ய வேண்டும் என்று புரியட்டும்.",tog:"குழந்தை 10 வரை சொற்களைப் படிக்கிறது, 20 வரை பொருட்களை எண்ணுகிறது. கீழே உள்ள எண்ணிக்கைகளை அதற்கேற்ப அமையுங்கள்.",child:"குழந்தை தனக்குப் பெருமையான ஒன்றைக் காட்டுகிறது, எ.கா. தன் பெயரை எழுதுவது."}],
+ pickB:"நீ எந்தக் கிளையை வளர்க்க விரும்புகிறாய்?",
+ branchMsg:b=>`படித்தலும் எண்ணுதலும் ${b} பற்றிக் கற்க உனக்கு உதவும்.`,
+ places:["புத்தகம் அல்லது அட்டவணை","நாட்காட்டி","கடிகாரம்","உணவுப் பொட்டலம்","பலகை அல்லது சுவரொட்டி","பேருந்துச் சீட்டு அல்லது பில்"],
+ found:n=>`சேர்ந்து கண்டது: 6 இல் ${n}`,
+ clap:"கைதட்டு",newWord:"புதிய சொல்",beats:n=>`${n} தாளம்`,
+ moreQ:"எந்தக் குழுவில் அதிகக் கூழாங்கற்கள் உள்ளன?",moreYes:"ஆம்! அந்தக் குழுவில் அதிகம். இப்போது இரண்டையும் சேர்ந்து எண்ணு.",moreNo:"மீண்டும் பார். ஒவ்வொரு குழுவையும் சேர்ந்து எண்ணு.",moreNew:"புதிய குழுக்கள்",grpA:"குழு அ",grpB:"குழு ஆ",
+ bWords:"சரியாகப் படித்த சொற்கள் (10 இல்)",bCount:"சரியாக எண்ணிய பொருட்கள் (20 இல்)",bLevel:"பரிந்துரைக்கப்படும் தொடக்க நிலை",
+ levels:["பால்வாடிகா","1ஆம் வகுப்பு","2ஆம் வகுப்பு","3ஆம் வகுப்பு"],
+ bNote:"இது தொடக்க மதிப்பீடு மட்டுமே, முடிவு ஆசிரியருடையது. இது இந்தச் சாதனத்தில் மட்டுமே சேமிக்கப்படும்; பெற்றோர் ஒப்புதல் இல்லாமல் எதுவும் பகிரப்படாது.",
+ factsH:"ஆசிரியருக்கு: FLN பின்னணி உண்மைகள்",
+ factsP:"தொடங்கும் முன் இவற்றைப் படியுங்கள், அல்லது எப்போது வேண்டுமானாலும் திரும்பப் பாருங்கள். மேலே உள்ள பாடங்கள் ஏன் முக்கியம் என்பதை இவை விளக்குகின்றன."
+},
+te:{
+ navMap:"కోర్సు పటం",navLessons:"పాఠాలు",top:"పైకి",
+ mapH:"ఒక్క చూపులో DISHA FLN కోర్సు",
+ mapP:"మాడ్యూల్ 0 తో కోర్సు మొదలవుతుంది. తర్వాత ఏడాది పొడవునా రెండు ధారలు పక్కపక్కనే నడుస్తాయి: సోమ, బుధవారాల్లో భాష, మంగళ, గురువారాల్లో గణితం, శుక్రవారం కథ లేదా సమీక్ష రోజు. ప్రతి మాడ్యూల్‌కు బాలవాటిక నుంచి 3వ తరగతి వరకు నాలుగు స్థాయిలు ఉన్నాయి.",
+ here:"మీరు ఇక్కడ ఉన్నారు",soon:"తర్వాత రానుంది",start:"పాఠాలు మొదలుపెట్టండి",wk:"వారాలు",lit:"భాష (అక్షరాస్యత)",num:"గణితం (సంఖ్యాజ్ఞానం)",
+ M0:["FLN ఎందుకు ముఖ్యం","ఉపాధ్యాయులు, పిల్లలు కలిసి చేసే ఐదు చిన్న పాఠాలు, చివరలో స్నేహపూర్వక 'నాకు ఏమి వచ్చు' పరిశీలన."],
+ ML:[["మాట్లాడటం, వినడం","బొమ్మ గురించి మాటలు, పాటలు, ఇంటి భాషలో కథను మళ్లీ చెప్పడం."],["శబ్దాలు, అక్షరాలు","శబ్దం విను, దాని అక్షరం వెతుకు, దానిపై వేలితో దిద్దు."],["కలిపి పదాలు చేయడం","అక్షర ముక్కలు కలిపి పదాలు చేసి చదువు."],["సులభంగా చదవడం","చిన్న పేరాను గట్టిగా చదువు, చదువు పట్టీ పెరగడం చూడు."],["అర్థం చేసుకుని చదవడం, రాయడం","కథపై ప్రశ్నలకు జవాబులు, ఒక వాక్యం రాయడం, పుస్తకం ఇంటికి తీసుకెళ్లడం."]],
+ MN:[["సంఖ్యలకు ముందు","వేరుచేయడం, జతచేయడం, ఎక్కువ-తక్కువ పోల్చడం, సంఘటనలను వరుసలో పెట్టడం."],["సంఖ్యలు, స్థాన విలువ","వస్తువులు లెక్కించు, పదులు-వందల కట్టలతో సంఖ్యలు చేయి."],["కూడిక, తీసివేత","గవ్వలు, సంఖ్యారేఖతో కథ లెక్కలు."],["ఆకారాలు, నమూనాలు, దిశ","ఆకారాలు కట్టు, నమూనా కొనసాగించు, దిశ చెప్పు, పాటించు."],["సమాన గుంపులు, రోజువారీ గణితం","సమాన గుంపులు, కొలత, డబ్బు, సులభమైన గీతల లెక్క."]],
+ lesH:"మాడ్యూల్ 0 పాఠాలు: ఉపాధ్యాయులు, పిల్లలు కలిసి",
+ lesP:"ప్రతి పాఠం సుమారు 15 నిమిషాలు, అవే ఐదు దశల్లో నడుస్తుంది. పక్కపక్కనే కూర్చోండి, తెర మధ్యలో ఉండాలి, పంచుకునే బల్లలా.",
+ lesN:"పాఠం",min:"15 నిమిషాలు · ఉపాధ్యాయులు + పిల్లలు",aimL:"లక్ష్యం",
+ stepN:["మొదలు · 2 నిమిషాలు","ఉపాధ్యాయులు చూపిస్తారు · 3 నిమిషాలు","కలిసి చేద్దాం · 6 నిమిషాలు","పిల్లలు చూపిస్తారు · 3 నిమిషాలు","ఉపాధ్యాయులు నమోదు చేస్తారు · 1 నిమిషం"],
+ rec:["ఇంకా లేదు","మెరుగవుతోంది","వచ్చేసింది"],recNote:"ఒక్క ట్యాప్ చాలు. ఇది ఈ పరికరంలోనే ఉంటుంది.",
+ prev:"మునుపటి పాఠం",next:"తర్వాతి పాఠం",markDone:"పాఠం పూర్తయింది",isDone:"పాఠం పూర్తి",
+ prog:(d,n)=>`${n} లో ${d} పాఠాలు పూర్తయ్యాయి`,
+ LS:[
+  {t:"నేర్చుకునే చెట్టును కలవండి",aim:"చదవడం, లెక్కించడం తర్వాతి అన్ని చదువులకూ వేరు అని పిల్లలు గ్రహిస్తారు.",warm:"పిల్లల ఇంటి భాషలో వారికి తెలిసిన లెక్కల పాట పాడండి.",show:"పేజీ పైన ఉన్న చెట్టు వేర్లు, కాండం, కొమ్మలను ట్యాప్ చేసి, ప్రతి భాగం అర్థాన్ని సులభమైన మాటల్లో చెప్పండి.",tog:"ఏ కొమ్మను పెంచాలనుకుంటున్నారో పిల్లలను అడగండి. కింద దాన్ని ట్యాప్ చేసి కలిసి మాట్లాడండి.",child:"పిల్లలు వేర్లను చూపించి వాటిని పెంచే ఒక విషయం చెబుతారు, ఉదా. కథలు వినడం."},
+  {t:"మన చుట్టూ పదాలు",aim:"పదాలు, సంఖ్యలు అన్నిచోట్లా ఉన్నాయని పిల్లలు గమనిస్తారు.",warm:"గదిలో కనిపించే ఏదైనా వస్తువుతో 'నేను చూస్తున్నా' ఆట ఆడండి.",show:"గదిలో ముద్రించిన ఒక పదాన్ని చూపించండి, ఉదా. చార్టుపై పేరు, కింద వేలు పెట్టి నెమ్మదిగా చదవండి.",tog:"కలిసి తిరగండి, పదాలు లేదా సంఖ్యలు కనిపించిన చోట గుర్తు పెట్టండి.",child:"పిల్లలు ఒంటరిగా ఇంకో పదం లేదా సంఖ్య వెతికి మీకు చూపిస్తారు."},
+  {t:"చప్పట్లతో శబ్దాలు",aim:"పదాలు చిన్న శబ్దాలతో తయారవుతాయని పిల్లలు వింటారు.",warm:"పిల్లల పేరును నెమ్మదిగా చెప్పి, ప్రతి భాగానికి ఒక చప్పట్లు కొట్టండి.",show:"అ-ర-టి-పం-డు లాంటి పదం చెప్పి, ప్రతి భాగానికి ఒకసారి చప్పట్లు కొట్టండి.",tog:"ఒక పదం చెప్పండి. పిల్లలు చప్పట్లు కొడతారు, మీరు ప్రతి తాళానికి 'చప్పట్లు' ట్యాప్ చేయండి. చుక్కలను కలిసి లెక్కించండి.",child:"పిల్లలు ఒంటరిగా మూడు పదాలకు చప్పట్లు కొడతారు, మీరు తాళాన్ని తనిఖీ చేయండి."},
+  {t:"ఎక్కువా తక్కువా",aim:"సంఖ్యలకు ముందే పిల్లలు గుంపులను పోలుస్తారు.",warm:"రెండు చేతుల వేళ్లు చూపించి, ఏ చేతిలో ఎక్కువ అని అడగండి.",show:"కింది రెండు గుంపులను చూడండి. ప్రతి గులకరాయిని తాకుతూ మొదటి గుంపును గట్టిగా లెక్కించండి.",tog:"ఎక్కువ ఉన్న గుంపును పిల్లలు ట్యాప్ చేస్తారు. తర్వాత రెండు గుంపులనూ కలిసి లెక్కించండి.",child:"పిల్లలు నిజమైన గులకరాళ్లు లేదా గింజలతో రెండు గుంపులు చేసి దేనిలో ఎక్కువ అని చెబుతారు."},
+  {t:"నాకు ఏమి వచ్చు",aim:"పిల్లలు ఎక్కడి నుంచి మొదలుపెడుతున్నారో చూపే చిన్న, స్నేహపూర్వక పరిశీలన.",warm:"ఇది ఆట, పరీక్ష కాదని పిల్లలకు చెప్పండి.",show:"పద కార్డు నుంచి ఒక పదం చదివి, ఐదు వస్తువులు లెక్కించండి, పిల్లలకు ఏం చేయాలో అర్థమవుతుంది.",tog:"పిల్లలు 10 వరకు పదాలు చదువుతారు, 20 వరకు వస్తువులు లెక్కిస్తారు. కింది లెక్కలను దానికి తగ్గట్టు అమర్చండి.",child:"పిల్లలు తమకు గర్వంగా అనిపించే ఒక విషయం చూపిస్తారు, ఉదా. తమ పేరు రాయడం."}],
+ pickB:"నువ్వు ఏ కొమ్మను పెంచాలనుకుంటున్నావు?",
+ branchMsg:b=>`చదవడం, లెక్కించడం ${b} గురించి నేర్చుకోవడానికి నీకు సహాయపడతాయి.`,
+ places:["పుస్తకం లేదా చార్టు","క్యాలెండర్","గడియారం","తినుబండారాల ప్యాకెట్","బోర్డు లేదా పోస్టర్","బస్ టికెట్ లేదా బిల్లు"],
+ found:n=>`కలిసి కనుగొన్నవి: 6 లో ${n}`,
+ clap:"చప్పట్లు",newWord:"కొత్త పదం",beats:n=>`${n} తాళాలు`,
+ moreQ:"ఏ గుంపులో ఎక్కువ గులకరాళ్లు ఉన్నాయి?",moreYes:"అవును! ఆ గుంపులో ఎక్కువ. ఇప్పుడు రెండూ కలిసి లెక్కించు.",moreNo:"మళ్లీ చూడు. ప్రతి గుంపును కలిసి లెక్కించు.",moreNew:"కొత్త గుంపులు",grpA:"గుంపు అ",grpB:"గుంపు ఆ",
+ bWords:"సరిగ్గా చదివిన పదాలు (10 లో)",bCount:"సరిగ్గా లెక్కించిన వస్తువులు (20 లో)",bLevel:"సూచించిన ప్రారంభ స్థాయి",
+ levels:["బాలవాటిక","1వ తరగతి","2వ తరగతి","3వ తరగతి"],
+ bNote:"ఇది ప్రారంభ అంచనా మాత్రమే, నిర్ణయం ఉపాధ్యాయులదే. ఇది ఈ పరికరంలో మాత్రమే సేవ్ అవుతుంది; తల్లిదండ్రుల అనుమతి లేకుండా ఏదీ పంచుకోబడదు.",
+ factsH:"ఉపాధ్యాయుల కోసం: FLN వెనుక ఉన్న వాస్తవాలు",
+ factsP:"మొదలుపెట్టే ముందు వీటిని చదవండి, లేదా ఎప్పుడైనా తిరిగి చూడండి. పైన ఉన్న పాఠాలు ఎందుకు ముఖ్యమో ఇవి వివరిస్తాయి."
+},
+};
+for(const l in LX)Object.assign(D[l],LX[l]);
 const PARTIAL="This translation is a draft and needs a native-speaker review before schools use it.";
 const VOICE={en:"en-IN",hi:"hi-IN",mr:"mr-IN",bn:"bn-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN"};
 let L="en";
@@ -732,7 +1041,7 @@ function tabs(box,body,items,render){
 }
 const MAX=[10,99,999,9999];
 const SURV=[{stack:[10,42,37,11]},{bars:[64,60]},{bars:[16.3,23.4,27.6,33.7]},{bars:[47,53]}];
-const C=["#2f8f4e","#7cc08e","#f5a623","#b3261e"];
+const C=["#24733f","#7cc08e","#f5a623","#a4231b"],CT=["#fff","#1a1a1a","#1a1a1a","#fff"];
 function drawTabs(){
  tabs('dgTabs','dgBody',T('dg'),x=>`<h3>${x.t}</h3><p>${x.d}</p><p><b>${T('dgIn')}</b> ${x.c}</p>`);
  tabs('gTabs','gBody',T('G'),(x,s)=>`<div class="card"><h3>${T('litH')}</h3><ul>${x.lit.map(l=>`<li>${l}</li>`).join('')}</ul></div>
@@ -741,7 +1050,7 @@ function drawTabs(){
   ${MAX.map((m,i)=>`<div class="bar"><span>${T('gname')[i]}</span><div class="track"><div class="fill" style="width:${i<=s?(i+1)*25:0}%;background:${i===s?'var(--saf)':'var(--br2)'}"></div></div><span class="num">${m}</span></div>`).join('')}</div>`);
  const leg=`<div class="legend">${T('legend').map((l,i)=>`<span><i style="background:${C[i]}"></i>${l}</span>`).join('')}</div>`;
  tabs('sTabs','sBody',T('S'),(x,i)=>{const v=SURV[i];return `<h3>${x.h}</h3><p>${x.d}</p>`+
-  (v.stack?`<b>${x.stackL}</b><div class="stackbar">${v.stack.map((p,j)=>`<div style="flex-basis:${p}%;background:${C[j]}">${p}%</div>`).join('')}</div>`+leg:'')+
+  (v.stack?`<b>${x.stackL}</b><div class="stackbar">${v.stack.map((p,j)=>`<div style="flex-basis:${p}%;background:${C[j]};color:${CT[j]}">${p}%</div>`).join('')}</div>`+leg:'')+
   (v.bars?v.bars.map((n,j)=>`<div class="bar"><span>${x.bars[j]}</span><div class="track"><div class="fill" style="width:${n}%;background:var(--br2)"></div></div><span class="num">${n}%</span></div>`).join(''):'')+
   `<p style="margin-top:12px">${x.more}</p>`});
 }
@@ -768,6 +1077,68 @@ function quiz(){
 }
 $('again').onclick=quiz;
 
+/* course map */
+const MW=[[1,6],[4,14],[10,22],[18,32],[20,36]],NW=[[1,6],[4,18],[12,26],[8,30],[24,36]];
+function drawMap(){
+ const lane=(k,code,cls,W,head,col)=>`<div class="lane"><h3><i style="background:${col}"></i>${head}</h3>${T(k).map((m,i)=>`<div class="card mcard"><span class="code ${cls}" aria-hidden="true">${code}${i+1}</span><b data-k="${k}">${m[0]}</b><p data-k="${k}">${m[1]}</p><small>${T('wk')} ${W[i][0]}–${W[i][1]} · <span class="tag soon">${T('soon')}</span></small></div>`).join('')}</div>`;
+ $('mapBody').innerHTML=`<div class="card map0"><div><span class="tag here">${T('here')}</span><h3 style="margin-top:8px" data-k="M0">0. ${T('M0')[0]}</h3><p data-k="M0" style="margin:0">${T('M0')[1]}</p></div><a href="#lessons" class="btnlink">${T('start')} ↓</a></div>
+ <div class="lanes">${lane('ML','L','cL',MW,T('lit'),'#24733f')}${lane('MN','N','cN',NW,T('num'),'#8C1515')}</div>`;
+}
+
+/* lessons */
+const LK='fln-m0';let LSt={i:0,done:[],rec:{},br:null,tk:[],beats:0,grp:null,w:5,c:10};
+try{Object.assign(LSt,JSON.parse(localStorage.getItem(LK)||'{}'))}catch(_){}
+const save=()=>{try{localStorage.setItem(LK,JSON.stringify(LSt))}catch(_){}};
+const pebbles=n=>{let o='';for(let k=0;k<n;k++){const x=14+(k%5)*26,y=16+Math.floor(k/5)*26;o+=`<circle cx="${x}" cy="${y}" r="10" fill="#8a5a2b"/>`}return `<svg viewBox="0 0 140 70" aria-hidden="true">${o}</svg>`};
+function newGroups(){let a=2+Math.floor(Math.random()*9),b;do{b=2+Math.floor(Math.random()*9)}while(b===a);LSt.grp=[a,b];LSt.pick=null}
+function act(i){
+ if(i===0){const B=['science','stories','money','history'];
+  return `<p><b>${T('pickB')}</b></p><div class="row">${B.map(b=>`<button type="button" data-br="${b}" aria-pressed="${LSt.br===b}">${T('svg')[b]}</button>`).join('')}</div><p aria-live="polite">${LSt.br?T('branchMsg')(L==='en'?T('svg')[LSt.br].toLowerCase():T('svg')[LSt.br]):''}</p>`}
+ if(i===1)return T('places').map((p,k)=>`<label class="tick"><input type="checkbox" data-tk="${k}" ${LSt.tk.includes(k)?'checked':''}>${p}</label>`).join('')+`<p aria-live="polite"><b>${T('found')(LSt.tk.length)}</b></p>`;
+ if(i===2)return `<div class="row"><button type="button" class="on" id="clapB">👏 ${T('clap')}</button><button type="button" id="clapR">${T('newWord')}</button></div><div class="beats" aria-hidden="true">${'<i></i>'.repeat(LSt.beats)}</div><p aria-live="polite"><b>${T('beats')(LSt.beats)}</b></p>`;
+ if(i===3){if(!LSt.grp)newGroups();const g=LSt.grp,pk=LSt.pick;
+  return `<p><b>${T('moreQ')}</b></p><div class="groups">${g.map((n,k)=>`<button type="button" data-g="${k}" class="${pk!=null&&g[k]>g[1-k]?'right':''}"><span>${k?T('grpB'):T('grpA')}${pk!=null?' · '+n:''}</span>${pebbles(n)}</button>`).join('')}</div><p aria-live="polite">${pk==null?'':(g[pk]>g[1-pk]?T('moreYes'):T('moreNo'))}</p><button type="button" id="grpN">${T('moreNew')}</button>`}
+ const sc=LSt.w/10*.5+LSt.c/20*.5,lv=sc<.25?0:sc<.5?1:sc<.8?2:3;
+ const st=(id,lab,v,mx)=>`<div class="stepper"><span>${lab}</span><div><button type="button" data-s="${id}" data-d="-1" aria-label="${lab}: −">−</button><output>${v}</output><button type="button" data-s="${id}" data-d="1" aria-label="${lab}: +">+</button></div></div>`;
+ return st('w',T('bWords'),LSt.w,10)+st('c',T('bCount'),LSt.c,20)+`<p style="margin:10px 0 0">${T('bLevel')}</p><p class="level" aria-live="polite">${T('levels')[lv]}</p><p class="note" style="margin:0">${T('bNote')}</p>`;
+}
+function drawLesson(){
+ const LS=T('LS'),n=LS.length,i=LSt.i,x=LS[i],SN=T('stepN');
+ $('progT').textContent=T('prog')(LSt.done.length,n);$('progB').style.width=LSt.done.length/n*100+'%';
+ $('lpills').innerHTML=LS.map((l,k)=>`<button type="button" class="${k===i?'on':''} ${LSt.done.includes(k)?'done':''}" aria-pressed="${k===i}" aria-label="${T('lesN')} ${k+1}: ${l.t}">${k+1}</button>`).join('');
+ const r=LSt.rec[i];
+ const body=[x.warm,x.show,x.tog,x.child];
+ $('lesson').innerHTML=`<div class="meta"><span class="tag here">${T('lesN')} ${i+1} / ${n}</span><span class="tag soon">${T('min')}</span></div>
+ <h3 data-k="LS">${x.t}</h3><p><b>${T('aimL')}:</b> <span data-k="LS">${x.aim}</span></p>
+ <ol class="lsteps">${body.map((t,k)=>`<li><span class="dot" aria-hidden="true">${k+1}</span><h4>${SN[k]}</h4><p data-k="LS">${t}</p>${k===2?`<div class="act" id="act">${act(i)}</div>`:''}</li>`).join('')}
+ <li><span class="dot" aria-hidden="true">5</span><h4>${SN[4]}</h4><div class="row" role="group">${T('rec').map((t,k)=>`<button type="button" data-r="${k}" aria-pressed="${r===k}">${t}</button>`).join('')}</div><p class="note" style="margin:0">${T('recNote')}</p></li></ol>
+ <div class="lnav"><button type="button" id="lPrev" ${i?'':'disabled'}>← ${T('prev')}</button><button type="button" id="lDone" class="${LSt.done.includes(i)?'':'on'}">${LSt.done.includes(i)?'✓ '+T('isDone'):T('markDone')}</button><button type="button" id="lNext" ${i<n-1?'':'disabled'}>${T('next')} →</button></div>`;
+ bindLesson();
+}
+function redrawAct(){$('act').innerHTML=act(LSt.i);bindAct();save()}
+function bindAct(){
+ const a=$('act');
+ a.querySelectorAll('[data-br]').forEach(b=>b.onclick=()=>{LSt.br=b.dataset.br;redrawAct()});
+ a.querySelectorAll('[data-tk]').forEach(c=>c.onchange=()=>{const k=+c.dataset.tk;LSt.tk=c.checked?[...new Set([...LSt.tk,k])]:LSt.tk.filter(v=>v!==k);redrawAct();const f=$('act').querySelector(`[data-tk="${k}"]`);f&&f.focus()});
+ if($('clapB')){$('clapB').onclick=()=>{LSt.beats=Math.min(LSt.beats+1,12);redrawAct();$('clapB').focus()};$('clapR').onclick=()=>{LSt.beats=0;redrawAct();$('clapR').focus()}}
+ a.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{LSt.pick=+b.dataset.g;redrawAct()});
+ if($('grpN'))$('grpN').onclick=()=>{newGroups();redrawAct();$('grpN').focus()};
+ a.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s,mx=k==='w'?10:20;LSt[k]=Math.max(0,Math.min(mx,LSt[k]+ +b.dataset.d));redrawAct();const f=$('act').querySelector(`[data-s="${k}"][data-d="${b.dataset.d}"]`);f&&f.focus()});
+}
+function go(i){LSt.i=i;save();drawLesson();$('lesson').scrollIntoView({block:'start'})}
+function bindLesson(){
+ bindAct();
+ $('lpills').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>go(k));
+ $('lesson').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{LSt.rec[LSt.i]=+b.dataset.r;save();$('lesson').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('lPrev').onclick=()=>go(LSt.i-1);$('lNext').onclick=()=>go(LSt.i+1);
+ $('lDone').onclick=()=>{const i=LSt.i;LSt.done=LSt.done.includes(i)?LSt.done.filter(v=>v!==i):[...LSt.done,i];save();drawLesson();$('lDone').focus()};
+}
+
+/* back to top */
+const tt=$('toTop');
+addEventListener('scroll',()=>{tt.hidden=scrollY<500},{passive:true});
+tt.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('lang').focus({preventScroll:true})};
+
 /* speech */
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 function voiceFor(code){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-')===code)||vs.find(v=>v.lang.toLowerCase().startsWith(code.slice(0,2)))}
@@ -787,10 +1158,10 @@ function apply(){
  document.querySelectorAll('[data-k]').forEach(e=>{const v=T(e.dataset.k);if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('.listen').forEach(b=>b.innerHTML=ICON+`<span></span>`);
  document.querySelectorAll('.listen span').forEach(s=>s.textContent=T('listen'));
- $('nav').innerHTML=NAV.map((id,i)=>`<a href="#${id}">${T('nav')[i]}</a>`).join('');
+ const NL=[T('navMap'),T('navLessons'),...T('nav')];$('nav').innerHTML=NAV.map((id,i)=>`<a href="#${id}">${NL[i]}</a>`).join('');$('toTop').lastChild.textContent=T('top');$('toTop').setAttribute('aria-label',T('top'));
  const partial=!!D[L].review;
  $('banner').hidden=!partial;$('banner').textContent=partial?PARTIAL:'';
- drawTree();drawLad();drawTabs();drawSteps();quiz();
+ drawTree();drawLad();drawTabs();drawSteps();quiz();drawMap();drawLesson();
 }
 $('lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('fln-lang',L)}catch(_){}apply()});
 try{const s=localStorage.getItem('fln-lang');if(s&&D[s])L=s}catch(_){}

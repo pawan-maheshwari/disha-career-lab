@@ -1,0 +1,20 @@
+# DISHA Career Lab
+
+> An online 5-dimension career assessment for school students in Class 8 to 12, mapping interest, aptitude, personality, orientation and emotional skill to real careers, colleges, entrance exams and cut-offs. English and Hindi; India, Nepal, UAE and South Africa.
+
+DISHA Career Lab (dishacareerlab.com) helps students, parents and schools choose a stream and a career path on evidence rather than marks alone. A student answers 75 to 200 adaptive questions (most finish in 25 to 40 minutes) and gets a 5-D report: a stream suggestion after Class 10, ranked career tracks, and real colleges with entrance exams and cut-offs for each, plus a Certificate of Career Discovery.
+
+The five dimensions are: Interest (six working styles: building, investigating, creating, helping, persuading, organising); Aptitude (numerical, logical, verbal and spatial reasoning, tested with puzzles rather than memory); Personality (leading or supporting, alone or among people, planned or exploratory); Orientation (security, enterprise, expertise or service, plus willingness to relocate and years of study); and Emotional skill (empathy, composure and judgement in real situations).
+
+In India the assessment costs ₹1,200 all-in including 18% GST, billed by PlanetAI LLP; a 15-question sample paper is free. Schools can enrol students and be invoiced separately, and a printable paper form serves students without a device. Overseas study sections cover the USA, UK, France, Singapore, Germany and Australia. DISHA is run by Megha Maheshwari (Founder & CEO) and Bhavin Maheshwari (Co-Founder & CTO). Contact: support@dishacareerlab.com.
+
+## Assessment
+
+- [DISHA Career Lab app](https://dishacareerlab.com/): The assessment itself, sample paper, sample report, top colleges, cut-offs and webinars. A JavaScript app; start here to take the test.
+- [What is DISHA Career Lab?](https://dishacareerlab.com/about.html): Plain-HTML answers on who DISHA is for, the five dimensions, duration, cost, languages, privacy and how to start.
+
+## Guides and data
+
+- [Where India chooses its future](https://dishacareerlab.com/blog/where-india-chooses-its-future.html): Stream choice after Class 10 by state and India's biggest competitive exams, with a data map.
+- [DISHA blog](https://dishacareerlab.com/blog/): Essays and data stories on stream choice, entrance exams and career paths for Indian students.
+- [Schools Directory India](https://dishacareerlab.com/schools-directory-india.html): Searchable directory of CBSE-affiliated and ICSE schools by name, district or head of school.

@@ -1,3 +1,18 @@
+# DISHA Career Lab — crawler rules
+# Everything public is open to all crawlers, including AI search and answer engines.
+
+# AI search and answer agents (they fetch pages to cite them in answers)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Everyone else, including AI training crawlers (GPTBot, ClaudeBot,
+# Google-Extended, CCBot, Applebot-Extended). To opt out of AI training
+# while staying visible in AI search, add a group per bot with "Disallow: /".
 User-agent: *
 Allow: /
 

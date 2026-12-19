@@ -19,7 +19,7 @@ plus schema and crawler access. Written 19 Dec 2026. Re-test quarterly (next: Ma
 - `index.html` `#root`: a plain-HTML answer block (what DISHA is, who it's for, time, cost, languages) that crawlers read in the served HTML. React replaces it when the app mounts, so people see the app as before. Plus a `<noscript>` pointer.
 - `about.html`: a fully static, quotable page. Question headings with answer-first paragraphs, a five-dimension table, numbered "how to start" steps, team and contact, with `FAQPage` and `BreadcrumbList` schema matching the visible text.
 - `llms.txt`: curated site summary and key URLs for AI agents.
-- `robots.txt`: AI search agents (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) named and allowed; training crawlers unchanged (allowed via `*`).
+- `robots.txt`: AI search agents (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) named and allowed; AI training crawlers blocked (GPTBot, ClaudeBot, anthropic-ai, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Bytespider, cohere-training-data-crawler), on Pawan's choice.
 - `sitemap.xml`: fixed blog URL, added `about.html` and the schools directory.
 - Blog article: `Article` schema.
 
@@ -49,7 +49,6 @@ All facts are taken from the site's own copy (dimensions module, in-app FAQ answ
 - **Dimension names differ inside the app.** The in-app chat answer says "interest, aptitude, personality, values and circumstances", while the home page and these files say "orientation and emotional skill". Agents may see both; align the chat answer.
 - **Entity strength.** No Wikidata entry, Google Business profile or third-party mentions yet. These are the main lever for branded queries.
 - **Methodology page.** A short page on how each dimension is scored and validated would add citation weight.
-- **AI training crawlers.** Still allowed. Owner's choice whether to block GPTBot, ClaudeBot, Google-Extended, CCBot and Applebot-Extended (search agents stay allowed either way).
 
 ## 5. Re-test schedule
 

@@ -1,3 +1,30 @@
+# DISHA Career Lab — crawler rules
+# Open to search engines and AI search/answer agents. Closed to AI model training.
+
+# AI search and answer agents (they fetch pages to cite them in answers)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# AI training crawlers and training opt-out tokens: blocked.
+# (Google-Extended and Applebot-Extended only control training use;
+# Google Search and Apple search results are not affected.)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+# Everyone else, including Googlebot and Bingbot
 User-agent: *
 Allow: /
 
